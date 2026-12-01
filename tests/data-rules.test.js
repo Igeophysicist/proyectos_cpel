@@ -107,8 +107,9 @@ test("Mixtos: la columna Grupo de atención ya no se pide ni se revisa (el grupo
   assert.deepEqual(sinColumna.errors, []);
 });
 
-test("Mixtos: PRIORI acepta P o NoP (sin importar mayúsculas); otro valor o vacío es error", () => {
+test("Mixtos: PRIORI acepta P, CIMP, 2RDA o NoP (sin importar mayúsculas); otro valor o vacío es error", () => {
   assert.deepEqual(mixtos([mixRow({ PRIORI: "NoP" }), mixRow({ "TÍTULO 2": "OTRO", PRIORI: " p " })], ["SAN SIMON SOLAR", "OTRO"]).errors, []);
+  assert.deepEqual(mixtos([mixRow({ PRIORI: "CIMP" }), mixRow({ "TÍTULO 2": "OTRO", PRIORI: "2rda" })], ["SAN SIMON SOLAR", "OTRO"]).errors, []);
   assert.match(mixtos([mixRow({ PRIORI: "Si" })]).errors[0], /PRIORI/);
   assert.equal(mixtos([mixRow({ PRIORI: "" })]).errors.length, 1);
   const sinColumna = validateMixtos({ headers: MIXTOS_HEADERS.filter((h) => h !== "PRIORI"), rows: [mixRow()], placemarkNames: ["SAN SIMON SOLAR"] });

@@ -240,9 +240,12 @@
           globalPct: parsePercent(raw["Global"]),
           // Grupo de atención según el avance de Parque (ver grupo.js).
           grupo: global.AppGrupo.grupoPorParque(parsePercent(raw["Parque"])) || "",
-          // Columna PRIORI: "P" = prioritario (ranking del Resumen y tarjeta
-          // distinta), "NoP" = no prioritario.
-          prioritario: String(raw["PRIORI"] || "").trim().toUpperCase() === "P",
+          // Columna PRIORI: "P" = prioritario (ranking del Resumen), "CIMP" =
+          // CIM pendiente, "2RDA" = 2da ronda (los tres con tarjeta destacada
+          // y su etiqueta), "NoP" = no prioritario. Ver prioridad.js.
+          prioridad: global.AppPrioridad.codigo(raw["PRIORI"]),
+          prioritario: global.AppPrioridad.codigo(raw["PRIORI"]) === "P",
+          destacado: global.AppPrioridad.destacado(raw["PRIORI"]),
           // Desglose de trámites y permisos (ver tramites.js); null si el
           // Excel no lo trae.
           // Colores del estatus: los de Mixtos, o los de REGLAS en 2da Ronda (data-estatus).

@@ -1307,6 +1307,96 @@
           }
         }
       ]
+    },
+    {
+      "excel": "2026-12-01T16:23:45.000Z",
+      "fecha": "2026-12-01",
+      "cambios": [
+        {
+          "slug": "pv-moquel-solar",
+          "nombre": "PV MOQUEL SOLAR",
+          "antes": {
+            "parque": 82.5,
+            "grupo": "B"
+          },
+          "ahora": {
+            "parque": 87.5,
+            "grupo": "A"
+          }
+        },
+        {
+          "slug": "pv-sandom-solar",
+          "nombre": "PV SANDOM SOLAR",
+          "antes": {
+            "parque": 81.5,
+            "grupo": "B"
+          },
+          "ahora": {
+            "parque": 86.5,
+            "grupo": "A"
+          }
+        },
+        {
+          "slug": "dalia-3-pv-castamay",
+          "nombre": "DALIA 3 PV (CASTAMAY)",
+          "antes": {
+            "parque": 86,
+            "grupo": "A"
+          },
+          "ahora": {
+            "parque": 91,
+            "grupo": "A"
+          }
+        },
+        {
+          "slug": "energia-limpia-el-mezquite",
+          "nombre": "ENERGÍA LIMPIA EL MEZQUITE",
+          "antes": {
+            "parque": 47,
+            "grupo": "C"
+          },
+          "ahora": {
+            "parque": 51,
+            "grupo": "C"
+          }
+        },
+        {
+          "slug": "planta-solar-haab-kiin",
+          "nombre": "PLANTA SOLAR HAAB KIIN",
+          "antes": {
+            "parque": 82.5,
+            "grupo": "B"
+          },
+          "ahora": {
+            "parque": 84.5,
+            "grupo": "B"
+          }
+        },
+        {
+          "slug": "cfv-las-garzas",
+          "nombre": "CFV LAS GARZAS",
+          "antes": {
+            "parque": 48.5,
+            "grupo": "C"
+          },
+          "ahora": {
+            "parque": 58.5,
+            "grupo": "C"
+          }
+        },
+        {
+          "slug": "los-girasoles",
+          "nombre": "LOS GIRASOLES",
+          "antes": {
+            "parque": 78,
+            "grupo": "B"
+          },
+          "ahora": {
+            "parque": 83,
+            "grupo": "B"
+          }
+        }
+      ]
     }
   ]
 }

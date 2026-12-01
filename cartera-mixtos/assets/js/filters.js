@@ -9,7 +9,7 @@
 
   const state = {
     search: "",
-    // "P" (prioritario) o "NoP", de la columna PRIORI del Excel.
+    // "P", "CIMP", "2RDA" o "NoP", de la columna PRIORI del Excel (prioridad.js).
     prioridad: new Set(),
     tecnologia: new Set(),
     grupo: new Set(),
@@ -33,7 +33,7 @@
   /** Determina qué grupos de filtro mostrar según los datos reales disponibles */
   function buildFilterOptions(projects) {
     const options = {};
-    const prioridad = ["P", "NoP"].filter((v) => projects.some((p) => (p.prioritario ? "P" : "NoP") === v));
+    const prioridad = global.AppPrioridad.CODIGOS.filter((v) => projects.some((p) => p.prioridad === v));
     const tecnologia = uniqueValues(projects, "tecnologia");
     const region = uniqueValues(projects, "region");
     const estado = uniqueValues(projects, "estado");
@@ -99,7 +99,7 @@
   function apply(projects) {
     return projects.filter((p) => {
       if (!matchesSearch(p)) return false;
-      if (state.prioridad.size && !state.prioridad.has(p.prioritario ? "P" : "NoP")) return false;
+      if (state.prioridad.size && !state.prioridad.has(p.prioridad)) return false;
       if (state.tecnologia.size && !state.tecnologia.has(p.tecnologia)) return false;
       if (state.grupo.size && !state.grupo.has(p.grupo)) return false;
       if (state.region.size && !state.region.has(p.region)) return false;
