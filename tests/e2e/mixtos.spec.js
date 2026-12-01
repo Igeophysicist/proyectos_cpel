@@ -203,6 +203,8 @@ test("Filtro de prioridad: Prioritario / CIM pendiente / 2da ronda / No priorita
     await expect(page.locator("#project-list .pcard")).toHaveCount(cuenta(codigo));
     await expect(page.locator("#project-list .pcard:not(.pcard--prio)")).toHaveCount(0);
     await expect(page.locator("#project-list .prio-chip").first()).toHaveText(texto);
+    // Color propio de cada tipo (distinto del verde de los prioritarios).
+    await expect(page.locator(`#project-list .pcard--${codigo.toLowerCase()}`)).toHaveCount(cuenta(codigo));
     await expect(page.locator("#ranking .ranking__name")).toHaveCount(0);
   }
 });

@@ -83,7 +83,11 @@
   const tieneEvolucion = (p) => global.AppEvolucion && global.AppEvolucion.tieneDatos(p);
 
   // Etiqueta de la columna PRIORI en la tarjeta: ★ Prioritario, CIM pendiente o 2da ronda.
-  const prioChip = (p) => (p.destacado ? `<span class="prio-chip">${esc(global.AppPrioridad.etiqueta(p.prioridad))}</span>` : "");
+  // Cada tipo con su color (styles.css): .pcard--cimp, .prio-chip--2rda…
+  // "P" usa el estilo base; CIMP y 2RDA agregan su modificador (p. ej. "pcard--cimp").
+  const prioClase = (p, base) => (p.prioridad === "P" ? "" : ` ${base}--${p.prioridad.toLowerCase()}`);
+  const prioChip = (p) =>
+    p.destacado ? `<span class="prio-chip${prioClase(p, "prio-chip")}">${esc(global.AppPrioridad.etiqueta(p.prioridad))}</span>` : "";
   const COMENTARIO_ICON = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5h16v11H9l-5 4V5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`;
 
   // ---------------------------------------------- Trámites (panel de la ficha)
@@ -172,7 +176,7 @@
   function projectCardHtml(p) {
     const grupoInfo = GRUPO_INFO[p.grupo];
     return `
-      <div class="pcard${p.destacado ? " pcard--prio" : ""}${p.geo ? "" : " pcard--nogeo"}" data-id="${esc(p.id)}">
+      <div class="pcard${p.destacado ? ` pcard--prio${prioClase(p, "pcard")}` : ""}${p.geo ? "" : " pcard--nogeo"}" data-id="${esc(p.id)}">
         <div class="pcard__top">
           <h2 class="pcard__title"><button type="button" class="pcard__open" data-id="${esc(p.id)}">${esc(p.nombre)}</button></h2>
           ${
@@ -269,7 +273,7 @@
       <div class="detail__head">
         <button class="detail__close" data-close-detail aria-label="Cerrar">&times;</button>
         ${grupoInfo ? `<span class="detail__badge badge--${grupoInfo.css}">${grupoInfo.label}</span>` : ""}
-        ${p.destacado ? `<span class="detail__badge detail__badge--prio">${esc(global.AppPrioridad.etiqueta(p.prioridad))}</span>` : ""}
+        ${p.destacado ? `<span class="detail__badge detail__badge--prio${prioClase(p, "detail__badge")}">${esc(global.AppPrioridad.etiqueta(p.prioridad))}</span>` : ""}
         <div class="detail__title" id="detail-title">${esc(p.nombre)}</div>
         <div class="detail__sub">${esc([p.socio, p.ubicacion].filter(Boolean).join(" · "))}</div>
       </div>
