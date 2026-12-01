@@ -19,6 +19,7 @@
  */
 const { normalizeText, parseNumber, parseDate, slugify } = require("../assets/js/shared/text-utils.js");
 const Tramites = require("../cartera-mixtos/assets/js/tramites.js");
+const Prioridad = require("../cartera-mixtos/assets/js/prioridad.js");
 const Video = require("../cartera-cpel/assets/js/video.js");
 
 const isEmpty = (v) => v === null || v === undefined || String(v).trim() === "";
@@ -190,8 +191,11 @@ function validateMixtos({ headers, rows, placemarkNames = [] }) {
     names.push({ name, row });
     MIXTOS_PERCENTS.forEach((c) => checkPercent(r[c], `Fila ${row} (${name}), columna ${c}`, errors));
     MIXTOS_DATES.forEach((c) => checkDate(r[c], `Fila ${row} (${name}), columna ${c}`, errors));
-    if (headers.includes("PRIORI") && !/^(P|NoP)$/i.test(String(r["PRIORI"] ?? "").trim())) {
-      errors.push(`Fila ${row} (${name}), columna PRIORI: "${String(r["PRIORI"] ?? "").trim()}" no es válido; escribe "P" (prioritario) o "NoP".`);
+    if (headers.includes("PRIORI") && !Prioridad.codigo(r["PRIORI"])) {
+      errors.push(
+        `Fila ${row} (${name}), columna PRIORI: "${String(r["PRIORI"] ?? "").trim()}" no es válido; escribe ` +
+          '"P" (prioritario), "CIMP" (CIM pendiente), "2RDA" (2da ronda) o "NoP".'
+      );
     }
     Tramites.COLUMNAS.forEach((c) => checkPercent(r[c], `Fila ${row} (${name}), columna ${c}`, errors));
     const calculado = Tramites.ponderado(Tramites.desglose(r));

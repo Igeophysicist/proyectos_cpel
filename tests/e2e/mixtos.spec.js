@@ -163,17 +163,23 @@ test("Prioritarios (columna PRIORI): el ranking solo los lista, por avance de Pa
   await expect(page.locator("#ranking .ranking__name")).toHaveText(orden.map((r) => r.nombre));
   await expect(page.locator("#ranking-hint")).toHaveText(`${orden.length} proyectos`);
 
+  // Tarjeta destacada con su etiqueta: P, CIMP (CIM pendiente) y 2RDA (2da ronda); NoP sin nada.
+  const ETIQUETAS = { P: "★ Prioritario", CIMP: "CIM pendiente", "2RDA": "2da ronda" };
   const tarjetas = page.locator("#project-list .pcard");
   for (let i = 0; i < mixtos.length; i++) {
-    const esPrio = prio.includes(mixtos[i]);
-    await expect(tarjetas.nth(i).locator(".prio-chip"), mixtos[i].nombre).toHaveCount(esPrio ? 1 : 0);
-    if (esPrio) await expect(tarjetas.nth(i)).toHaveClass(/pcard--prio/);
+    const etiqueta = ETIQUETAS[String(mixtos[i].PRIORI).trim().toUpperCase()];
+    await expect(tarjetas.nth(i).locator(".prio-chip"), mixtos[i].nombre).toHaveCount(etiqueta ? 1 : 0);
+    if (etiqueta) {
+      await expect(tarjetas.nth(i).locator(".prio-chip")).toHaveText(etiqueta);
+      await expect(tarjetas.nth(i)).toHaveClass(/pcard--prio/);
+    } else await expect(tarjetas.nth(i)).not.toHaveClass(/pcard--prio/);
   }
 });
 
-test("Filtro de prioridad: Prioritario / No prioritario, también desde el enlace", async ({ page }) => {
+test("Filtro de prioridad: Prioritario / CIM pendiente / 2da ronda / No prioritario, también desde el enlace", async ({ page }) => {
   const { mixtos } = datos();
-  const prio = mixtos.filter((r) => String(r.PRIORI).trim().toUpperCase() === "P").length;
+  const cuenta = (v) => mixtos.filter((r) => String(r.PRIORI).trim().toUpperCase() === v).length;
+  const prio = cuenta("P");
   await page.goto("/cartera-mixtos/");
   await cargado(page);
   await page.click("#filter-btn");
@@ -185,9 +191,22 @@ test("Filtro de prioridad: Prioritario / No prioritario, también desde el enlac
 
   await page.goto("/cartera-mixtos/?prioridad=NoP");
   await cargado(page);
-  await expect(page.locator("#project-list .pcard")).toHaveCount(mixtos.length - prio);
+  await expect(page.locator("#project-list .pcard")).toHaveCount(cuenta("NOP"));
   await expect(page.locator("#project-list .pcard--prio")).toHaveCount(0);
   await expect(page.locator("#ranking .ranking__name")).toHaveCount(0); // ningún prioritario entre los mostrados
+
+  // CIM pendiente y 2da ronda: su chip en el filtro y tarjetas destacadas, fuera del ranking.
+  for (const [codigo, texto] of [["CIMP", "CIM pendiente"], ["2RDA", "2da ronda"]]) {
+    if (!cuenta(codigo)) continue;
+    await page.goto(`/cartera-mixtos/?prioridad=${codigo}`);
+    await cargado(page);
+    await expect(page.locator("#project-list .pcard")).toHaveCount(cuenta(codigo));
+    await expect(page.locator("#project-list .pcard:not(.pcard--prio)")).toHaveCount(0);
+    await expect(page.locator("#project-list .prio-chip").first()).toHaveText(texto);
+    // Color propio de cada tipo (distinto del verde de los prioritarios).
+    await expect(page.locator(`#project-list .pcard--${codigo.toLowerCase()}`)).toHaveCount(cuenta(codigo));
+    await expect(page.locator("#ranking .ranking__name")).toHaveCount(0);
+  }
 });
 
 test("Trámites: estatus de texto libre (de otra base de datos) con el código de colores de Mixtos; nada si está en 0", async ({ page }) => {

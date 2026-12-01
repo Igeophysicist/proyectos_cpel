@@ -82,7 +82,12 @@
   const TRAM_ICON = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5h11M9 12h11M9 19h11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M3.5 5l1.2 1.2L7 4M3.5 12l1.2 1.2L7 11M3.5 19l1.2 1.2L7 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   const tieneEvolucion = (p) => global.AppEvolucion && global.AppEvolucion.tieneDatos(p);
 
-  const PRIO_CHIP = `<span class="prio-chip">★ Prioritario</span>`;
+  // Etiqueta de la columna PRIORI en la tarjeta: ★ Prioritario, CIM pendiente o 2da ronda.
+  // Cada tipo con su color (styles.css): .pcard--cimp, .prio-chip--2rda…
+  // "P" usa el estilo base; CIMP y 2RDA agregan su modificador (p. ej. "pcard--cimp").
+  const prioClase = (p, base) => (p.prioridad === "P" ? "" : ` ${base}--${p.prioridad.toLowerCase()}`);
+  const prioChip = (p) =>
+    p.destacado ? `<span class="prio-chip${prioClase(p, "prio-chip")}">${esc(global.AppPrioridad.etiqueta(p.prioridad))}</span>` : "";
   const COMENTARIO_ICON = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5h16v11H9l-5 4V5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`;
 
   // ---------------------------------------------- Trámites (panel de la ficha)
@@ -171,12 +176,12 @@
   function projectCardHtml(p) {
     const grupoInfo = GRUPO_INFO[p.grupo];
     return `
-      <div class="pcard${p.prioritario ? " pcard--prio" : ""}${p.geo ? "" : " pcard--nogeo"}" data-id="${esc(p.id)}">
+      <div class="pcard${p.destacado ? ` pcard--prio${prioClase(p, "pcard")}` : ""}${p.geo ? "" : " pcard--nogeo"}" data-id="${esc(p.id)}">
         <div class="pcard__top">
           <h2 class="pcard__title"><button type="button" class="pcard__open" data-id="${esc(p.id)}">${esc(p.nombre)}</button></h2>
           ${
-            p.prioritario || grupoInfo
-              ? `<div class="pcard__chips">${p.prioritario ? PRIO_CHIP : ""}${grupoInfo ? `<span class="badge badge--${grupoInfo.css}">${grupoInfo.label}</span>` : ""}</div>`
+            p.destacado || grupoInfo
+              ? `<div class="pcard__chips">${prioChip(p)}${grupoInfo ? `<span class="badge badge--${grupoInfo.css}">${grupoInfo.label}</span>` : ""}</div>`
               : ""
           }
           <div class="pcard__sub">${esc([p.socio, p.ubicacion].filter(Boolean).join(" · "))}</div>
@@ -268,7 +273,7 @@
       <div class="detail__head">
         <button class="detail__close" data-close-detail aria-label="Cerrar">&times;</button>
         ${grupoInfo ? `<span class="detail__badge badge--${grupoInfo.css}">${grupoInfo.label}</span>` : ""}
-        ${p.prioritario ? `<span class="detail__badge detail__badge--prio">★ Prioritario</span>` : ""}
+        ${p.destacado ? `<span class="detail__badge detail__badge--prio${prioClase(p, "detail__badge")}">${esc(global.AppPrioridad.etiqueta(p.prioridad))}</span>` : ""}
         <div class="detail__title" id="detail-title">${esc(p.nombre)}</div>
         <div class="detail__sub">${esc([p.socio, p.ubicacion].filter(Boolean).join(" · "))}</div>
       </div>
@@ -297,7 +302,7 @@
     };
     const VALUE_LABELS = {
       grupo: { A: "Grupo A", B: "Grupo B", C: "Grupo C" },
-      prioridad: { P: "★ Prioritario", NoP: "No prioritario" },
+      prioridad: { P: "★ Prioritario", CIMP: "CIM pendiente", "2RDA": "2da ronda", NoP: "No prioritario" },
     };
 
     const groups = Object.keys(options).map((field) => {
