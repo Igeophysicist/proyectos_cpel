@@ -1397,6 +1397,204 @@
           }
         }
       ]
+    },
+    {
+      "excel": "2026-12-03T20:48:48.000Z",
+      "fecha": "2026-12-03",
+      "cambios": [
+        {
+          "slug": "global-solar-3-campeche",
+          "nombre": "GLOBAL SOLAR 3 CAMPECHE",
+          "antes": {
+            "parque": 88,
+            "grupo": "A"
+          },
+          "ahora": {
+            "parque": 86,
+            "grupo": "A"
+          }
+        },
+        {
+          "slug": "concepcion-mendizabal-mendoza-fase-i",
+          "nombre": "CONCEPCIÓN MENDIZÁBAL MENDOZA FASE I",
+          "antes": {
+            "parque": 79.75,
+            "grupo": "B"
+          },
+          "ahora": {
+            "parque": 82.25,
+            "grupo": "B"
+          }
+        },
+        {
+          "slug": "concepcion-mendizabal-mendoza-fase-ii",
+          "nombre": "CONCEPCIÓN MENDIZÁBAL MENDOZA FASE II",
+          "antes": {
+            "parque": 79.75,
+            "grupo": "B"
+          },
+          "ahora": {
+            "parque": 80.75,
+            "grupo": "B"
+          }
+        },
+        {
+          "slug": "concepcion-mendizabal-mendoza-fase-iii",
+          "nombre": "CONCEPCIÓN MENDIZÁBAL MENDOZA FASE III",
+          "antes": {
+            "parque": 76,
+            "grupo": "B"
+          },
+          "ahora": {
+            "parque": 79.5,
+            "grupo": "B"
+          }
+        },
+        {
+          "slug": "parque-fv-energias-renovables-de-mexico-tres",
+          "nombre": "PARQUE FV ENERGÍAS RENOVABLES DE MÉXICO TRES",
+          "antes": {
+            "parque": 72,
+            "grupo": "C"
+          },
+          "ahora": {
+            "parque": 73,
+            "grupo": "C"
+          }
+        },
+        {
+          "slug": "parque-fv-energias-renovables-kiin-tekax",
+          "nombre": "PARQUE FV ENERGÍAS RENOVABLES KIIN (TEKAX)",
+          "antes": {
+            "parque": 79,
+            "grupo": "B"
+          },
+          "ahora": {
+            "parque": 84.5,
+            "grupo": "B"
+          }
+        },
+        {
+          "slug": "san-pedro-solar",
+          "nombre": "SAN PEDRO SOLAR",
+          "antes": {
+            "parque": 90,
+            "grupo": "A"
+          },
+          "ahora": {
+            "parque": 92,
+            "grupo": "A"
+          }
+        },
+        {
+          "slug": "la-pasion",
+          "nombre": "LA PASIÓN",
+          "antes": {
+            "parque": 54.5,
+            "grupo": "C"
+          },
+          "ahora": {
+            "parque": 55,
+            "grupo": "C"
+          }
+        },
+        {
+          "slug": "planta-solar-haab-kiin",
+          "nombre": "PLANTA SOLAR HAAB KIIN",
+          "antes": {
+            "parque": 84.5,
+            "grupo": "B"
+          },
+          "ahora": {
+            "parque": 85,
+            "grupo": "A"
+          }
+        },
+        {
+          "slug": "planta-solar-cerro-colorado",
+          "nombre": "PLANTA SOLAR CERRO COLORADO",
+          "antes": {
+            "parque": 83,
+            "grupo": "B"
+          },
+          "ahora": {
+            "parque": 91,
+            "grupo": "A"
+          }
+        },
+        {
+          "slug": "proyecto-eolico-region-noreste-la-noria",
+          "nombre": "PROYECTO EÓLICO REGIÓN NORESTE (LA NORIA)",
+          "antes": {
+            "parque": 60.5,
+            "grupo": "C"
+          },
+          "ahora": {
+            "parque": 65,
+            "grupo": "C"
+          }
+        },
+        {
+          "slug": "solitario",
+          "nombre": "SOLITARIO",
+          "antes": {
+            "parque": 74,
+            "grupo": "C"
+          },
+          "ahora": {
+            "parque": 75,
+            "grupo": "C"
+          }
+        },
+        {
+          "slug": "cfv-las-garzas",
+          "nombre": "CFV LAS GARZAS",
+          "antes": {
+            "parque": 58.5,
+            "grupo": "C"
+          },
+          "ahora": {
+            "parque": 59,
+            "grupo": "C"
+          }
+        },
+        {
+          "slug": "los-girasoles",
+          "nombre": "LOS GIRASOLES",
+          "antes": {
+            "parque": 83,
+            "grupo": "B"
+          },
+          "ahora": {
+            "parque": 88,
+            "grupo": "A"
+          }
+        },
+        {
+          "slug": "solar-energia-tres-hermanos",
+          "nombre": "SOLAR ENERGÍA TRES HERMANOS",
+          "antes": {
+            "parque": 74,
+            "grupo": "C"
+          },
+          "ahora": {
+            "parque": 76.5,
+            "grupo": "B"
+          }
+        },
+        {
+          "slug": "selka-power-plant-i",
+          "nombre": "SELKA POWER PLANT I",
+          "antes": {
+            "parque": 87,
+            "grupo": "A"
+          },
+          "ahora": {
+            "parque": 86,
+            "grupo": "A"
+          }
+        }
+      ]
     }
   ]
 }

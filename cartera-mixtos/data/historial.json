@@ -2224,13 +2224,13 @@
     },
     {
       "semana": "2026-11-29",
-      "fecha": "2026-12-01",
-      "excel": "2026-12-01T16:23:45.000Z",
+      "fecha": "2026-12-03",
+      "excel": "2026-12-03T20:48:48.000Z",
       "proyectos": {
         "pv-moquel-solar": {
           "parque": 87.5,
-          "lt": 75,
-          "global": 85,
+          "lt": 70,
+          "global": 84,
           "grupo": "A"
         },
         "pv-sandom-solar": {
@@ -2246,39 +2246,39 @@
           "grupo": "B"
         },
         "global-solar-3-campeche": {
-          "parque": 88,
-          "lt": 68.5,
-          "global": 84.1,
+          "parque": 86,
+          "lt": 66.5,
+          "global": 82.1,
           "grupo": "A"
         },
         "dalia-3-pv-castamay": {
           "parque": 91,
-          "lt": 58.5,
-          "global": 84.5,
+          "lt": 44.5,
+          "global": 81.7,
           "grupo": "A"
         },
         "fresnillo-pv-atocha": {
           "parque": 61,
-          "lt": 51.5,
-          "global": 59.1,
+          "lt": 55.5,
+          "global": 59.9,
           "grupo": "C"
         },
         "concepcion-mendizabal-mendoza-fase-i": {
-          "parque": 79.75,
-          "lt": 79.75,
-          "global": 79.75,
+          "parque": 82.25,
+          "lt": 82.25,
+          "global": 82.25,
           "grupo": "B"
         },
         "concepcion-mendizabal-mendoza-fase-ii": {
-          "parque": 79.75,
-          "lt": 79.75,
-          "global": 79.75,
+          "parque": 80.75,
+          "lt": 80.75,
+          "global": 80.75,
           "grupo": "B"
         },
         "concepcion-mendizabal-mendoza-fase-iii": {
-          "parque": 76,
-          "lt": 76,
-          "global": 76,
+          "parque": 79.5,
+          "lt": 77.5,
+          "global": 79.1,
           "grupo": "B"
         },
         "cimarron-solar": {
@@ -2306,9 +2306,9 @@
           "grupo": "A"
         },
         "parque-fv-energias-renovables-de-mexico-tres": {
-          "parque": 72,
-          "lt": 72,
-          "global": 72,
+          "parque": 73,
+          "lt": 73,
+          "global": 73,
           "grupo": "C"
         },
         "energia-limpia-el-mezquite": {
@@ -2324,15 +2324,15 @@
           "grupo": "B"
         },
         "parque-fv-energias-renovables-kiin-tekax": {
-          "parque": 79,
-          "lt": 74,
-          "global": 78,
+          "parque": 84.5,
+          "lt": 79.5,
+          "global": 83.5,
           "grupo": "B"
         },
         "san-pedro-solar": {
-          "parque": 90,
-          "lt": 75,
-          "global": 87,
+          "parque": 92,
+          "lt": 77,
+          "global": 89,
           "grupo": "A"
         },
         "el-palmar": {
@@ -2342,9 +2342,9 @@
           "grupo": "C"
         },
         "la-pasion": {
-          "parque": 54.5,
-          "lt": 54.5,
-          "global": 54.5,
+          "parque": 55,
+          "lt": 55,
+          "global": 55,
           "grupo": "C"
         },
         "tikinmul": {
@@ -2354,16 +2354,16 @@
           "grupo": "C"
         },
         "planta-solar-haab-kiin": {
-          "parque": 84.5,
-          "lt": 72,
-          "global": 82,
-          "grupo": "B"
+          "parque": 85,
+          "lt": 69.5,
+          "global": 81.9,
+          "grupo": "A"
         },
         "planta-solar-cerro-colorado": {
-          "parque": 83,
-          "lt": 60.5,
-          "global": 78.5,
-          "grupo": "B"
+          "parque": 91,
+          "lt": 74.5,
+          "global": 87.7,
+          "grupo": "A"
         },
         "san-simon-solar": {
           "parque": 97.5,
@@ -2372,15 +2372,15 @@
           "grupo": "A"
         },
         "proyecto-eolico-region-noreste-la-noria": {
-          "parque": 60.5,
-          "lt": 58.5,
-          "global": 60.1,
+          "parque": 65,
+          "lt": 63,
+          "global": 64.6,
           "grupo": "C"
         },
         "solitario": {
-          "parque": 74,
-          "lt": 60,
-          "global": 71.2,
+          "parque": 75,
+          "lt": 62.5,
+          "global": 72.5,
           "grupo": "C"
         },
         "alvaro-obregon": {
@@ -2390,9 +2390,9 @@
           "grupo": "A"
         },
         "cfv-las-garzas": {
-          "parque": 58.5,
-          "lt": 25.5,
-          "global": 51.9,
+          "parque": 59,
+          "lt": 28,
+          "global": 52.8,
           "grupo": "C"
         },
         "don-humberto": {
@@ -2402,21 +2402,21 @@
           "grupo": "A"
         },
         "los-girasoles": {
-          "parque": 83,
-          "lt": 83,
-          "global": 83,
-          "grupo": "B"
+          "parque": 88,
+          "lt": 88,
+          "global": 88,
+          "grupo": "A"
         },
         "solar-energia-tres-hermanos": {
-          "parque": 74,
+          "parque": 76.5,
           "lt": 44,
-          "global": 68,
-          "grupo": "C"
+          "global": 70,
+          "grupo": "B"
         },
         "selka-power-plant-i": {
-          "parque": 87,
-          "lt": 36,
-          "global": 76.8,
+          "parque": 86,
+          "lt": 35,
+          "global": 75.8,
           "grupo": "A"
         },
         "central-fotovoltaica-quasara": {
