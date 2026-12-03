@@ -177,6 +177,14 @@
   }
   const fechaCorta = (n) => formatDateShort(new Date(n * 86400000 + new Date(n * 86400000).getTimezoneOffset() * 60000));
   const enDias = (n) => `${n} día${n === 1 ? "" : "s"}`;
+  /** Duración legible: 1126 -> "≈ 3 años y 1 mes", 75 -> "≈ 2 meses". */
+  function duracion(dias) {
+    const meses = Math.round(dias / 30.44);
+    const a = Math.floor(meses / 12);
+    const m = meses % 12;
+    const txt = [a ? `${a} año${a === 1 ? "" : "s"}` : "", m ? `${m} mes${m === 1 ? "" : "es"}` : ""].filter(Boolean).join(" y ");
+    return `≈ ${txt || "1 mes"}`;
+  }
   /** "Aceptación" -> "la aceptación", "Inicio de pruebas" -> "el inicio de pruebas". */
   const conArticulo = (label) => `${/ción\b/i.test(label.split(" ")[0]) ? "la" : "el"} ${label.toLowerCase()}`;
 
@@ -207,31 +215,68 @@
       </div>`;
     if (hitos.length < 2) return resumen + `<div class="state-msg">Sin fechas del cronograma para este proyecto.</div>`;
 
-    const ini = Math.min(...hitos.map((h) => h.dia));
-    const fin = Math.max(...hitos.map((h) => h.dia));
-    const span = Math.max(1, fin - ini);
-    const pos = (n) => Math.min(100, Math.max(0, ((n - ini) / span) * 100));
     // Tiempo transcurrido: del inicio a la operación según las fechas del cronograma.
-    const total = Math.max(1, fin - hitos[0].dia);
-    const transcurrido = Math.max(0, Math.min(total, hoy - hitos[0].dia));
-    const pctT = Math.round((transcurrido / total) * 100);
+    const inicio = hitos[0].dia;
     const operacion = hitos[hitos.length - 1];
+    const total = Math.max(1, operacion.dia - inicio);
+    const transcurrido = Math.max(0, Math.min(total, hoy - inicio));
+    const pctT = Math.round((transcurrido / total) * 100);
     const falta = operacion.dia - hoy;
-    // Próximo hito: el primero con fecha de hoy en adelante.
-    const iProx = hitos.findIndex((h) => h.dia >= hoy);
-    const estado = (i) => (iProx === -1 || i < iProx ? "concluida" : i === iProx ? "curso" : "pendiente");
-    const etiqueta = { concluida: "Ya pasó", curso: "Próximo", pendiente: "Por venir" };
+    // Próximo hito: el primero con fecha después de hoy (-1: ya pasaron todos).
+    // Un hito con fecha de hoy se marca "Hoy" y ocupa el lugar de la fila Hoy.
+    const iProx = hitos.findIndex((h) => h.dia > hoy);
+    const hayHitoHoy = hitos.some((h) => h.dia === hoy);
+    const estado = (i) => (hitos[i].dia < hoy ? "pasado" : hitos[i].dia === hoy ? "hoy" : i === iProx ? "proximo" : "futuro");
+    const etiqueta = { pasado: "Ya pasó", hoy: "Hoy", proximo: "Próximo", futuro: "Por venir" };
     const relativo = (n) => (n === hoy ? "hoy" : n < hoy ? `hace ${enDias(hoy - n)}` : `en ${enDias(n - hoy)}`);
-    // Años del eje
-    const anios = [];
-    const anioDe = (n) => new Date(n * 86400000).getUTCFullYear();
-    for (let a = anioDe(ini); a <= anioDe(fin); a++) {
-      const desde = Math.max(Math.round(Date.UTC(a, 0, 1) / 86400000), ini);
-      const hasta = Math.min(Math.round(Date.UTC(a + 1, 0, 1) / 86400000), fin);
-      const ancho = pos(hasta) - pos(desde);
-      if (ancho >= 3) anios.push({ a, izq: pos(desde), ancho }); // un año casi sin días no lleva marca
-    }
-    const hoyVisible = hoy >= ini && hoy <= fin;
+    const CHECK = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+    // Fila "Hoy": va justo antes del próximo hito (o al final si ya pasaron todos).
+    const filaHoy = () => {
+      const prev = iProx > 0 ? hitos[iProx - 1] : iProx === -1 ? operacion : null;
+      const sig = iProx === -1 ? null : hitos[iProx];
+      const tramo = prev && sig ? sig.dia - prev.dia : 0;
+      const avance = tramo > 0 ? Math.round(((hoy - prev.dia) / tramo) * 100) : null;
+      const detalle = sig
+        ? `Faltan ${enDias(sig.dia - hoy)} para ${esc(conArticulo(sig.label))}${avance !== null ? ` · llevas ${avance}% de este tramo` : ""}`
+        : `Ya pasaron todas las fechas del cronograma`;
+      return `
+        <li class="tl__fila tl__hoy">
+          <span class="tl__fecha">${esc(fechaCorta(hoy))}</span>
+          <span class="tl__punto" aria-hidden="true"></span>
+          <div class="tl__cuerpo">
+            <div class="tl__nombre">Hoy</div>
+            <div class="tl__rel">${detalle}</div>
+            ${avance !== null ? `<div class="tl__mini" aria-hidden="true"><i style="width:${avance}%"></i></div>` : ""}
+          </div>
+        </li>`;
+    };
+
+    const filas = [];
+    hitos.forEach((h, i) => {
+      if (i) {
+        const tramo = h.dia - hitos[i - 1].dia;
+        const pasado = h.dia <= hoy; // el tramo ya se recorrió completo
+        filas.push(`
+        <li class="tl__fila tl__tramo${pasado ? " tl__tramo--pasado" : hitos[i - 1].dia < hoy ? " tl__tramo--curso" : ""}">
+          <span class="tl__fecha"></span>
+          <span class="tl__punto" aria-hidden="true"></span>
+          <div class="tl__cuerpo">${tramo ? `${enDias(tramo)}${tramo >= 60 ? ` <span>(${esc(duracion(tramo))})</span>` : ""}` : "El mismo día"}</div>
+        </li>`);
+      }
+      if (i === iProx && !hayHitoHoy) filas.push(filaHoy());
+      const est = estado(i);
+      filas.push(`
+        <li class="tl__fila tl__hito tl__hito--${est}">
+          <span class="tl__fecha">${esc(fechaCorta(h.dia))}</span>
+          <span class="tl__punto" aria-hidden="true">${est === "pasado" ? CHECK : i + 1}</span>
+          <div class="tl__cuerpo">
+            <div class="tl__nombre">${esc(h.label)} <span class="tl__estado">${etiqueta[est]}</span></div>
+            <div class="tl__rel">${i ? "" : "Arranque del contrato · "}${esc(relativo(h.dia))}</div>
+          </div>
+        </li>`);
+    });
+    if (iProx === -1 && !hayHitoHoy) filas.push(filaHoy());
 
     return `${resumen}
       <div class="plazo-avance">
@@ -240,43 +285,13 @@
           <b>${pctT}%</b>
         </div>
         <div class="plazo-avance__barra" aria-hidden="true"><i style="width:${pctT}%"></i></div>
-        <div class="plazo-avance__nota">Día ${Math.max(0, hoy - hitos[0].dia)} de ${total}${
+        <div class="plazo-avance__nota">Día ${Math.max(0, hoy - inicio)} de ${total}${
           falta > 0 ? ` · faltan ${enDias(falta)} para ${esc(operacion.label.toLowerCase())}` : falta === 0 ? ` · ${esc(operacion.label.toLowerCase())} hoy` : ` · la fecha de ${esc(operacion.label.toLowerCase())} ya pasó`
         }</div>
       </div>
-      <div class="gantt" style="--hoy:${pos(hoy)}%">
-        <div class="gantt__eje" aria-hidden="true">
-          ${anios.map((x) => `<span style="left:${x.izq}%;width:${x.ancho}%">${x.ancho >= 10 ? x.a : ""}</span>`).join("")}
-        </div>
-        <ol class="gantt__lista">
-          ${hitos
-            .map((h, i) => {
-              const est = estado(i);
-              const desde = i ? hitos[i - 1].dia : h.dia;
-              const tramo = i ? h.dia - desde : 0;
-              const avanzado = est === "curso" && tramo > 0 ? Math.max(0, Math.min(1, (hoy - desde) / tramo)) : 0;
-              const anterior = i ? conArticulo(hitos[i - 1].label) : "";
-              const meta = i ? (tramo ? `${enDias(tramo)} desde ${anterior}` : `el mismo día que ${anterior}`) : "Arranque del contrato";
-              return `
-            <li class="etapa etapa--${est}">
-              <div class="etapa__top">
-                <span class="etapa__num">${i + 1}</span>
-                <span class="etapa__nombre">${esc(h.label)} <span class="etapa__fecha">${esc(fechaCorta(h.dia))}</span></span>
-                <span class="etapa__estado">${etiqueta[est]}</span>
-              </div>
-              <div class="etapa__meta">${esc(meta)} · <b>${esc(relativo(h.dia))}</b></div>
-              <div class="etapa__pista" aria-hidden="true">
-                <span class="etapa__barra${i ? "" : " etapa__barra--punto"}" style="left:${pos(desde)}%;width:${pos(h.dia) - pos(desde)}%">${
-                  avanzado ? `<i style="width:${avanzado * 100}%"></i>` : ""
-                }</span>
-                ${hoyVisible ? `<span class="etapa__hoy"></span>` : ""}
-              </div>
-            </li>`;
-            })
-            .join("")}
-        </ol>
-        ${hoyVisible ? `<div class="gantt__leyenda"><span class="gantt__hoy-marca"></span> Hoy (${esc(fechaCorta(hoy))})</div>` : ""}
-      </div>`;
+      <h3 class="tl__titulo">Línea de tiempo</h3>
+      <ol class="tl">${filas.join("")}
+      </ol>`;
   }
 
   /** Porcentaje redondeado a 2 decimales ("30.764" o "30.764%" -> 30.76). */

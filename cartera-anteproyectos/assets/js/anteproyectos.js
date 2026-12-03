@@ -226,6 +226,9 @@
   /** "concluida" | "curso" | "pendiente" de una etapa respecto al mes de hoy. */
   const estadoEtapa = (e, hoy) => (mesNum(e.fin) < mesNum(hoy) ? "concluida" : mesNum(e.inicio) > mesNum(hoy) ? "pendiente" : "curso");
 
+  const CHECK = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+  /** Línea de tiempo vertical de las etapas (mismo estilo que Plazos de Cartera CPEL, cartera.css). */
   function plazosHtml(etapas, hoy = mesHoy()) {
     const validas = (etapas || []).filter((e) => e.inicio && e.fin);
     if (!validas.length) return `<div class="state-msg">Sin plazos registrados para este anteproyecto.</div>`;
@@ -235,26 +238,76 @@
     const h = mesNum(hoy);
     const actualEt = validas.find((e) => estadoEtapa(e, hoy) === "curso");
     const estadoTxt = actualEt ? actualEt.etapa : h < ini ? "Por iniciar" : h > fin ? "Concluido" : "Entre etapas";
-    const pos = (n) => ((n - ini) / span) * 100;
-    // Años del eje (marca en cada enero; sin texto si el año casi no cabe)
-    const anios = [];
-    for (let a = Math.floor(ini / 12); a <= Math.floor(fin / 12); a++) {
-      const desde = Math.max(a * 12, ini);
-      const hasta = Math.min(a * 12 + 11, fin);
-      anios.push({ a, izq: pos(desde), ancho: pos(hasta + 1) - pos(desde) });
-    }
-    const hoyVisible = h >= ini && h <= fin;
-    const hoyPos = pos(h + 0.5);
     const etiqueta = { concluida: "Concluida", curso: "En curso", pendiente: "Por iniciar" };
+    const clase = { concluida: "pasado", curso: "hoy", pendiente: "futuro" };
+    const enMeses = (n) => `${n} ${n === 1 ? "mes" : "meses"}`;
+    const ym = (n) => `${Math.floor(n / 12)}-${String((n % 12) + 1).padStart(2, "0")}`;
+    // Fila "Hoy" cuando el mes actual no cae dentro de una etapa (antes, entre o después).
+    const filaHoy = (sig) => `
+        <li class="tl__fila tl__hoy">
+          <span class="tl__fecha">${esc(mesCorto(hoy))}</span>
+          <span class="tl__punto" aria-hidden="true"></span>
+          <div class="tl__cuerpo">
+            <div class="tl__nombre">Hoy</div>
+            <div class="tl__rel">${
+              sig ? `Faltan ${enMeses(mesNum(sig.inicio) - h)} para iniciar ${esc(sig.etapa)}` : "Ya concluyeron todas las etapas"
+            }</div>
+          </div>
+        </li>`;
+    const filas = [];
+    let hoyPuesto = Boolean(actualEt);
+    validas.forEach((e, i) => {
+      const a = mesNum(e.inicio);
+      const b = mesNum(e.fin);
+      if (i) {
+        // Pausa entre etapas (meses sin ninguna etapa), si la hay.
+        const finPrev = mesNum(validas[i - 1].fin);
+        const pausa = a - finPrev - 1;
+        if (pausa > 0) {
+          const est = finPrev + pausa < h ? " tl__tramo--pasado" : finPrev < h ? " tl__tramo--curso" : "";
+          const rango = pausa === 1 ? mesCorto(ym(finPrev + 1)) : `${mesCorto(ym(finPrev + 1))} – ${mesCorto(ym(a - 1))}`;
+          filas.push(`
+        <li class="tl__fila tl__tramo${est}">
+          <span class="tl__fecha"></span>
+          <span class="tl__punto" aria-hidden="true"></span>
+          <div class="tl__cuerpo">Pausa de ${enMeses(pausa)} <span>(${esc(rango)})</span></div>
+        </li>`);
+        }
+      }
+      if (!hoyPuesto && a > h) {
+        filas.push(filaHoy(e));
+        hoyPuesto = true;
+      }
+      const est = estadoEtapa(e, hoy);
+      const meses = b - a + 1;
+      const transcurrido = est === "curso" ? h - a + 1 : 0;
+      const relativo =
+        est === "curso"
+          ? `<b>mes ${transcurrido} de ${meses}</b>`
+          : est === "concluida"
+            ? `concluyó en ${esc(mesLargo(e.fin))}`
+            : `inicia en ${enMeses(a - h)}`;
+      filas.push(`
+        <li class="tl__fila tl__hito tl__hito--${clase[est]}">
+          <span class="tl__fecha">${esc(mesCorto(e.inicio))}${a === b ? "" : `<br><span class="tl__fecha-fin">a ${esc(mesCorto(e.fin))}</span>`}</span>
+          <span class="tl__punto" aria-hidden="true">${est === "concluida" ? CHECK : i + 1}</span>
+          <div class="tl__cuerpo">
+            <div class="tl__nombre">${esc(e.etapa)} <span class="tl__estado">${etiqueta[est]}</span></div>
+            <div class="tl__rel">${esc(e.total || enMeses(meses))} · ${relativo}</div>
+            ${est === "curso" ? `<div class="tl__mini" aria-hidden="true"><i style="width:${(transcurrido / meses) * 100}%"></i></div>` : ""}
+          </div>
+        </li>`);
+    });
+    if (!hoyPuesto) filas.push(filaHoy(null));
     return `
       <div class="plazo-summary">
         <div class="plazo-summary__item">
           <div class="plazo-summary__label">Inicio</div>
-          <div class="plazo-summary__value">${esc(mesLargo(`${Math.floor(ini / 12)}-${String((ini % 12) + 1).padStart(2, "0")}`))}</div>
+          <div class="plazo-summary__value">${esc(mesLargo(ym(ini)))}</div>
         </div>
         <div class="plazo-summary__item">
           <div class="plazo-summary__label">Conclusión estimada</div>
-          <div class="plazo-summary__value">${esc(mesLargo(`${Math.floor(fin / 12)}-${String((fin % 12) + 1).padStart(2, "0")}`))}</div>
+          <div class="plazo-summary__value">${esc(mesLargo(ym(fin)))}</div>
         </div>
         <div class="plazo-summary__item">
           <div class="plazo-summary__label">Duración total</div>
@@ -265,41 +318,9 @@
           <div class="plazo-summary__value plazo-actual">${esc(estadoTxt)}</div>
         </div>
       </div>
-      <div class="gantt" style="--hoy:${hoyPos}%">
-        <div class="gantt__eje" aria-hidden="true">
-          ${anios.map((x) => `<span style="left:${x.izq}%;width:${x.ancho}%">${x.ancho >= 10 ? x.a : ""}</span>`).join("")}
-        </div>
-        <ol class="gantt__lista">
-          ${validas
-            .map((e, i) => {
-              const est = estadoEtapa(e, hoy);
-              const a = mesNum(e.inicio);
-              const b = mesNum(e.fin);
-              const meses = b - a + 1;
-              const transcurrido = est === "curso" ? h - a + 1 : 0;
-              const periodo = a === b ? mesCorto(e.inicio) : `${mesCorto(e.inicio)} – ${mesCorto(e.fin)}`;
-              return `
-            <li class="etapa etapa--${est}">
-              <div class="etapa__top">
-                <span class="etapa__num">${i + 1}</span>
-                <span class="etapa__nombre">${esc(e.etapa)}</span>
-                <span class="etapa__estado">${etiqueta[est]}</span>
-              </div>
-              <div class="etapa__meta">${esc(e.total || `${meses} ${meses === 1 ? "mes" : "meses"}`)} · ${esc(periodo)}${
-                est === "curso" ? ` · <b>mes ${transcurrido} de ${meses}</b>` : ""
-              }</div>
-              <div class="etapa__pista" aria-hidden="true">
-                <span class="etapa__barra" style="left:${pos(a)}%;width:${pos(b + 1) - pos(a)}%">${
-                  est === "curso" ? `<i style="width:${(transcurrido / meses) * 100}%"></i>` : ""
-                }</span>
-                ${hoyVisible ? `<span class="etapa__hoy"></span>` : ""}
-              </div>
-            </li>`;
-            })
-            .join("")}
-        </ol>
-        ${hoyVisible ? `<div class="gantt__leyenda"><span class="gantt__hoy-marca"></span> Hoy (${esc(mesCorto(hoy))})</div>` : ""}
-      </div>`;
+      <h3 class="tl__titulo">Línea de tiempo</h3>
+      <ol class="tl">${filas.join("")}
+      </ol>`;
   }
 
   // ------------------------------------------------------------- carga

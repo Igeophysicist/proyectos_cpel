@@ -144,11 +144,29 @@ test("Plazos: el botón abre las etapas de la hoja PLAZOS con su estado según e
   await page.click("#plazosBtn");
   const ventana = page.locator("#sheetPlazos");
   await expect(ventana).toHaveClass(/is-open/);
-  await expect(ventana.locator(".etapa")).toHaveCount(p.plazos.length);
-  await expect(ventana.locator(".etapa").first()).toContainText(p.plazos[0].etapa);
-  await expect(ventana.locator(".etapa--curso")).toHaveCount(1);
-  await expect(ventana.locator(".etapa--curso")).toContainText(e.etapa);
-  await expect(ventana.locator(".etapa--curso")).toContainText("mes 1 de");
+  // Línea de tiempo: una fila por etapa; la del mes de hoy "En curso" (sin fila Hoy aparte).
+  await expect(ventana.locator(".tl__hito")).toHaveCount(p.plazos.length);
+  await expect(ventana.locator(".tl__hito").first()).toContainText(p.plazos[0].etapa);
+  await expect(ventana.locator(".tl__hito--hoy")).toHaveCount(1);
+  await expect(ventana.locator(".tl__hito--hoy")).toContainText(e.etapa);
+  await expect(ventana.locator(".tl__hito--hoy")).toContainText("mes 1 de");
+  await expect(ventana.locator(".tl__hoy")).toHaveCount(0);
   await expect(ventana.locator(".plazo-actual")).toHaveText(e.etapa);
-  await expect(ventana.locator(".etapa--concluida")).toHaveCount(1);
+  await expect(ventana.locator(".tl__hito--pasado")).toHaveCount(1);
+
+  // Entre dos etapas con meses de por medio: fila "Pausa" y la fila Hoy dentro de ella.
+  const mes = (ym) => { const [y, m] = ym.split("-").map(Number); return y * 12 + m - 1; };
+  const conPausa = datos().proyectos.find((x) => (x.plazos || []).some((et, i, arr) => i && mes(et.inicio) - mes(arr[i - 1].fin) > 1));
+  if (conPausa) {
+    const i = conPausa.plazos.findIndex((et, k, arr) => k && mes(et.inicio) - mes(arr[k - 1].fin) > 1);
+    const n = mes(conPausa.plazos[i - 1].fin) + 1; // primer mes de la pausa
+    await page.clock.setFixedTime(new Date(Date.UTC(Math.floor(n / 12), n % 12, 15, 18)));
+    await page.goto(`/cartera-anteproyectos/?proyecto=${slugify(conPausa.nombre)}`);
+    await listo(page);
+    await page.click("#plazosBtn");
+    await expect(ventana.locator(".tl__tramo", { hasText: "Pausa de" }).first()).toBeVisible();
+    await expect(ventana.locator(".tl__hoy")).toHaveCount(1);
+    await expect(ventana.locator(".tl__hoy")).toContainText(`para iniciar ${conPausa.plazos[i].etapa}`);
+    await expect(ventana.locator(".tl__hito--hoy")).toHaveCount(0);
+  }
 });
