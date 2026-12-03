@@ -20,7 +20,7 @@ test("Ficha técnica, Plazos y Curva de avance abren con contenido", async ({ pa
   await listo(page);
   for (const [sheet, cuerpo] of [
     ["sheetFicha", "#fichaBody"],
-    ["sheetPlazos", "#plazosBody .etapa"],
+    ["sheetPlazos", "#plazosBody .tl__hito"],
   ]) {
     await page.click(`[data-open-sheet="${sheet}"]`);
     await expect(page.locator(`#${sheet}`)).toBeVisible();
@@ -138,7 +138,10 @@ test("Avance General: Programado y Real, semáforo y cambio desde el corte anter
   if (conFin) {
     await expect(page.locator("#generalBody .avance-mitad__titulo")).toHaveText(["Físico", "Financiero"]);
     await revisar("financiero", n(p.avanfinReal), n(p.avanfinProg), "finReal");
-    // Izquierda y derecha, a la misma altura
+    // Izquierda y derecha, a la misma altura (medido cuando terminan las animaciones de entrada).
+    await page.waitForFunction(() =>
+      document.getAnimations().every((x) => x.effect.getTiming().iterations === Infinity || x.playState !== "running")
+    );
     const [f, fin] = [await mitad("fisico").boundingBox(), await mitad("financiero").boundingBox()];
     expect(fin.x).toBeGreaterThan(f.x + f.width - 1);
     expect(Math.abs(fin.y - f.y)).toBeLessThan(2);
@@ -344,8 +347,27 @@ test("Plazos: los hitos del cronograma con su estado según la fecha de hoy", as
   await expect(page.locator("#projectName")).not.toHaveText("Cargando…");
   await page.click('[data-open-sheet="sheetPlazos"]');
   const ventana = page.locator("#sheetPlazos");
-  await expect(ventana.locator(".etapa")).toHaveCount(4);
-  await expect(ventana.locator(".etapa").first()).toHaveClass(/etapa--concluida/);
-  await expect(ventana.locator(".etapa--curso")).toContainText("Inicio de pruebas");
+  // Línea de tiempo: los 4 hitos en orden, "Hoy" justo antes del próximo.
+  await expect(ventana.locator(".tl__hito")).toHaveCount(4);
+  await expect(ventana.locator(".tl__hito").first()).toHaveClass(/tl__hito--pasado/);
+  await expect(ventana.locator(".tl__hito--proximo")).toHaveCount(1);
+  await expect(ventana.locator(".tl__hito--proximo")).toContainText("Inicio de pruebas");
+  await expect(ventana.locator(".tl__hito--futuro")).toHaveCount(2);
+  const filas = ventana.locator(".tl > li");
+  const clases = await filas.evaluateAll((els) => els.map((e) => e.className));
+  const iHoy = clases.findIndex((c) => c.includes("tl__hoy"));
+  expect(clases[iHoy + 1]).toContain("tl__hito--proximo");
+  await expect(ventana.locator(".tl__hoy")).toContainText("para el inicio de pruebas");
+  // Duración de cada tramo entre hitos.
+  await expect(ventana.locator(".tl__tramo")).toHaveCount(3);
   await expect(ventana.locator(".plazo-avance__nota")).toContainText("Día 1 de");
+
+  // El día del inicio de pruebas: ese hito se marca "Hoy" y no hay fila Hoy aparte.
+  const [d2, m2, a2] = p.plazo_pruebas_fecha.split("/");
+  await page.clock.setFixedTime(new Date(`${a2}-${m2}-${d2}T12:00:00-06:00`));
+  await page.reload();
+  await expect(page.locator("#projectName")).not.toHaveText("Cargando…");
+  await page.click('[data-open-sheet="sheetPlazos"]');
+  await expect(ventana.locator(".tl__hito--hoy").first()).toContainText("Inicio de pruebas");
+  await expect(ventana.locator(".tl__hoy")).toHaveCount(0);
 });
