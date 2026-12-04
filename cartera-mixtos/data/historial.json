@@ -2225,7 +2225,7 @@
     {
       "semana": "2026-11-29",
       "fecha": "2026-12-03",
-      "excel": "2026-12-03T20:48:48.000Z",
+      "excel": "2026-12-03T23:56:52.000Z",
       "proyectos": {
         "pv-moquel-solar": {
           "parque": 87.5,
@@ -2354,9 +2354,9 @@
           "grupo": "C"
         },
         "planta-solar-haab-kiin": {
-          "parque": 85,
-          "lt": 69.5,
-          "global": 81.9,
+          "parque": 86,
+          "lt": 70.5,
+          "global": 82.9,
           "grupo": "A"
         },
         "planta-solar-cerro-colorado": {
@@ -2444,9 +2444,9 @@
           "grupo": "C"
         },
         "energeo-los-molinos": {
-          "parque": 88,
-          "lt": 88,
-          "global": 88,
+          "parque": 90.5,
+          "lt": 90.5,
+          "global": 90.5,
           "grupo": "A"
         },
         "montecristo": {
@@ -2462,9 +2462,9 @@
           "grupo": "C"
         },
         "sol-de-sonora-70": {
-          "parque": 85,
-          "lt": 85,
-          "global": 85,
+          "parque": 87.5,
+          "lt": 87.5,
+          "global": 87.5,
           "grupo": "A"
         }
       }
