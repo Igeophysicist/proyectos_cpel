@@ -36,7 +36,7 @@
 .rta-poi__se{ font-size: 15px; font-weight: 800; color: var(--teal-900); }
 .rta-poi__campo{ font-size: 11px; color: var(--ink-500); }
 .rta-poi__desc{ margin: 6px 0 0; font-size: 12.5px; line-height: 1.45; color: var(--ink-700); }
-.rta-poi__chip{ display: inline-flex; margin-top: 8px; font-size: 11px; font-weight: 700; border-radius: 99px; padding: 3px 10px; background: #e4f3ec; color: #1e6b48; }
+.rta-poi__chip{ display: inline-flex; margin-top: 8px; font-size: 11px; font-weight: 700; border-radius: 99px; padding: 3px 10px; background: var(--status-a-bg); color: #1e6b48; }
 /* Componentes: tabla compacta */
 .rta-comp{ overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-m); }
 .rta-comp table{ width: 100%; border-collapse: collapse; font-size: 12px; }
@@ -64,8 +64,8 @@
 .card__abrir:focus-visible{ outline: 2px solid var(--gold-700); outline-offset: 2px; }
 .nota-marca{
   margin-left: auto; display: inline-flex; align-items: center; gap: 4px; flex: none;
-  font-size: 11px; font-weight: 700; letter-spacing: 0; text-transform: none; color: #6b5119;
-  background: #f6ecd8; border-radius: 99px; padding: 2px 9px;
+  font-size: 11px; font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--gold-ink);
+  background: var(--gold-bg); border-radius: 99px; padding: 2px 9px;
 }
 .nota-marca[hidden]{ display: none; }
 .nota-marca--icono{ padding: 0; background: none; margin-left: 6px; }
@@ -92,7 +92,7 @@
 .particular--btn .particular__title{ display: block; text-transform: none; letter-spacing: 0; line-height: 1.3; font-size: 10.5px; font-weight: 700; }
 .particular__mas{ display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin-top: 8px; font-size: 11.5px; font-weight: 400; color: var(--teal-800); }
 .particular__mas::after{ content: "›"; font-size: 15px; line-height: 1; }
-.particular__nota{ display: inline-flex; align-items: center; gap: 3px; font-size: 10.5px; font-weight: 700; color: #6b5119; background: #f6ecd8; border-radius: 99px; padding: 1px 7px; }
+.particular__nota{ display: inline-flex; align-items: center; gap: 3px; font-size: 10.5px; font-weight: 700; color: var(--gold-ink); background: var(--gold-bg); border-radius: 99px; padding: 1px 7px; }
 .ante-ayuda{ margin: 8px 0 0; font-size: 11.5px; color: var(--ink-500); }
 
 /* Ventana de avances ponderados */

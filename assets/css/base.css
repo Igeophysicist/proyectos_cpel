@@ -1,0 +1,72 @@
+/* =======================================================================
+   base.css — tokens de diseño compartidos por todo el sitio (portal,
+   Cartera CPEL, Anteproyectos, Mixtos y Mixtos 2da Ronda).
+
+   Cada página carga este archivo ANTES de sus estilos propios. Aquí van
+   solo variables (colores de marca, superficies, texto, colores de
+   estado, radios, espacios, sombras y tipografía): cambiar un color de
+   marca o de estado se hace una sola vez, en este archivo.
+
+   Ajustes propios de una página (p. ej. el fondo o el espacio mínimo de
+   Mixtos, la altura de su barra inferior) se redefinen en su hoja.
+   ======================================================================= */
+
+:root{
+  /* Solo tema claro (ver <meta name="color-scheme">): el navegador no
+     oscurece el sitio por su cuenta ni sus controles (selects, inputs). */
+  color-scheme: only light;
+
+  /* Marca */
+  --teal-900:#1b332f;
+  --teal-800:#234240;
+  --teal-700:#2e534f;
+  --teal-600:#3c6b65;
+  --teal-100:#e8efed;
+  --gold-700:#8a6a26;
+  --gold-500:#b6893a;
+  --gold-ink:#6b5119;  /* texto dorado sobre --gold-bg (contraste ≥ 4.5) */
+  --gold-bg:#f6ecd8;
+  --sand-300:#c9b280;
+
+  /* Superficies */
+  --bg:#F3F3F3;
+  --surface:#ffffff;
+  --surface-sunken:#eef1f0;
+  --border:#dfe3e1;
+  --border-strong:#c7cdca;
+
+  /* Texto */
+  --ink-900:#1a2422;
+  --ink-700:#3d4a47;
+  --ink-500:#5f6966; /* contraste ≥ 4.5 sobre los fondos grises */
+  --ink-on-dark:#eef3f1;
+
+  /* Estado: A / al día (verde), B / atraso leve (ámbar), C / atraso grave (rojo) */
+  --status-a:#1e7a52;
+  --status-a-bg:#e4f3ec;
+  --status-b:#a3781a;
+  --status-b-bg:#faf1de;
+  --status-b-ink:#7f6122; /* texto sobre --status-b-bg (contraste ≥ 4.5) */
+  --status-c:#b83b3b;
+  --status-c-bg:#fbe9e9;
+
+  /* Proyectos prioritarios de Mixtos (columna PRIORI del Excel) */
+  --prio-bg:#dfece8;
+  --prio-border:#8fb3aa;
+
+  /* Escala */
+  --radius-s:6px;
+  --radius-m:10px;
+  --radius-l:16px;
+  --space-1:2px;
+  --space-2:8px;
+  --space-3:12px;
+  --space-4:16px;
+  --space-5:24px;
+  --space-6:32px;
+  --shadow-card:0 1px 2px rgba(26,36,34,.06), 0 4px 16px rgba(26,36,34,.06);
+  --shadow-float:0 8px 28px rgba(26,36,34,.18);
+
+  --font: -apple-system, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --topbar-h:56px;
+}
