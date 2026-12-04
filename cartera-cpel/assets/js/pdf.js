@@ -26,11 +26,11 @@
 (function (global) {
   const LIBS = [
     {
-      src: "https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js",
+      src: "../assets/vendor/html2canvas@1.4.1/dist/html2canvas.min.js",
       integrity: "sha384-ZZ1pncU3bQe8y31yfZdMFdSpttDoPmOZg2wguVK9almUodir1PghgT0eY7Mrty8H",
     },
     {
-      src: "https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js",
+      src: "../assets/vendor/jspdf@2.5.2/dist/jspdf.umd.min.js",
       integrity: "sha384-en/ztfPSRkGfME4KIm05joYXynqzUgbsG5nMrj/xEFAHXkeZfO3yMK8QQ+mP7p1/",
     },
   ];

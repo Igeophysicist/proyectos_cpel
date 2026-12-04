@@ -237,8 +237,9 @@ El sitio se puede instalar en el celular o la computadora como una app
   las demás muestran un aviso. Los **datos** (`/data/`: Excel, KML,
   JSON) **nunca** se guardan, así que sin conexión las páginas abren
   pero sin datos.
-- Las librerías de CDN se guardan porque su URL incluye la versión
-  (cambiar de versión = cambiar la URL en el HTML).
+- Las librerías (`assets/vendor/`, ver abajo) se guardan porque su
+  carpeta incluye la versión (cambiar de versión = carpeta nueva y
+  cambiar la ruta en el HTML/JS).
 - **Versiones mezcladas:** si la app instalada abre la copia guardada
   de una página (p. ej. sin red al despertar) y luego baja scripts más
   nuevos, la página puede fallar al cargar. En ese caso se recarga sola

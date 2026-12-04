@@ -10,10 +10,10 @@
  *     pide la versión actual al servidor; la copia guardada solo se usa
  *     si no hay conexión. Nunca se muestra una versión vieja estando en
  *     línea.
- *   - Librerías de CDN (Leaflet, Chart.js, SheetJS): CACHÉ PRIMERO. Sus
- *     URLs llevan la versión (p. ej. leaflet@1.9.4), así que el archivo
- *     de esa URL nunca cambia; para actualizar una librería se cambia
- *     la URL en el HTML.
+ *   - Librerías (Leaflet, Chart.js, PDF.js…, en assets/vendor/): CACHÉ
+ *     PRIMERO. Su carpeta lleva la versión (p. ej. leaflet@1.9.4), así
+ *     que el archivo de esa ruta nunca cambia; para actualizar una
+ *     librería se copia en una carpeta nueva y se cambia la ruta.
  *   - Datos (todo lo que esté en una carpeta /data/: Excel, KML, JSON)
  *     y PDFs (la presentación de Mixtos, que pesa varios MB):
  *     NUNCA se guardan; siempre van directo a la red.
@@ -26,10 +26,10 @@
  * Solo cámbiala si cambias la lógica de este archivo y quieres borrar
  * lo guardado por la versión anterior.
  */
-const VERSION = "cpel-v2";
+const VERSION = "cpel-v3"; // v3: librerías propias (assets/vendor/) en lugar de CDN
 const SITE_CACHE = `${VERSION}-sitio`;
-const CDN_CACHE = `${VERSION}-cdn`;
-const CDN_HOSTS = ["unpkg.com", "cdn.jsdelivr.net"];
+const LIB_CACHE = `${VERSION}-librerias`;
+const LIBRERIA = /\/assets\/vendor\/[^/]+@[^/]+\//; // carpeta con versión
 
 self.addEventListener("install", () => {
   // Activa la versión nueva de inmediato, sin esperar a que se cierren
@@ -98,15 +98,15 @@ async function findCached(request) {
   return cache.match(url.href);
 }
 
-/** Caché primero para librerías versionadas de CDN. */
+/** Caché primero para librerías versionadas (assets/vendor/<librería>@<versión>/). */
 async function cacheFirst(event) {
   const { request } = event;
-  const cached = await caches.match(request, { cacheName: CDN_CACHE });
+  const cached = await caches.match(request, { cacheName: LIB_CACHE });
   if (cached) return cached;
   const response = await fetch(request);
   if (isCacheable(response)) {
     const copy = response.clone();
-    event.waitUntil(caches.open(CDN_CACHE).then((cache) => cache.put(request, copy)));
+    event.waitUntil(caches.open(LIB_CACHE).then((cache) => cache.put(request, copy)));
   }
   return response;
 }
@@ -118,11 +118,8 @@ self.addEventListener("fetch", (event) => {
 
   if (url.origin === self.location.origin) {
     if (url.pathname.includes("/data/") || /\.pdf$/i.test(url.pathname) || /\/__(login|logout)$/.test(url.pathname)) return;
-    event.respondWith(networkFirst(event));
+    event.respondWith(LIBRERIA.test(url.pathname) ? cacheFirst(event) : networkFirst(event));
     return;
   }
-  if (CDN_HOSTS.includes(url.hostname)) {
-    event.respondWith(cacheFirst(event));
-  }
-  // Cualquier otro origen (imágenes de mapas, etc.): sin intervenir.
+  // Cualquier otro origen (imágenes de mapas, video, clima): sin intervenir.
 });

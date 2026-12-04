@@ -28,11 +28,11 @@
     (n) => "presentacion/" + encodeURIComponent(n)
   );
   const LIB = {
-    src: "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js",
+    src: "../assets/vendor/pdfjs-dist@3.11.174/build/pdf.min.js",
     integrity: "sha384-/1qUCSGwTur9vjf/z9lmu/eCUYbpOTgSjmpbMQZ1/CtX2v/WcAIKqRv+U1DUCG6e",
   };
   const WORKER = {
-    src: "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js",
+    src: "../assets/vendor/pdfjs-dist@3.11.174/build/pdf.worker.min.js",
     integrity: "sha384-SnzOobpRMLXZ52iJvZm/C0fYw0OQemTXzTjIsdsfMcrCtCEe9qgzxTd3RSklO5x2",
   };
   const MAX_ANCHO_PX = 1800; // tope del lienzo de cada diapositiva sin zoom

@@ -2,7 +2,8 @@
  * ayuda.js — utilidades de las pruebas en el navegador (tests/e2e).
  *
  *  - test: igual que el de Playwright, pero cada prueba falla si la
- *    página tiene errores de JavaScript, y bloquea las imágenes del mapa
+ *    página tiene errores de JavaScript o si la política de seguridad
+ *    (CSP de functions/_middleware.js) bloquea algo, y bloquea las imágenes del mapa
  *    (servidores externos: si fallan, la prueba no debe depender de ellos).
  *  - datos(): los JSON del repositorio, para comparar la página contra
  *    los datos reales (así las pruebas no fallan cuando se sube un Excel).
@@ -46,9 +47,17 @@ const hoyMexico = () =>
 const test = base.test.extend({
   // Errores que una prueba provoca a propósito (lista de expresiones regulares).
   erroresEsperados: [[], { option: true }],
-  page: async ({ page, erroresEsperados }, use) => {
+  // Bloqueos de la CSP que una prueba provoca a propósito (expresiones regulares).
+  bloqueosCspEsperados: [[], { option: true }],
+  page: async ({ page, erroresEsperados, bloqueosCspEsperados }, use) => {
     const errores = [];
+    const bloqueosCsp = [];
     page.on("pageerror", (e) => !erroresEsperados.some((re) => re.test(e.message)) && errores.push(e.message));
+    // Chrome avisa en la consola cada cosa que la CSP bloquea ("Refused to …").
+    page.on(
+      "console",
+      (m) => /Content Security Policy/i.test(m.text()) && !bloqueosCspEsperados.some((re) => re.test(m.text())) && bloqueosCsp.push(m.text())
+    );
     await page.route(/arcgisonline\.com|tile\.openstreetmap\.org/, (r) => r.abort());
     // Clima de la CDMX en el portal: respuesta fija, sin salir a internet.
     await page.route(/api\.open-meteo\.com/, (r) =>
@@ -56,6 +65,7 @@ const test = base.test.extend({
     );
     await use(page);
     base.expect(errores, "errores de JavaScript en la página").toEqual([]);
+    base.expect(bloqueosCsp, "la política de seguridad (CSP) bloqueó algo").toEqual([]);
   },
 });
 

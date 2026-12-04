@@ -3,6 +3,9 @@
 const { test, expect, FICHA_CARTERA, FICHA_ANTE } = require("./ayuda.js");
 
 const AXE = require.resolve("axe-core/axe.min.js");
+// axe se inyecta como script en línea, que la CSP del sitio (con razón) bloquea:
+// en estas pruebas el navegador ignora la CSP (las demás pruebas sí la aplican).
+test.use({ bypassCSP: true });
 const REGLAS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"];
 
 /** Revisa la página tal como está y falla con la lista de problemas. */
