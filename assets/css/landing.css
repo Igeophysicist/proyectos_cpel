@@ -219,6 +219,63 @@ b.semana-item__nota{color:var(--ink-900);}
   .semana-card{padding:var(--space-3);}
 }
 
+/* ---------- Resumen (resumen-portal.js) ---------- */
+.resumen{margin-bottom:var(--space-6);}
+.section-title--resumen{letter-spacing:.06em; font-size:12px;}
+.resumen-kpis{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--space-3); margin-bottom:var(--space-3);}
+.rkpi{
+  display:flex; flex-direction:column; gap:4px; padding:var(--space-3); border-radius:var(--radius-m);
+  background:var(--surface); border:1px solid var(--border); box-shadow:var(--shadow-card); color:inherit; text-decoration:none;
+  transition:transform .15s ease, box-shadow .15s ease;
+}
+.rkpi:hover{transform:translateY(-2px);}
+.rkpi:focus-visible{outline:2px solid var(--gold-500); outline-offset:2px;}
+.rkpi__label{font-size:11.5px; font-weight:700; color:var(--ink-500);}
+.rkpi__valor{font-size:26px; font-weight:800; color:var(--teal-900); line-height:1.1; font-variant-numeric:tabular-nums;}
+.rkpi__valor small{font-size:12px; font-weight:600; color:var(--ink-500);}
+.rkpi__meta{font-size:11.5px; color:var(--ink-500); line-height:1.35;}
+.rkpi__barra{display:flex; height:6px; border-radius:99px; overflow:hidden; background:var(--surface-sunken);}
+.rkpi__seg--a{background:#1e7a52;} .rkpi__seg--b{background:#b68a2e;} .rkpi__seg--c{background:#b83b3b;}
+.rkpi__barra--doble{position:relative;}
+.rkpi__barra--doble span{position:absolute; left:0; top:0; bottom:0; border-radius:inherit;}
+.rkpi__prog{background:#e2cf9f;} .rkpi__real{background:var(--teal-700);}
+.resumen-cols{display:grid; grid-template-columns:3fr 2fr; gap:var(--space-3); align-items:start;}
+.resumen-card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-l); box-shadow:var(--shadow-card); padding:var(--space-4);}
+.resumen-card:focus{outline:none;}
+.resumen-card__titulo{font-size:15px; font-weight:700; color:var(--teal-900); margin:0;}
+.resumen-card__sub{font-size:12px; color:var(--ink-500); margin:2px 0 var(--space-2);}
+.resumen-vacio{font-size:13px; color:var(--ink-500); margin:var(--space-2) 0 0;}
+.agenda{list-style:none; margin:0; padding:0;}
+.agenda-dia{border-top:1px solid var(--border); padding:var(--space-2) 0;}
+.agenda-dia__fecha{font-size:11px; font-weight:700; color:var(--ink-500); text-transform:uppercase; letter-spacing:.3px;}
+.agenda-dia__fecha--hoy{color:var(--gold-700);}
+.agenda-items{list-style:none; margin:4px 0 0; padding:0; display:flex; flex-direction:column; gap:5px;}
+.agenda-item{display:grid; grid-template-columns:auto 1fr; column-gap:8px; align-items:baseline;}
+.agenda-item__cartera{grid-row:span 2; font-size:10.5px; font-weight:700; border-radius:99px; padding:2px 8px; align-self:start; margin-top:1px;}
+.agenda-item__cartera--mixtos{background:#fdebd6; color:#8a4a0c;}
+.agenda-item__cartera--cartera{background:#e0ecf8; color:#1d4f8f;}
+.agenda-item__proyecto{font-size:13px; font-weight:700; color:var(--teal-800); text-decoration:none;}
+.agenda-item__proyecto:hover{text-decoration:underline;}
+.agenda-item__evento{font-size:12px; color:var(--ink-700);}
+.resumen-mas{
+  margin-top:var(--space-2); width:100%; padding:8px; border-radius:var(--radius-m); border:1px solid var(--border);
+  background:var(--surface-sunken); color:var(--teal-800); font:inherit; font-size:12.5px; font-weight:700; cursor:pointer;
+}
+.resumen-mas:focus-visible{outline:2px solid var(--gold-500); outline-offset:2px;}
+.atencion{list-style:none; margin:0; padding:0;}
+.atencion-item{border-top:1px solid var(--border); padding:var(--space-2) 0; display:flex; flex-direction:column; gap:2px;}
+.atencion-item__proyecto{font-size:13px; font-weight:700; color:var(--teal-800); text-decoration:none;}
+.atencion-item__proyecto:hover{text-decoration:underline;}
+.atencion-item__dato{font-size:12.5px; font-weight:700; color:#7f6122;}
+.atencion-item__dato--grave{color:#b83b3b;}
+.atencion-item__nota{font-size:11.5px; color:var(--ink-500);}
+@media (max-width:680px){
+  .resumen-cols{grid-template-columns:1fr;}
+}
+@media (max-width:380px){
+  .rkpi__valor{font-size:21px;}
+}
+
 /* ---------- Títulos de sección ---------- */
 .section-title{font-size:13px; font-weight:700; color:var(--ink-700); margin-bottom:var(--space-3); text-align: center;}
 /* "ACTUALIZACIONES": pastilla dorada para que se distinga del resto. */

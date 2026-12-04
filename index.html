@@ -100,6 +100,16 @@
       </template>
     </div>
   
+    <!-- Resumen de las carteras (resumen-portal.js); aparece cuando cargan los datos. -->
+    <section class="resumen" id="resumen" aria-labelledby="resumenTitulo" hidden>
+      <h2 class="section-title section-title--resumen" id="resumenTitulo">RESUMEN</h2>
+      <div class="resumen-kpis" id="resumenKpis"></div>
+      <div class="resumen-cols">
+        <article class="resumen-card" id="resumenAgenda" tabindex="-1"></article>
+        <article class="resumen-card" id="resumenAtencion"></article>
+      </div>
+    </section>
+
     <section class="semana" id="semana" aria-labelledby="semanaTitulo" hidden>
       <h2 class="section-title section-title--actualizaciones" id="semanaTitulo">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 12a8 8 0 01-13.7 5.6M4 12a8 8 0 0113.7-5.6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M18 3v3.8h-3.8M6 21v-3.8h3.8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -141,6 +151,12 @@
   <script src="assets/js/shared/pwa.js"></script>
   <script src="assets/js/landing.js"></script>
   <script src="assets/js/clima-cdmx.js"></script>
+  <script src="cartera-mixtos/assets/js/grupo.js"></script>
+  <script src="cartera-mixtos/assets/js/tramites.js"></script>
+  <script src="cartera-mixtos/assets/js/kpis.js"></script>
+  <script src="cartera-cpel/assets/js/avance.js"></script>
+  <script src="assets/js/resumen-calc.js"></script>
+  <script src="assets/js/resumen-portal.js"></script>
   <script src="assets/js/semana-resumen.js"></script>
   <script src="assets/js/semana-portal.js"></script>
 </body>
