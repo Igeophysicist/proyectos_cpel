@@ -383,3 +383,44 @@ test("ficha: apartado CENACE después de Financiero, con los montos del Excel; s
     await expect(page.locator("#detail .detail__section-title", { hasText: "CENACE" })).toHaveCount(0);
   }
 });
+
+test("Tabla comparativa: Ver como Tabla, ordenar por encabezado, respeta filtros y abre la ficha", async ({ page }) => {
+  const { mixtos } = datos();
+  await page.goto("/cartera-mixtos/");
+  await cargado(page);
+  await page.click('#vista-toggle [data-vista="tabla"]');
+  await expect(page).toHaveURL(/vista=tabla/);
+  await expect(page.locator("#project-list")).toBeHidden();
+  await expect(page.locator("#sort-select")).toBeHidden(); // en la tabla se ordena con los encabezados
+  const filas = page.locator("#project-table tbody tr");
+  await expect(filas).toHaveCount(mixtos.length);
+
+  // Orden inicial: Global de mayor a menor.
+  const globalDe = (r) => parseFloat(String(r.Global).replace("%", ""));
+  const mayor = [...mixtos].sort((a, b) => globalDe(b) - globalDe(a))[0];
+  await expect(page.locator('#project-table th[aria-sort="descending"]')).toContainText("Global");
+  await expect(filas.first().locator(".tablac__abrir")).toHaveText(mayor.nombre);
+
+  // Tocar "Proyecto" ordena A-Z; otra vez, Z-A.
+  const nombres = mixtos.map((r) => r.nombre).sort((a, b) => a.localeCompare(b, "es", { sensitivity: "base" }));
+  await page.click('.tablac__orden[data-col="proyecto"]');
+  await expect(page.locator('#project-table th[aria-sort="ascending"]')).toContainText("Proyecto");
+  await expect(filas.first().locator(".tablac__abrir")).toHaveText(nombres[0]);
+  await page.click('.tablac__orden[data-col="proyecto"]');
+  await expect(filas.first().locator(".tablac__abrir")).toHaveText(nombres.at(-1));
+
+  // La búsqueda también filtra la tabla, y el nombre abre la ficha.
+  await page.fill("#search-input", mayor.nombre);
+  await expect(filas).toHaveCount(1);
+  await filas.first().locator(".tablac__abrir").click();
+  await expect(page.locator("#detail.is-open #detail-title")).toHaveText(mayor.nombre);
+
+  // El enlace conserva la tabla; "Tarjetas" vuelve al listado.
+  await page.goto("/cartera-mixtos/?vista=tabla");
+  await cargado(page);
+  await expect(page.locator("#project-table .tablac")).toBeVisible();
+  await page.click('#vista-toggle [data-vista="tarjetas"]');
+  await expect(page.locator("#project-list")).toBeVisible();
+  await expect(page.locator("#project-table")).toBeHidden();
+  await expect(page).not.toHaveURL(/vista=tabla/);
+});

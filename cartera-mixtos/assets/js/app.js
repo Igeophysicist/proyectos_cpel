@@ -37,7 +37,15 @@
     rankingHint: document.getElementById("ranking-hint"),
     dataDate: document.getElementById("data-date"),
     sortSelect: document.getElementById("sort-select"),
+    vistaToggle: document.getElementById("vista-toggle"),
+    projectList: document.getElementById("project-list"),
+    projectTable: document.getElementById("project-table"),
   };
+  // Listado como tarjetas o como tabla comparativa (shared/tabla.js; ?vista=tabla).
+  // Mixtos 2da Ronda usa esta misma página sin la tabla (sin #vista-toggle).
+  const hayTabla = Boolean(els.vistaToggle && els.projectTable && window.TablaComparativa && window.AppTablaMixtos);
+  let vista = "tarjetas";
+  let ordenTabla = hayTabla ? window.AppTablaMixtos.ORDEN_INICIAL : null;
 
   // Espera tras la última tecla antes de volver a filtrar y redibujar
   // (gráficas, mapa y lista se reconstruyen en cada render).
@@ -52,6 +60,7 @@
     const prioritarios = window.AppCharts.renderRanking("ranking", filtered, openDetail);
     els.rankingHint.textContent = `${prioritarios} proyecto${prioritarios === 1 ? "" : "s"}`;
     window.AppUI.renderProjectList("project-list", "list-count", window.AppOrden.ordenar(filtered, orden), openDetail);
+    if (hayTabla) renderTabla(filtered);
     window.AppMap.renderProjects(filtered);
 
     const geoCount = filtered.filter((p) => p.geo).length;
@@ -67,6 +76,27 @@
     syncUrl();
   }
 
+  /** Tabla comparativa con los proyectos filtrados (o las tarjetas, según "vista"). */
+  function renderTabla(filtered) {
+    const enTabla = vista === "tabla";
+    els.vistaToggle.innerHTML = window.TablaComparativa.BOTONES_VISTA(vista);
+    els.projectList.hidden = enTabla;
+    els.projectTable.hidden = !enTabla;
+    els.sortSelect.closest(".list-toolbar__orden").hidden = enTabla;
+    if (!enTabla) return;
+    window.TablaComparativa.render(els.projectTable, {
+      columnas: window.AppTablaMixtos.columnas,
+      filas: filtered,
+      orden: ordenTabla,
+      etiqueta: "Tabla comparativa de proyectos Mixtos",
+      alAbrir: (p) => openDetail(p.id),
+      alOrdenar: (o) => {
+        ordenTabla = o;
+        renderTabla(filtered);
+      },
+    });
+  }
+
   /** Deja en la dirección la vista actual (ver url-state.js). */
   function syncUrl() {
     window.AppUrlState.write({
@@ -75,6 +105,7 @@
       tab: currentTab,
       proyecto: openProjectSlug,
       orden,
+      vista,
     });
   }
 
@@ -97,6 +128,7 @@
     if (view.tab) switchTab(view.tab);
     orden = window.AppOrden.valida(view.orden);
     els.sortSelect.value = orden;
+    if (hayTabla) vista = view.vista;
     return view;
   }
 
@@ -208,6 +240,16 @@
       orden = window.AppOrden.valida(els.sortSelect.value);
       render();
     });
+
+    if (hayTabla) {
+      els.vistaToggle.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-vista]");
+        if (!btn || btn.dataset.vista === vista) return;
+        vista = btn.dataset.vista;
+        render();
+        els.vistaToggle.querySelector(`[data-vista="${vista}"]`).focus(); // el botón se vuelve a pintar
+      });
+    }
 
     els.filterBtn.addEventListener("click", openFilters);
     els.filters.querySelector(".filters__scrim").addEventListener("click", closeFilters);

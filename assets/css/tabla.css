@@ -1,0 +1,60 @@
+/* =======================================================================
+   tabla.css — tabla comparativa ordenable y botones "Tarjetas | Tabla"
+   (assets/js/shared/tabla.js). La usan Mixtos y la pantalla de proyectos
+   de Cartera CPEL; los colores vienen de base.css.
+   ======================================================================= */
+
+/* Botones "Ver como: Tarjetas | Tabla" */
+.vista-toggle{display:inline-flex; align-items:center; gap:4px; font-size:12.5px; color:var(--ink-500); white-space:nowrap;}
+.vista-toggle__txt{margin-right:2px;}
+.vista-toggle__btn{
+  font-family:var(--font); font-size:12.5px; font-weight:700; color:var(--teal-800); cursor:pointer;
+  background:var(--surface); border:1px solid var(--border-strong); padding:5px 11px; border-radius:99px;
+  transition:background .15s ease, color .15s ease;
+}
+.vista-toggle__btn[aria-pressed="true"]{background:var(--teal-800); border-color:var(--teal-800); color:#fff;}
+.vista-toggle__btn:focus-visible{outline:2px solid var(--gold-500); outline-offset:2px;}
+
+/* Tabla: se desplaza a los lados; la primera columna (proyecto) queda fija. */
+/* Alto máximo: así el encabezado queda fijo al recorrer las filas. */
+.tablac{
+  overflow:auto; max-width:100%; max-height:min(72vh, 900px); background:var(--surface); border:1px solid var(--border);
+  border-radius:var(--radius-l); box-shadow:var(--shadow-card);
+}
+.tablac:focus-visible{outline:2px solid var(--gold-500); outline-offset:2px;}
+.tablac__tabla{width:100%; border-collapse:separate; border-spacing:0; font-size:12.5px; font-variant-numeric:tabular-nums;}
+.tablac__tabla th, .tablac__tabla td{padding:8px 10px; border-bottom:1px solid var(--border); text-align:left; white-space:nowrap; color:var(--ink-700); background:var(--surface);}
+.tablac__tabla tbody tr:last-child > *{border-bottom:0;}
+.tablac__tabla tbody tr:hover > *{background:var(--surface-sunken);}
+.tablac__th{position:sticky; top:0; z-index:1; background:var(--surface-sunken) !important; padding:0 !important;}
+.tablac__orden{
+  display:flex; align-items:center; gap:4px; width:100%; padding:9px 10px; background:none; border:0; cursor:pointer;
+  font-family:var(--font); font-size:11.5px; font-weight:700; color:var(--ink-700); text-align:left; white-space:nowrap;
+}
+.tablac__num .tablac__orden{justify-content:flex-end;}
+.tablac__orden:focus-visible{outline:2px solid var(--gold-500); outline-offset:-2px;}
+.tablac__flecha{font-size:9px; color:var(--ink-500);}
+.tablac__th[aria-sort="ascending"] .tablac__flecha, .tablac__th[aria-sort="descending"] .tablac__flecha{color:var(--gold-700);}
+.tablac__num{text-align:right !important;}
+.tablac__fija{position:sticky; left:0; z-index:2; box-shadow:1px 0 0 var(--border); max-width:240px;}
+.tablac__th.tablac__fija{z-index:3;}
+.tablac__abrir{
+  background:none; border:0; padding:0; cursor:pointer; text-align:left; white-space:normal;
+  font-family:var(--font); font-size:12.5px; font-weight:700; color:var(--teal-800); line-height:1.3; min-width:150px;
+}
+.tablac__abrir:hover{text-decoration:underline;}
+.tablac__abrir:focus-visible{outline:2px solid var(--gold-500); outline-offset:2px; border-radius:2px;}
+.tablac__nd{color:var(--ink-500);}
+/* Chips de la tabla (grupo, semáforo) */
+.tablac__chip{display:inline-block; min-width:22px; text-align:center; padding:1px 8px; border-radius:99px; font-size:11.5px; font-weight:700;}
+.tablac__chip--a, .tablac__chip--ok{background:var(--status-a-bg); color:var(--status-a);}
+.tablac__chip--b, .tablac__chip--leve{background:var(--status-b-bg); color:var(--status-b-ink);}
+.tablac__chip--c, .tablac__chip--grave{background:var(--status-c-bg); color:var(--status-c);}
+.tablac__pct{font-weight:700; color:var(--ink-900);}
+/* Celular: columna del nombre más angosta, para ver más datos a la vez. */
+@media (max-width:600px){
+  .tablac__tabla{font-size:12px;}
+  .tablac__fija{max-width:150px;}
+  .tablac__abrir{min-width:110px; font-size:12px;}
+  .tablac__tabla th, .tablac__tabla td{padding:7px 8px;}
+}

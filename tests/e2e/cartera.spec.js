@@ -371,3 +371,25 @@ test("Plazos: los hitos del cronograma con su estado según la fecha de hoy", as
   await expect(ventana.locator(".tl__hito--hoy").first()).toContainText("Inicio de pruebas");
   await expect(ventana.locator(".tl__hoy")).toHaveCount(0);
 });
+
+test("Tabla comparativa en la pantalla de proyectos: primero el mayor atraso, ordenar y abrir la ficha", async ({ page }) => {
+  const { cartera } = datos();
+  await page.goto("/cartera-cpel/");
+  await expect(page.locator("#vistaToggle")).toBeVisible();
+  await page.click('#vistaToggle [data-vista="tabla"]');
+  await expect(page).toHaveURL(/vista=tabla/);
+  await expect(page.locator("#vistaGrid")).toBeHidden();
+  const filas = page.locator("#vistaTabla tbody tr");
+  await expect(filas).toHaveCount(cartera.length);
+  const n = (v) => parseFloat(String(v).replace("%", ""));
+  const peor = [...cartera].sort((a, b) => n(a.avanceReal) - n(a.avanceProg) - (n(b.avanceReal) - n(b.avanceProg)))[0];
+  await expect(page.locator('#vistaTabla th[aria-sort="ascending"]')).toContainText("Diferencia");
+  await expect(filas.first().locator(".tablac__abrir")).toHaveText(peor.nombre.trim());
+  await page.click('.tablac__orden[data-col="real"]');
+  const masAvance = [...cartera].sort((a, b) => n(b.avanceReal) - n(a.avanceReal))[0];
+  await expect(filas.first().locator(".tablac__abrir")).toHaveText(masAvance.nombre.trim());
+  await filas.first().locator(".tablac__abrir").click();
+  await expect(page.locator("#projectName")).toHaveText(masAvance.nombre.trim());
+  await page.goBack();
+  await expect(page.locator("#vistaTabla .tablac")).toBeVisible();
+});
