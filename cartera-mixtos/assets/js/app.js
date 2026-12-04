@@ -249,6 +249,9 @@
       // ninguno (Mixtos 2da Ronda, todo "NoP"); aparece solo al marcar "P".
       document.getElementById("ranking").closest(".section").hidden = !projects.some((p) => p.prioritario);
 
+      // Botón "Reporte" (solo Mixtos I carga reporte.js).
+      if (window.AppReporte) window.AppReporte.init({ proyectos: () => allProjects, fecha: dataDate });
+
       const view = applyUrlState();
       render();
       els.loader.classList.add("is-hidden");
