@@ -18,6 +18,11 @@ on:
     branches: [main]
   workflow_dispatch:
 
+# Solo lectura: este flujo no escribe en el repositorio (el artefacto con
+# los resultados se sube con el token propio de Actions).
+permissions:
+  contents: read
+
 concurrency:
   group: navegador-${{ github.ref }}
   cancel-in-progress: true

@@ -4,6 +4,10 @@ on:
   push:
   pull_request:
 
+# Solo lectura: este flujo no escribe en el repositorio.
+permissions:
+  contents: read
+
 jobs:
   check:
     runs-on: ubuntu-latest
