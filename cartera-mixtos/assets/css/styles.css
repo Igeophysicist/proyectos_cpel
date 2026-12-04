@@ -233,10 +233,7 @@ a{color:inherit;}
 .leaflet-tooltip.region-label::before{display:none;}
 
 /* ---------- Lista de proyectos ---------- */
-.list-toolbar{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--space-2); margin-bottom:var(--space-3);}
-.list-toolbar__orden[hidden]{display:none;}
-/* En "Ver como: Tabla" las tarjetas se ocultan (el display de .project-list ganaba a [hidden]). */
-.project-list[hidden]{display:none !important;}
+.list-toolbar{display:flex; align-items:center; justify-content:space-between; gap:var(--space-2); margin-bottom:var(--space-3);}
 .list-toolbar__orden{display:flex; align-items:center; justify-content:flex-end; gap:6px; flex:1; min-width:0; font-size:12.5px; color:var(--ink-500); white-space:nowrap;}
 .list-toolbar__orden .sortsel{min-width:0; max-width:240px; flex:0 1 auto; text-overflow:ellipsis; font-family:var(--font); font-weight:600; color:var(--teal-800); cursor:pointer;}
 .list-toolbar__count{font-size:13px; color:var(--ink-500); white-space:nowrap;}

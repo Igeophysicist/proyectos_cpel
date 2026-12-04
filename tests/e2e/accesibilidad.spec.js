@@ -42,16 +42,6 @@ test("portal sin problemas de accesibilidad", async ({ page }) => {
   await revisar(page, "portal: colaboradores");
 });
 
-test("tablas comparativas (Mixtos y Cartera) sin problemas de accesibilidad", async ({ page }) => {
-  await page.goto("/cartera-mixtos/?vista=tabla");
-  await mixtosCargado(page);
-  await expect(page.locator("#project-table .tablac")).toBeVisible();
-  await revisar(page, "Mixtos: tabla");
-  await page.goto("/cartera-cpel/?vista=tabla");
-  await expect(page.locator("#vistaTabla .tablac")).toBeVisible();
-  await revisar(page, "Cartera: tabla");
-});
-
 test("Cartera y sus ventanas sin problemas de accesibilidad", async ({ page }) => {
   await page.goto("/cartera-cpel/");
   await expect(page.locator("#vistaGrid .vcard").first()).toBeVisible();

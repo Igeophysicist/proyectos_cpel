@@ -11,13 +11,10 @@
  *    o del teléfono regresan a la vista; en la vista, la flecha va al portal.
  *
  * Requiere: shared/text-utils.js, hero.js y map.js (CarteraMap).
- * Expone: window.CarteraVista.instalar({ titulo, proyectos, abrir, cerrar, tabla })
+ * Expone: window.CarteraVista.instalar({ titulo, proyectos, abrir, cerrar })
  *   proyectos: () => [{ nombre, tecnologia }]
  *   abrir:     (i) => muestra la ficha del proyecto i (selector, ficha…)
  *   cerrar:    () => al volver a la vista (cerrar ventanas, etc.)
- *   tabla:     opcional { columnas, orden } para "Ver como: Tarjetas | Tabla"
- *              (shared/tabla.js; ?vista=tabla en la dirección). Necesita
- *              #vistaToggle y #vistaTabla en la página.
  * Devuelve { iniciar } para llamar cuando ya cargaron los datos y el KML.
  */
 (function (global) {
@@ -28,11 +25,7 @@
   const COLORES = { solar: "#c9932e", eolica: "#2f7fa8", hidro: "#1f6f8b", otra: "#5f6966" };
   const NOMBRE_TIPO = { solar: "Solar", eolica: "Eólica", hidro: "Hidráulica", otra: "Otra" };
 
-  function instalar({ titulo, proyectos, abrir, cerrar = () => {}, tabla = null }) {
-    const T = global.TablaComparativa;
-    const conTabla = Boolean(tabla && T && $("vistaToggle") && $("vistaTabla"));
-    let comoTabla = conTabla && new URLSearchParams(global.location.search).get("vista") === "tabla";
-    let ordenTabla = tabla && tabla.orden;
+  function instalar({ titulo, proyectos, abrir, cerrar = () => {} }) {
     const enVista = () => document.body.classList.contains("modo-vista");
     const proyectoEnUrl = () => new URLSearchParams(global.location.search).get("proyecto");
     const indiceDesdeUrl = () => {
@@ -56,28 +49,6 @@
         .join("");
     }
 
-    /** Tarjetas o tabla comparativa, según "Ver como". */
-    function lista() {
-      if (!conTabla) return tarjetas();
-      $("vistaToggle").hidden = false;
-      $("vistaToggle").innerHTML = T.BOTONES_VISTA(comoTabla ? "tabla" : "tarjetas");
-      $("vistaGrid").hidden = comoTabla;
-      $("vistaTabla").hidden = !comoTabla;
-      if (!comoTabla) return tarjetas();
-      const filas = proyectos();
-      T.render($("vistaTabla"), {
-        columnas: tabla.columnas,
-        filas,
-        orden: ordenTabla,
-        etiqueta: `Tabla comparativa de ${titulo}`,
-        alAbrir: (p) => abrirDesdeVista(filas.indexOf(p)),
-        alOrdenar: (o) => {
-          ordenTabla = o;
-          lista();
-        },
-      });
-    }
-
     function mapa() {
       const items = proyectos().map((p, i) => ({ i, nombre: p.nombre, color: COLORES[global.CarteraHero.tipo(p.tecnologia)] }));
       const conUbicacion = global.CarteraMap.mostrarTodos("vistaMapa", items, abrirDesdeVista);
@@ -96,7 +67,7 @@
       const n = proyectos().length;
       const fecha = $("dataDate") ? $("dataDate").textContent : "";
       $("vistaSub").textContent = [`${n} proyecto${n === 1 ? "" : "s"}`, fecha].filter(Boolean).join(" · ");
-      lista();
+      tarjetas();
       // El mapa necesita el contenedor ya visible para medirse.
       requestAnimationFrame(mapa);
       $("backLink").href = "../index.html";
@@ -121,17 +92,6 @@
       if (!p) return;
       global.history.pushState({ desdeVista: true }, "", `?proyecto=${encodeURIComponent(slugify(p.nombre))}`);
       abrirFicha(i);
-    }
-
-    if (conTabla) {
-      $("vistaToggle").addEventListener("click", (e) => {
-        const btn = e.target.closest("[data-vista]");
-        if (!btn || (btn.dataset.vista === "tabla") === comoTabla) return;
-        comoTabla = btn.dataset.vista === "tabla";
-        global.history.replaceState(global.history.state, "", global.location.pathname + (comoTabla ? "?vista=tabla" : ""));
-        lista();
-        $("vistaToggle").querySelector(`[data-vista="${btn.dataset.vista}"]`).focus(); // el botón se vuelve a pintar
-      });
     }
 
     $("vistaGrid").addEventListener("click", (e) => {

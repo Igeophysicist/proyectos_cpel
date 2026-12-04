@@ -294,42 +294,6 @@
       </ol>`;
   }
 
-  /** Columnas de la tabla comparativa de la pantalla de proyectos (shared/tabla.js). */
-  function columnasTabla() {
-    const { formatPct, formatPts } = window.TextUtils;
-    const A = window.CarteraAvance;
-    const num = (v) => parseNumber(v);
-    const dif = (p) => (Number.isFinite(num(p.avanceReal)) && Number.isFinite(num(p.avanceProg)) ? Math.round((num(p.avanceReal) - num(p.avanceProg)) * 100) / 100 : null);
-    const fechaDe = (v) => {
-      const d = parseDate(String(v ?? ""));
-      return d ? d.getTime() : null;
-    };
-    const fecha = (v) => esc(formatDateShort(parseDate(String(v ?? ""))));
-    const pctCol = (id, titulo, campo) => ({ id, titulo, tipo: "num", valor: (p) => num(p[campo]), celda: (p) => `<span class="tablac__pct">${formatPct(num(p[campo]))}</span>` });
-    return [
-      { id: "proyecto", titulo: "Proyecto", tipo: "texto", nombre: true, valor: (p) => p.nombre, celda: (p) => esc(p.nombre) },
-      pctCol("prog", "Programado", "avanceProg"),
-      pctCol("real", "Real", "avanceReal"),
-      {
-        id: "dif",
-        titulo: "Diferencia",
-        tipo: "num",
-        dir: "asc", // primero el mayor atraso
-        valor: dif,
-        celda: (p) => {
-          const d = dif(p);
-          return `<span class="tablac__chip tablac__chip--${A.semaforo(d)}">${d > 0 ? "+" : d < 0 ? "−" : ""}${formatPts(Math.abs(d))} pts</span>`;
-        },
-      },
-      pctCol("finProg", "Financiero prog.", "avanfinProg"),
-      pctCol("finReal", "Financiero real", "avanfinReal"),
-      { id: "tecnologia", titulo: "Tecnología", tipo: "texto", valor: (p) => p.tecnologia || null, celda: (p) => esc(p.tecnologia) },
-      { id: "ubicacion", titulo: "Ubicación", tipo: "texto", valor: (p) => p.ubicacion || null, celda: (p) => esc(p.ubicacion) },
-      { id: "inicio", titulo: "Inicio", tipo: "num", dir: "asc", valor: (p) => fechaDe(p.plazo_inicio_fecha), celda: (p) => fecha(p.plazo_inicio_fecha) },
-      { id: "operacion", titulo: "Operación", tipo: "num", dir: "asc", valor: (p) => fechaDe(p.plazo_operacion_fecha), celda: (p) => fecha(p.plazo_operacion_fecha) },
-    ];
-  }
-
   /** Porcentaje redondeado a 2 decimales ("30.764" o "30.764%" -> 30.76). */
   function pct(value) {
     const n = parseNumber(value);
@@ -363,13 +327,7 @@
       poblarSelector();
       await Promise.all([kmlListo, hitosListos]);
       // Pantalla previa para elegir el proyecto, o la ficha si la dirección trae ?proyecto= (vista.js).
-      window.CarteraVista.instalar({
-        titulo: "Cartera CPEL",
-        proyectos: () => proyectos,
-        abrir: seleccionar,
-        cerrar: cerrarTodas,
-        tabla: { columnas: columnasTabla(), orden: { col: "dif", dir: "asc" } },
-      }).iniciar();
+      window.CarteraVista.instalar({ titulo: "Cartera CPEL", proyectos: () => proyectos, abrir: seleccionar, cerrar: cerrarTodas }).iniciar();
     } catch (err) {
       console.error(err);
       // Copia vieja de la página con scripts nuevos (app instalada): recarga una vez.

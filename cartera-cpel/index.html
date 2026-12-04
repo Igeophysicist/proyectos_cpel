@@ -19,7 +19,6 @@
 <link rel="stylesheet" href="../assets/css/base.css" />
 <link rel="stylesheet" href="../assets/css/landing.css" />
 <link rel="stylesheet" href="assets/css/cartera.css" />
-<link rel="stylesheet" href="../assets/css/tabla.css" />
 </head>
 <body>
   <!-- Sin ?proyecto= se entra a la pantalla previa: desde el primer instante
@@ -53,8 +52,6 @@
     <div class="vista__head">
       <h1 class="vista__titulo">Proyectos de la cartera</h1>
       <p class="vista__sub" id="vistaSub"><span class="esq esq--texto" style="width:45%"></span></p>
-      <!-- Ver como Tarjetas o Tabla comparativa (vista.js + shared/tabla.js) -->
-      <div class="vista-toggle" id="vistaToggle" role="group" aria-label="Ver proyectos como" hidden></div>
     </div>
     <div class="vista-grid" id="vistaGrid" aria-hidden="true">
       <span class="vcard vcard--esq"><span class="vcard__icono"></span><span class="vcard__info"><span class="esq esq--texto" style="width:85%"></span><span class="esq esq--texto" style="width:55%"></span></span></span>
@@ -64,7 +61,6 @@
       <span class="vcard vcard--esq"><span class="vcard__icono"></span><span class="vcard__info"><span class="esq esq--texto" style="width:85%"></span><span class="esq esq--texto" style="width:55%"></span></span></span>
       <span class="vcard vcard--esq"><span class="vcard__icono"></span><span class="vcard__info"><span class="esq esq--texto" style="width:85%"></span><span class="esq esq--texto" style="width:55%"></span></span></span>
     </div>
-    <div class="vista-tabla" id="vistaTabla" hidden></div>
     <section class="card vista-mapa">
       <h2 class="card__title">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 4v14M15 6v14" stroke="currentColor" stroke-width="2"/></svg>
@@ -364,7 +360,6 @@
   <script src="assets/js/avance.js"></script>
   <script src="assets/js/hero.js"></script>
   <script src="assets/js/video.js"></script>
-  <script src="../assets/js/shared/tabla.js"></script>
   <script src="assets/js/vista.js"></script>
   <script src="assets/js/cartera.js"></script>
 </body>
