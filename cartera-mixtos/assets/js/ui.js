@@ -77,6 +77,21 @@
       </div>`;
   }
 
+  /**
+   * Barra de avance de la ficha, con el mismo diseño que Cartera CPEL:
+   * nombre y porcentaje arriba, barra de 8 px abajo. Parque lleva el color
+   * de su grupo de atención; LT y Global, el verde azulado de la marca.
+   */
+  function detailProgress(label, pct, grupo) {
+    if (pct === null || pct === undefined) return "";
+    const info = grupo && GRUPO_INFO[grupo];
+    return `
+      <div class="dprog${info ? ` dprog--${info.css}` : ""}">
+        <div class="dprog__info"><span>${esc(label)}</span><span class="tabular">${formatPct(pct)}</span></div>
+        <span class="dprog__track"><span class="dprog__fill" style="--pct:${Math.min(pct, 100)}%"></span></span>
+      </div>`;
+  }
+
   const EVO_ICON = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 3v18h18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M7 15l4-4 3 3 6-7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   const MAPA_ICON = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 4v14M15 6v14" stroke="currentColor" stroke-width="2"/></svg>`;
   const TRAM_ICON = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5h11M9 12h11M9 19h11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M3.5 5l1.2 1.2L7 4M3.5 12l1.2 1.2L7 11M3.5 19l1.2 1.2L7 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -280,9 +295,9 @@
       <div class="detail__body">
         <div class="detail__section-title">Avance</div>
         <div class="detail-progress">
-          ${progressRow("Parque", p.parquePct, p.grupo)}
-          ${progressRow("LT", p.ltPct)}
-          ${progressRow("Global", p.globalPct)}
+          ${detailProgress("Parque", p.parquePct, p.grupo)}
+          ${detailProgress("LT", p.ltPct)}
+          ${detailProgress("Global", p.globalPct)}
         </div>
         ${acciones ? `<div class="detail__actions">${acciones}</div>` : ""}
         ${sections}

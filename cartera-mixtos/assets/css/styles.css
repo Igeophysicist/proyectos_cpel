@@ -7,7 +7,6 @@
 /* Tokens de marca y de estado: ../../assets/css/base.css (se carga antes).
    Ajustes propios de Mixtos: */
 :root{
-  --bg:#f3f5f4;       /* fondo un poco más verdoso que el del portal */
   --space-1:4px;      /* espacio mínimo de Mixtos */
   --tabbar-h:60px;
 }
@@ -529,6 +528,13 @@ html.dialogo-abierto{overflow:hidden;}
 .tram-list + .tram-falta{margin-top:var(--space-4);}
 .tram-falta b{color:var(--ink-900);}
 .detail-progress{display:flex; flex-direction:column; gap:10px; margin-top:2px;}
+/* Barras de la ficha: mismo diseño que el Avance General de Cartera CPEL. */
+.dprog__info{display:flex; justify-content:space-between; font-size:12.5px; font-weight:700; color:var(--teal-800); margin-bottom:3px;}
+.dprog__track{display:block; height:8px; border-radius:99px; background:var(--surface-sunken); overflow:hidden;}
+.dprog__fill{display:block; height:100%; border-radius:99px; background:var(--teal-700); width:var(--pct,0%); animation:bar-grow .7s ease-out;}
+.dprog--a .dprog__fill{background:var(--status-a);} .dprog--a .dprog__info{color:var(--status-a);}
+.dprog--b .dprog__fill{background:var(--status-b);} .dprog--b .dprog__info{color:var(--status-b-ink);}
+.dprog--c .dprog__fill{background:var(--status-c);} .dprog--c .dprog__info{color:var(--status-c);}
 .evolucion__chart{position:relative; height:200px; margin:var(--space-2) 0;}
 .evolucion__resumen{font-size:12.5px; color:var(--ink-700); line-height:1.5; margin:0;}
 .evolucion__resumen b{color:var(--ink-900);}
@@ -540,6 +546,10 @@ html.dialogo-abierto{overflow:hidden;}
   font-family:var(--font); font-weight:700; font-size:13.5px; cursor:pointer; white-space:nowrap;
 }
 .detail__mapbtn svg{flex:none; color:var(--gold-700);}
+/* Misma respuesta al tocar que los botones de Cartera CPEL (actionbar). */
+.detail__mapbtn{transition:background .15s ease, transform .1s ease;}
+.detail__mapbtn:hover{background:var(--surface-sunken);}
+.detail__mapbtn:active{background:var(--surface-sunken); transform:scale(.97);}
 /* Panel de Evolución: encima de la ficha cuando se abre desde ella. */
 .detail--evolucion{z-index:2100;}
 .evolucion__nota{font-size:11.5px; color:var(--ink-500); line-height:1.45; margin:var(--space-3) 0 0;}
