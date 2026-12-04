@@ -109,7 +109,7 @@ reescribe `map.js`.
   editando archivos de datos y se publica en GitHub Pages — un
   proyecto React/Vue añadiría un paso de compilación sin aportar
   beneficio aquí.
-- **Leaflet** (mapa) y **Chart.js** (gráficos), cargados por CDN.
+- **Leaflet** (mapa) y **Chart.js** (gráficos), copiados en `assets/vendor/` (ver `assets/vendor/README.md`).
   Ambas son ligeras, muy usadas y no requieren licencia.
 - **Parser KML propio** (`kml-parser.js`, ~100 líneas) en vez de una
   librería externa (p. ej. `leaflet-omnivore`): los KML de este

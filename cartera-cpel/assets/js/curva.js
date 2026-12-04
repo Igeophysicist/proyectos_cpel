@@ -16,7 +16,7 @@
   const TREND_WINDOW = 6; // cortes reales usados para la tendencia
   const PROJECTION_DAYS = 28; // cuánto se dibuja la tendencia después del último corte
   const CHART_JS = {
-    src: "https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.js",
+    src: "../assets/vendor/chart.js@4.4.4/dist/chart.umd.js",
     integrity: "sha384-G436+Z2nlA8+PNoeRvWdxKbvOf8E/y+lYxqht2iBwNHTQDV5CJr3+AGVj8fGZi5t",
   };
 
