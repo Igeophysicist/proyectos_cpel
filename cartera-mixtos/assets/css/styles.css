@@ -86,11 +86,6 @@ a{color:inherit;}
   padding:0 var(--space-4);
 }
 .topbar__brand{display:flex; align-items:center; gap:var(--space-2); min-width:0;}
-.topbar__mark{
-  width:28px; height:28px; border-radius:7px;
-  background:linear-gradient(155deg, var(--gold-500), var(--gold-700));
-  flex:none;
-}
 .topbar__title{font-size:15px; font-weight:700; letter-spacing:.1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
 .topbar__subtitle{font-size:11px; color:#bcd0cb; white-space:nowrap;}
 .topbar__search{
@@ -133,7 +128,6 @@ a{color:inherit;}
 .tabgroup{display:none;}
 .tabgroup.is-active{display:block; animation:tab-fade .25s ease-out;}
 @keyframes tab-fade{ from{opacity:0;} to{opacity:1;} }
-.section-grid{display:flex; flex-direction:column; gap:var(--space-4);}
 
 /* ---------- Animaciones de entrada (reutilizadas en varias secciones) ---------- */
 @keyframes card-in{
@@ -184,7 +178,6 @@ a{color:inherit;}
 .chart-pair__item + .chart-pair__item{border-left:1px solid var(--border); padding-left:var(--space-3);}
 .chart-pair__title{font-size:12.5px; font-weight:700; color:var(--ink-700); text-align:center; margin:0 0 var(--space-2);}
 .chart-pair .chart-wrap{height:200px;}
-.chart-wrap.tall{height:270px;}
 /* Rueda por grupo: leyenda propia en una sola fila (charts.js) */
 .chart-pair .chart-wrap--dona{height:176px;}
 .dona-leyenda{display:flex; flex-wrap:nowrap; justify-content:center; gap:10px; margin-top:8px; font-size:11px; font-weight:600; color:var(--ink-700); white-space:nowrap;}
@@ -638,17 +631,6 @@ html.dialogo-abierto{overflow:hidden;}
 }
 .toast.is-visible{display:block; animation:toast-in .3s ease-out;}
 @keyframes toast-in{ from{opacity:0; transform:translateY(14px);} to{opacity:1; transform:translateY(0);} }
-.update-banner{
-  position:fixed; top:calc(12px + env(safe-area-inset-top,0px)); left:50%; transform:translateX(-50%);
-  z-index:1000; background:var(--teal-800); color:#fff; padding:10px 14px; border-radius:var(--radius-m);
-  box-shadow:var(--shadow-float); display:flex; align-items:center; gap:12px; font-size:13px;
-  max-width:calc(100% - 32px);
-}
-.update-banner button{
-  background:var(--gold-700); color:#fff; border:0; border-radius:6px; padding:6px 12px;
-  font-size:12.5px; font-weight:700; cursor:pointer; flex:none;
-}
-.update-banner.is-hidden{ display:none; }
 /* ---------- Logos institucionales (pie de página) ---------- */
 .brand-footer{
   display:flex; align-items:center; justify-content:center; gap:18px;
@@ -676,8 +658,6 @@ html.dialogo-abierto{overflow:hidden;}
 
   .kpis{grid-template-columns:repeat(5,minmax(0,1fr));}
   .kpis > .kpi:last-child:nth-child(odd){grid-column:auto;}
-  .section-grid{flex-direction:row;}
-  .section-grid > .section{flex:1;}
 
   #group-mapa.tabgroup{padding:0; max-width:none; margin-bottom:var(--space-5);}
   .map-heading{display:flex; align-items:baseline; justify-content:space-between; margin-bottom:var(--space-3);}
