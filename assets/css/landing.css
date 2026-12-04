@@ -4,43 +4,7 @@
    páginas se sientan parte del mismo sitio.
    ======================================================================= */
 
-:root{
-  /* Solo tema claro (ver <meta name="color-scheme">): el navegador no
-     oscurece el sitio por su cuenta ni sus controles (selects, inputs). */
-  color-scheme: only light;
-  --teal-900:#1b332f;
-  --teal-800:#234240;
-  --teal-700:#2e534f;
-  --teal-100:#e8efed;
-  --gold-700:#8a6a26;
-  --gold-500:#b6893a;
-  --sand-300:#c9b280;
-
-  --bg:#F3F3F3;
-  --surface:#ffffff;
-  --surface-sunken:#eef1f0;
-  --border:#dfe3e1;
-  --border-strong:#c7cdca;
-
-  --ink-900:#1a2422;
-  --ink-700:#3d4a47;
-  --ink-500:#5f6966; /* contraste ≥ 4.5 sobre los fondos grises */
-  --ink-on-dark:#eef3f1;
-
-  --radius-s:6px;
-  --radius-m:10px;
-  --radius-l:16px;
-  --space-1:2px;
-  --space-2:8px;
-  --space-3:12px;
-  --space-4:16px;
-  --space-5:24px;
-  --space-6:32px;
-  --shadow-card:0 1px 2px rgba(26,36,34,.06), 0 4px 16px rgba(26,36,34,.06);
-
-  --font: -apple-system, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  --topbar-h:56px;
-}
+/* Tokens de marca y de estado: base.css (se carga antes que este archivo). */
 
 *{box-sizing:border-box;}
 html,body{min-height:100%;}
@@ -194,13 +158,13 @@ a{color:inherit; text-decoration:none;}
 .semana-item__nota{font-size:12px; color:var(--ink-500);}
 b.semana-item__nota{color:var(--ink-900);}
 .semana-delta{font-size:13px; font-weight:700; white-space:nowrap; font-variant-numeric:tabular-nums;}
-.semana-delta--sube{color:#1e7a52;}
-.semana-delta--baja{color:#b83b3b;}
+.semana-delta--sube{color:var(--status-a);}
+.semana-delta--baja{color:var(--status-c);}
 .semana-delta--igual{color:var(--ink-500); font-weight:600;}
 .semana-grupo{display:inline-block; min-width:22px; text-align:center; padding:1px 7px; border-radius:999px; font-size:12px; font-weight:700;}
-.semana-grupo--a{background:#e4f3ec; color:#1e7a52;}
-.semana-grupo--b{background:#faf1de; color:#7f6122;}
-.semana-grupo--c{background:#fbe9e9; color:#b83b3b;}
+.semana-grupo--a{background:var(--status-a-bg); color:var(--status-a);}
+.semana-grupo--b{background:var(--status-b-bg); color:var(--status-b-ink);}
+.semana-grupo--c{background:var(--status-c-bg); color:var(--status-c);}
 
 /* Cartera: tabla compacta, una fila por proyecto */
 .semana-tabla{width:100%; border-collapse:collapse; font-size:12.5px; font-variant-numeric:tabular-nums;}

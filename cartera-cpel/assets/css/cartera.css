@@ -226,9 +226,9 @@ body.vista-cargando #vista{ display: block; }
   display: inline-flex; align-items: center; gap: 6px; border-radius: 99px; padding: 2px 10px;
 }
 /* Semáforo (avance.js): al día o adelantado, atraso leve, atraso mayor */
-.variance--ok{ background: var(--status-a-bg, #e4f3ec); color: #1e7a52; }
+.variance--ok{ background: var(--status-a-bg); color: var(--status-a); }
 .variance--leve{ background: #fbf0d9; color: #7f5a14; }
-.variance--grave{ background: var(--status-c-bg, #fbe9e9); color: #b83b3b; }
+.variance--grave{ background: var(--status-c-bg); color: var(--status-c); }
 .variance--sin{ background: var(--surface-sunken); color: var(--ink-500); }
 
 /* Avance general dividido: Físico | Financiero (cartera.js). Cada mitad
@@ -247,8 +247,8 @@ body.vista-cargando #vista{ display: block; }
 
 /* Cambio del Real desde el corte anterior, junto a "Real" (avance.js) */
 .avg__semana{ margin-left: 6px; font-size: 11.5px; font-weight: 700; }
-.avg__semana--sube{ color: #1e7a52; }
-.avg__semana--baja{ color: #b83b3b; }
+.avg__semana--sube{ color: var(--status-a); }
+.avg__semana--baja{ color: var(--status-c); }
 .avg__semana--igual{ color: var(--ink-500); }
 
 /* ---------- Tarjetas de relleno mientras cargan los datos ----------
@@ -290,9 +290,9 @@ body.vista-cargando #vista{ display: block; }
 .mini-row__val{ flex: none; min-width: 44px; white-space: nowrap; text-align: right; font-size: 11.5px; font-weight: 700; color: var(--ink-700); font-variant-numeric: tabular-nums; }
 /* Diferencia Real − Programado de cada área, con el color del semáforo (avance.js) */
 .mini-dif{ display: block; width: fit-content; margin: 7px 0 0 auto; font-size: 10.5px; font-weight: 700; border-radius: 99px; padding: 1px 8px; }
-.mini-dif--ok{ background: var(--status-a-bg, #e4f3ec); color: #1e7a52; }
+.mini-dif--ok{ background: var(--status-a-bg); color: var(--status-a); }
 .mini-dif--leve{ background: #fbf0d9; color: #7f5a14; }
-.mini-dif--grave{ background: var(--status-c-bg, #fbe9e9); color: #b83b3b; }
+.mini-dif--grave{ background: var(--status-c-bg); color: var(--status-c); }
 .mini-dif--sin{ background: var(--surface, #fff); color: var(--ink-700); }
 
 /* ---------- Hitos de pago (hitos.js) ---------- */
@@ -336,7 +336,7 @@ body.vista-cargando #vista{ display: block; }
 }
 .hito3__monto{ margin: 0 0 3px; font-size: 12.5px; color: var(--ink-900); font-variant-numeric: tabular-nums; }
 .hito3__fecha{ display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 11.5px; font-weight: 700; color: var(--gold-700); }
-.hito3__mas{ margin-top: 4px; font-size: 11px; color: #b83b3b; font-weight: 600; }
+.hito3__mas{ margin-top: 4px; font-size: 11px; color: var(--status-c); font-weight: 600; }
 .hito3--vacio .hito3__vacio{ margin: 2px 0 0; font-size: 12px; color: var(--ink-500); }
 .hitos-ver{
   width: 100%; margin-top: 10px; padding: 10px; border-radius: var(--radius-m); cursor: pointer;
@@ -347,13 +347,13 @@ body.vista-cargando #vista{ display: block; }
 
 /* Estatus (mismos colores en la ficha y en la ventana) */
 .hchip{ display: inline-flex; font-size: 10.5px; font-weight: 700; border-radius: 99px; padding: 2px 8px; white-space: nowrap; background: var(--surface-sunken); color: var(--ink-700); }
-.hchip--pagado{ background: #e4f3ec; color: #1e6b48; }
+.hchip--pagado{ background: var(--status-a-bg); color: #1e6b48; }
 .hchip--parcial{ background: var(--teal-100); color: var(--teal-800); }
 .hchip--transito{ background: #e6eefb; color: #2b5797; }
 .hchip--inconcluso{ background: #fdf1dc; color: #8a5a00; }
 .hcontrato{ font-size: 10.5px; font-weight: 700; color: var(--gold-700); background: #f6ead2; border-radius: 4px; padding: 1px 6px; }
 /* Marca pequeña de fecha vencida */
-.hvencida{ display: inline-flex; align-items: center; gap: 4px; font-size: 10.5px; font-weight: 700; color: #b83b3b; white-space: nowrap; }
+.hvencida{ display: inline-flex; align-items: center; gap: 4px; font-size: 10.5px; font-weight: 700; color: var(--status-c); white-space: nowrap; }
 .hvencida::before{ content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
 
 /* Ventana "Ver todos los hitos" */
@@ -513,8 +513,8 @@ body.vista-cargando #vista{ display: block; }
 /* Dos hitos el mismo día (hoy): el riel entre ellos ya está recorrido. */
 .tl__hito--hoy:has(+ .tl__tramo--pasado)::after{ border-left-style: solid; border-left-color: var(--teal-700); }
 .tl__hito--hoy .tl__punto{ background: var(--gold-500); border-color: var(--gold-500); color: #fff; box-shadow: 0 0 0 4px rgba(182,137,58,.25); }
-.tl__hito--hoy .tl__estado{ background: #f6ecd8; color: #6b5119; }
-.tl__hito--hoy .tl__fecha{ color: #6b5119; }
+.tl__hito--hoy .tl__estado{ background: var(--gold-bg); color: var(--gold-ink); }
+.tl__hito--hoy .tl__fecha{ color: var(--gold-ink); }
 .tl__fecha{ font-size: 12px; font-weight: 700; color: var(--ink-700); text-align: right; padding-top: 6px; white-space: nowrap; line-height: 1.35; }
 .tl__fecha-fin{ font-weight: 500; color: var(--ink-500); }
 .tl__punto{
@@ -529,18 +529,18 @@ body.vista-cargando #vista{ display: block; }
 /* Hitos */
 .tl__hito--pasado .tl__punto{ background: var(--teal-700); border-color: var(--teal-700); color: #fff; }
 .tl__hito--pasado .tl__estado{ background: #e2efe9; color: #1f5c45; }
-.tl__hito--proximo .tl__punto{ background: #fff; border-color: var(--gold-500); color: #6b5119; box-shadow: 0 0 0 4px rgba(182,137,58,.2); }
-.tl__hito--proximo .tl__estado{ background: #f6ecd8; color: #6b5119; }
+.tl__hito--proximo .tl__punto{ background: #fff; border-color: var(--gold-500); color: var(--gold-ink); box-shadow: 0 0 0 4px rgba(182,137,58,.2); }
+.tl__hito--proximo .tl__estado{ background: var(--gold-bg); color: var(--gold-ink); }
 .tl__hito--futuro .tl__nombre{ color: var(--ink-700); }
 /* Tramos (duración entre hitos): fila baja, sin punto */
 .tl__tramo .tl__punto{ visibility: hidden; height: 0; }
 .tl__tramo .tl__cuerpo{ padding: 0 0 12px; font-size: 11.5px; font-weight: 600; color: var(--ink-500); font-style: italic; }
 .tl__tramo .tl__cuerpo span{ font-weight: 500; }
 /* Hoy */
-.tl__hoy .tl__fecha{ color: #6b5119; }
+.tl__hoy .tl__fecha{ color: var(--gold-ink); }
 .tl__hoy .tl__punto{ width: 18px; height: 18px; margin-top: 5px; background: var(--gold-500); border-color: #fff; box-shadow: 0 0 0 2px var(--gold-500); }
 .tl__hoy .tl__cuerpo{ background: #fbf6ea; border: 1px solid #ead9b3; border-radius: var(--radius-m); padding: 6px 10px; margin-bottom: 14px; }
-.tl__hoy .tl__nombre{ color: #6b5119; font-size: 13px; }
+.tl__hoy .tl__nombre{ color: var(--gold-ink); font-size: 13px; }
 .tl__hoy .tl__rel{ color: #5c4a21; }
 .tl__mini{ height: 5px; border-radius: 99px; background: #ead9b3; margin-top: 6px; overflow: hidden; }
 .tl__mini i{ display: block; height: 100%; background: var(--gold-500); border-radius: inherit; animation: bar-grow .7s ease-out; }
