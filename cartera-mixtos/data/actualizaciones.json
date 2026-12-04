@@ -1399,7 +1399,7 @@
       ]
     },
     {
-      "excel": "2026-12-03T20:48:48.000Z",
+      "excel": "2026-12-03T23:56:52.000Z",
       "fecha": "2026-12-03",
       "cambios": [
         {
@@ -1506,7 +1506,7 @@
             "grupo": "B"
           },
           "ahora": {
-            "parque": 85,
+            "parque": 86,
             "grupo": "A"
           }
         },
@@ -1591,6 +1591,30 @@
           },
           "ahora": {
             "parque": 86,
+            "grupo": "A"
+          }
+        },
+        {
+          "slug": "energeo-los-molinos",
+          "nombre": "ENERGEO LOS MOLINOS",
+          "antes": {
+            "parque": 88,
+            "grupo": "A"
+          },
+          "ahora": {
+            "parque": 90.5,
+            "grupo": "A"
+          }
+        },
+        {
+          "slug": "sol-de-sonora-70",
+          "nombre": "SOL DE SONORA - 70",
+          "antes": {
+            "parque": 85,
+            "grupo": "A"
+          },
+          "ahora": {
+            "parque": 87.5,
             "grupo": "A"
           }
         }
