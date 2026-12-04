@@ -20,6 +20,13 @@
  *   POST /__login   valida la contraseña y crea la sesión
  *   GET  /__logout  cierra la sesión
  *
+ * ENCABEZADOS DE SEGURIDAD: toda respuesta (páginas, archivos, pantalla
+ * de contraseña, redirecciones) sale con SECURITY_HEADERS (abajo):
+ * política de contenido (CSP), sin incrustar el sitio en otros, sin
+ * adivinar tipos de archivo, etc. Si se agrega un servicio externo nuevo
+ * (otro proveedor de mapas o de video) hay que permitirlo en la CSP, o el
+ * navegador lo bloquea.
+ *
  * En GitHub Pages este archivo no hace nada (solo funciona en
  * Cloudflare Pages).
  */
@@ -37,6 +44,46 @@ const RENEW_WHEN_DAYS_LEFT = 15;
 const FAILED_LOGIN_DELAY_MS = 1500;
 
 const DAY_S = 24 * 60 * 60;
+
+/**
+ * Política de contenido (Content-Security-Policy). Solo se permite lo que
+ * el sitio usa:
+ *   - scripts: los del propio sitio (las librerías están en assets/vendor/)
+ *     y el script en línea de Cartera CPEL/Anteproyectos, por su huella
+ *     (INLINE_SCRIPTS; tests/middleware.test.js revisa que coincida).
+ *   - estilos en línea: los usan las barras y gráficas (style="width:…").
+ *   - imágenes: del sitio, generadas (data:/blob:) y mosaicos de los mapas
+ *     (OpenStreetMap y Esri).
+ *   - conexiones: el sitio y el clima de la Ciudad de México (Open-Meteo).
+ *   - videos: archivos del sitio o enlaces directos https; YouTube, Vimeo y
+ *     Google Drive en el visor.
+ *   - workers: el Service Worker y el de PDF.js (blob:).
+ */
+const INLINE_SCRIPTS = ["sha256-9y9zh7VnawGrG3tbq2AddwOI72bhfLw+i/X4+DAHaKw="];
+const CSP = [
+  "default-src 'self'",
+  `script-src 'self' ${INLINE_SCRIPTS.map((h) => `'${h}'`).join(" ")}`,
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob: https://*.tile.openstreetmap.org https://server.arcgisonline.com",
+  "font-src 'self' data:",
+  "connect-src 'self' https://api.open-meteo.com",
+  "media-src 'self' blob: https:",
+  "frame-src https://www.youtube-nocookie.com https://player.vimeo.com https://drive.google.com",
+  "worker-src 'self' blob:",
+  "manifest-src 'self'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'self'",
+].join("; ");
+const SECURITY_HEADERS = {
+  "Content-Security-Policy": CSP,
+  "X-Content-Type-Options": "nosniff",
+  "X-Frame-Options": "SAMEORIGIN",
+  "Referrer-Policy": "strict-origin-when-cross-origin",
+  "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
+  "Strict-Transport-Security": "max-age=31536000",
+};
 
 // Archivos visibles sin sesión: los que usa la pantalla de acceso y los
 // del modo app (el navegador pide el manifest y los íconos sin cookies).
@@ -212,6 +259,14 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 // ------------------------------------------------------- principal
 
 export async function onRequest(context) {
+  const response = await atender(context);
+  // Copia con encabezados modificables (los de context.next() no lo son).
+  const out = new Response(response.body, response);
+  Object.entries(SECURITY_HEADERS).forEach(([k, v]) => out.headers.set(k, v));
+  return out;
+}
+
+async function atender(context) {
   const { request, env } = context;
   const url = new URL(request.url);
   const nowS = Math.floor(Date.now() / 1000);

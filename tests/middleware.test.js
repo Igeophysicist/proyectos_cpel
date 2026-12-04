@@ -133,3 +133,55 @@ test("salir borra la sesión", async () => {
   assert.ok(cookies.some((c) => /^cpel_session=;.*Max-Age=0/.test(c)));
   assert.ok(cookies.some((c) => /^cpel_auth=;.*Max-Age=0/.test(c)));
 });
+
+// ------------------------------------------------ encabezados de seguridad
+const fs = require("fs");
+const path = require("path");
+const crypto = require("crypto");
+
+test("encabezados de seguridad en toda respuesta: contenido, contraseña, 401 y redirecciones", async () => {
+  const sesion = await (async () => {
+    const { response } = await run("/__login", { method: "POST", body: "password=" + encodeURIComponent(PASSWORD) + "&next=%2F" });
+    return response.headers.getSetCookie().find((c) => c.startsWith("cpel_session=")).split(";")[0];
+  })();
+  const casos = [
+    ["contenido", await run("/cartera-cpel/", { cookie: sesion })],
+    ["pantalla de contraseña", await run("/cartera-cpel/")],
+    ["401", await run("/cartera-cpel/data/datos_proyectos.json", { accept: "application/json" })],
+    ["redirección", await run("/__logout")],
+  ];
+  for (const [nombre, { response }] of casos) {
+    const h = response.headers;
+    assert.match(h.get("Content-Security-Policy") || "", /default-src 'self'/, nombre);
+    assert.match(h.get("Content-Security-Policy"), /object-src 'none'/, nombre);
+    assert.match(h.get("Content-Security-Policy"), /frame-ancestors 'self'/, nombre);
+    assert.equal(h.get("X-Content-Type-Options"), "nosniff", nombre);
+    assert.equal(h.get("X-Frame-Options"), "SAMEORIGIN", nombre);
+    assert.equal(h.get("Referrer-Policy"), "strict-origin-when-cross-origin", nombre);
+    assert.ok(h.get("Strict-Transport-Security"), nombre);
+    assert.ok(h.get("Permissions-Policy"), nombre);
+  }
+  // El contenido protegido conserva su Cache-Control privado.
+  assert.equal(casos[0][1].response.headers.get("Cache-Control"), "private, no-cache");
+});
+
+test("CSP: solo scripts del sitio (sin CDN) y la huella de cada script en línea de las páginas", async () => {
+  const { response } = await run("/cartera-cpel/");
+  const csp = response.headers.get("Content-Security-Policy");
+  const scriptSrc = csp.split("; ").find((d) => d.startsWith("script-src "));
+  assert.doesNotMatch(scriptSrc, /https?:|unsafe-inline|unsafe-eval/);
+  // Cada <script> en línea de los HTML del sitio debe estar permitido por su huella.
+  const raiz = path.join(__dirname, "..");
+  const htmls = ["index.html", ...fs.readdirSync(raiz).filter((d) => fs.existsSync(path.join(raiz, d, "index.html"))).map((d) => path.join(d, "index.html"))];
+  let enLinea = 0;
+  for (const f of htmls) {
+    const html = fs.readFileSync(path.join(raiz, f), "utf8");
+    for (const m of html.matchAll(/<script>([\s\S]*?)<\/script>/g)) {
+      enLinea++;
+      const huella = "sha256-" + crypto.createHash("sha256").update(m[1]).digest("base64");
+      assert.ok(scriptSrc.includes(`'${huella}'`), `${f}: falta '${huella}' en script-src (¿se editó el script en línea?)`);
+    }
+  }
+  assert.ok(enLinea > 0);
+});
+
