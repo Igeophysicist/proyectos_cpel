@@ -1,6 +1,6 @@
 {
   "fuente": "datos_anteproyectos.xlsx",
-  "excelModificado": "2026-11-24T18:46:03.000Z",
+  "excelModificado": "2026-12-07T17:38:27.000Z",
   "proyectos": [
     {
       "no": "1",
@@ -175,48 +175,48 @@
         "general": {
           "clave": "general",
           "titulo": "General",
-          "real": 59,
-          "prog": 89,
+          "real": 99,
+          "prog": 95,
           "nota": "• Se estudian cuatro alternativas con diferentes soluciones para la conformación del predio considerando los depósitos de ceniza. Está en proceso el informe respectivo.\n• Se coordinará 2da visita técnica (diciembre 2026) en conjunto con la ASIPONA (Administración del Sistema Portuario Nacional), a fin de validar las condiciones y consideraciones ambientales y sociales en la zona del proyecto.\n• Se continúa con gestión de la Clave de Registro Única para desarrollar los Estudios de Preinversión a partir de marzo de 2027. Se está avanzando en la realización de los Términos de referencia de los Estudios de Preinversión."
         },
         "grupos": [
           {
             "clave": "1",
             "titulo": "Certidumbre Ambiental, Social, Tenencia de la tierra",
-            "real": 55,
-            "prog": 89,
+            "real": 100,
+            "prog": 94,
             "items": [
               {
                 "clave": "1.1",
                 "titulo": "Tenencia de la Tierra",
-                "real": 50,
+                "real": 100,
                 "prog": 100
               },
               {
                 "clave": "1.2",
                 "titulo": "Certidumbre socio-ambiental",
-                "real": 65,
+                "real": 100,
                 "prog": 100,
                 "nota": "Se requiere reunión con la ASIPONA para verificar aspectos ambientales y sociales"
               },
               {
                 "clave": "1.3",
                 "titulo": "Visita multidisciplinaria",
-                "real": 50,
-                "prog": 67
+                "real": 100,
+                "prog": 83
               }
             ]
           },
           {
             "clave": "2",
             "titulo": "Desarrollo de Ingeniería (Anteproyecto)",
-            "real": 64,
-            "prog": 89,
+            "real": 98,
+            "prog": 95,
             "items": [
               {
                 "clave": "2.1",
                 "titulo": "Viabilidad del PFV por presencia del Banco de Cenizas",
-                "real": 92,
+                "real": 100,
                 "prog": 100
               },
               {
@@ -224,7 +224,7 @@
                 "titulo": "Análisis preliminar de la Potencia",
                 "real": 100,
                 "prog": 100,
-                "nota": "Se ha definido una potencia preliminar de 16 MWac"
+                "nota": "Se ha definido una potencia preliminar de 16 Mwac"
               },
               {
                 "clave": "2.3",
@@ -235,26 +235,26 @@
               {
                 "clave": "2.4",
                 "titulo": "Planteamiento Conceptual del Proyecto",
-                "real": 60,
-                "prog": 92
+                "real": 100,
+                "prog": 100
               },
               {
                 "clave": "2.5",
                 "titulo": "Obras Complementarias Permanentes y Temporales",
-                "real": 15,
-                "prog": 92
+                "real": 100,
+                "prog": 100
               },
               {
                 "clave": "2.6",
                 "titulo": "Interconexión",
-                "real": 30,
-                "prog": 92
+                "real": 100,
+                "prog": 100
               },
               {
                 "clave": "2.7",
                 "titulo": "Informe de Dictamen",
-                "real": 50,
-                "prog": 50
+                "real": 85,
+                "prog": 65
               },
               {
                 "clave": "2.8",
@@ -465,105 +465,105 @@
         "general": {
           "clave": "general",
           "titulo": "General",
-          "real": 58,
-          "prog": 73,
-          "nota": "• El 18 de septiembre la Secretaría para el Manejo, Saneamiento y Protección del Agua (SEPROA) entregó a la CPEL información técnica del acueducto. Esta información muestra incertidumbre en la disponibilidad del agua a largo plazo para el aprovechamiento del proyecto.\n• Se ha avanzado en el planteamiento de 7 alternativas de aprovechamiento, mismas que se pondrán a consideración de las Autoridades de la CPEL a finales de noviembre, previo a solicitar reunión con la SEPROA para la presentación del PEH. El 12 de noviembre la SDH ampliará el análisis de fenómenos transitorios.\n• Se gestionará visita técnica en noviembre, se llevará a cabo posterior a la presentación del proyecto a la SEPROA (Secretaría para el Manejo, Saneamiento y Protección del Agua de Baja California)."
+          "real": 83,
+          "prog": 85,
+          "nota": "• El 18 de septiembre la Secretaría para el Manejo, Saneamiento y Protección del Agua (SEPROA) entregó a la CPEL información técnica del acueducto. Esta información muestra incertidumbre en la disponibilidad del agua a largo plazo para el aprovechamiento del proyecto.\n• Se ha avanzado en el planteamiento de 7 alternativas de aprovechamiento, mismas que se pondrán a consideración de las Autoridades de la CPEL a finales de noviembre, previo a solicitar reunión con la SEPROA para la presentación del PEH. El 12 de noviembre la SDH ampliará el análisis de fenómenos transitorios.\n• Existe incertidumbre en la disponibilidad del agua a largo plazo para el aprovechamiento del proyecto."
         },
         "grupos": [
           {
             "clave": "1",
             "titulo": "Certidumbre Social, Ambiental, Tenencia de la tierra e Hídrica",
-            "real": 55,
-            "prog": 79,
+            "real": 85,
+            "prog": 88,
             "items": [
               {
                 "clave": "1.1",
                 "titulo": "Análisis de la disponibilidad y factibilidad del uso del recurso hídrico.",
-                "real": 75,
-                "prog": 95,
+                "real": 95,
+                "prog": 100,
                 "nota": "• La disponibilidad no es la prevista inicialmente"
               },
               {
                 "clave": "1.2",
                 "titulo": "Gestión con la CEA de BC y la CONAGUA entorno a la concesión de agua.",
-                "real": 65,
-                "prog": 79
+                "real": 90,
+                "prog": 88
               },
               {
                 "clave": "1.3",
                 "titulo": "Tenencia de la tierra",
-                "real": 60,
-                "prog": 95,
+                "real": 95,
+                "prog": 100,
                 "nota": "• Se recabó en catastro municipal plano general de propietarios"
               },
               {
                 "clave": "1.4",
                 "titulo": "Diagnóstico social preliminar.",
-                "real": 60,
-                "prog": 94,
+                "real": 95,
+                "prog": 100,
                 "nota": "• Se realiza mapa territorial de propietarios"
               },
               {
                 "clave": "1.5",
                 "titulo": "Diagnóstico ambiental preliminar.",
-                "real": 75,
-                "prog": 95
+                "real": 95,
+                "prog": 100
               },
               {
                 "clave": "1.6",
                 "titulo": "Diagnóstico arqueológico preliminar.",
-                "real": 50,
-                "prog": 95
+                "real": 95,
+                "prog": 100
               },
               {
                 "clave": "1.7",
                 "titulo": "Análisis FODA.",
-                "real": 0,
-                "prog": 0
+                "real": 30,
+                "prog": 25
               }
             ]
           },
           {
             "clave": "2",
             "titulo": "Desarrollo de Ingeniería (Anteproyecto)",
-            "real": 62,
-            "prog": 67,
+            "real": 80,
+            "prog": 82,
             "items": [
               {
                 "clave": "2.1",
                 "titulo": "Visita técnica al sitio del proyecto.",
-                "real": 50,
-                "prog": 83
+                "real": 100,
+                "prog": 100
               },
               {
                 "clave": "2.2",
                 "titulo": "Levantamiento topográfico LiDAR con Dron.",
                 "real": 0,
-                "prog": 38
+                "prog": 63
               },
               {
                 "clave": "2.3",
                 "titulo": "Análisis de la operación del Acueducto y Estudio hidrológico.",
-                "real": 90,
-                "prog": 95
+                "real": 95,
+                "prog": 100
               },
               {
                 "clave": "2.4",
                 "titulo": "Planteamiento de obras principales (toma, conducción a presión, casa de máquinas)",
-                "real": 85,
-                "prog": 79
+                "real": 95,
+                "prog": 88
               },
               {
                 "clave": "2.5",
                 "titulo": "Obras complementarias requeridas.",
-                "real": 65,
-                "prog": 69
+                "real": 95,
+                "prog": 81
               },
               {
                 "clave": "2.6",
                 "titulo": "Estimación preliminar de CAPEX , OPEX y programa de obra.",
-                "real": 80,
-                "prog": 38
+                "real": 95,
+                "prog": 63
               }
             ]
           }
@@ -772,67 +772,67 @@
         "general": {
           "clave": "general",
           "titulo": "General",
-          "real": 46,
-          "prog": 77,
-          "nota": "• Levantamiento topográfico en campo, se concluye el informe el 14 de agosto.\n• El 09 de octubre se recibió información técnica de la CH Agua Prieta, ésta se utilizará para el planteamiento del proyecto de rebombeo.\n• Se realiza análisis hidrológico e hidroenergético, así como planteamientos de aprovechamiento hidroeléctrico como PAEB y como bombeo del río Santiago al tanque superior actual para incrementar FP de la CH Agua Prieta.\n• Se mapean terrenos externos a los de CFE y se ha identificado Núcleos Agrarios.\n• Se planea 2da visita técnica en noviembre de 2026.\n• Se continúa con gestión de la Clave de Registro Única para desarrollar los Estudios de Preinversión a partir de marzo de 2027.\n• El 27 de octubre se llevó a cabo una visita técnica para definir los estudios de campo que serán requeridos para determinar la viabilidad del proyecto.\n• * * Con base en las observaciones realizadas durante la visita técnica del 27 de octubre."
+          "real": 68,
+          "prog": 87,
+          "nota": "• Levantamiento topográfico en campo, se concluye el informe el 14 de agosto.\n• El 09 de octubre se recibió información técnica de la CH Agua Prieta, ésta se utilizará para el planteamiento del proyecto de rebombeo.\n• Se realiza análisis hidrológico e hidroenergético, así como planteamientos de aprovechamiento hidroeléctrico como PAEB y como bombeo del río Santiago al tanque superior actual para incrementar FP de la CH Agua Prieta.\n• Se mapean terrenos externos a los de CFE y se ha identificado Núcleos Agrarios.\n• Se cancela 2da visita técnica en noviembre de 2026.\n• Se continúa con gestión de la Clave de Registro Única para desarrollar los Estudios de Preinversión a partir de marzo de 2027.\n• El 27 de octubre se llevó a cabo una visita técnica para definir los estudios de campo que serán requeridos para determinar la viabilidad del proyecto.\n• * * Con base en las observaciones realizadas durante la visita técnica del 27 de octubre."
         },
         "grupos": [
           {
             "clave": "1",
             "titulo": "Certidumbre Social, Ambiental, Tenencia de la tierra e Hídrica",
-            "real": 55,
-            "prog": 79,
+            "real": 78,
+            "prog": 88,
             "items": [
               {
                 "clave": "1.1",
                 "titulo": "Análisis de la disponibilidad del recurso hídrico.",
-                "real": 50,
-                "prog": 95,
+                "real": 95,
+                "prog": 100,
                 "nota": "Se requiere reunión con CONAGUA para verificar Concesión de agua"
               },
               {
                 "clave": "1.2",
                 "titulo": "Certidumbre de los terrenos a ocupar.",
-                "real": 75,
-                "prog": 95
+                "real": 90,
+                "prog": 100
               },
               {
                 "clave": "1.3",
                 "titulo": "Diagnóstico social preliminar.",
-                "real": 85,
-                "prog": 94
+                "real": 90,
+                "prog": 100
               },
               {
                 "clave": "1.4",
                 "titulo": "Diagnóstico ambiental preliminar.",
-                "real": 60,
-                "prog": 94
+                "real": 90,
+                "prog": 100
               },
               {
                 "clave": "1.5",
                 "titulo": "Diagnóstico arqueológico preliminar.",
-                "real": 62,
-                "prog": 94
+                "real": 90,
+                "prog": 100
               },
               {
                 "clave": "1.6",
                 "titulo": "Análisis FODA.",
-                "real": 0,
-                "prog": 0
+                "real": 10,
+                "prog": 25
               }
             ]
           },
           {
             "clave": "2",
             "titulo": "Desarrollo de Ingeniería (Anteproyecto)",
-            "real": 37,
-            "prog": 76,
+            "real": 59,
+            "prog": 87,
             "items": [
               {
                 "clave": "2.1",
                 "titulo": "Visita técnica al sitio del proyecto.",
-                "real": 50,
-                "prog": 83,
+                "real": 100,
+                "prog": 100,
                 "nota": "Pendiente segunda visita técnica"
               },
               {
@@ -844,34 +844,34 @@
               {
                 "clave": "2.3",
                 "titulo": "Análisis de la operación de la CH Agua Prieta y estudio hidrológico.",
-                "real": 30,
+                "real": 50,
                 "prog": 100,
                 "nota": "Se realizan análisis con información disponible"
               },
               {
                 "clave": "2.4",
                 "titulo": "Planteamiento de obras principales",
-                "real": 43,
-                "prog": 75
+                "real": 60,
+                "prog": 85
               },
               {
                 "clave": "2.5",
                 "titulo": "Análisis hidroenergético.",
-                "real": 10,
-                "prog": 69
+                "real": 40,
+                "prog": 81
               },
               {
                 "clave": "2.6",
                 "titulo": "Obras complementarias requeridas.",
-                "real": 20,
-                "prog": 69,
+                "real": 50,
+                "prog": 81,
                 "nota": "Se realizan análisis con información disponible**"
               },
               {
                 "clave": "2.7",
                 "titulo": "Estimación preliminar de CAPEX , OPEX y programa de obra.",
-                "real": 8,
-                "prog": 38
+                "real": 15,
+                "prog": 63
               }
             ]
           }
@@ -1080,16 +1080,16 @@
         "general": {
           "clave": "general",
           "titulo": "General",
-          "real": 60,
-          "prog": 77,
-          "nota": "• Se continua con la realización de presupuestos mediante el modelo de ingresos para proyectos de almacenamiento.\n• Se realizó visita de campo multidisciplinaria del 04 al 05 de noviembre, determinándose 2 alternativas de opción definitiva; El Árbolito, Qro. y Xihmai,Hgo.\n• Se realizó análisis del nodo. Se realizan adecuaciones al diseño de las 2 alternativas seleccionadas para generación de energía menor (cuatro horas de generación).\n• Se realizó diagnóstico de campo ambiental, social, arqueológico y se realiza la verificación de la situación jurídica de los predios correspondientes a las 2 alternativas seleccionadas.\n• Se continua con la gestión para reunión a finales de noviembre con la zona de transmisión Centro/Poniente de la región de Tula. (Para evaluar propuesta del punto de interconexión-SE Dañu)."
+          "real": 81,
+          "prog": 93,
+          "nota": "• Se continúa con la realización de presupuestos mediante el modelo de ingresos para proyectos de almacenamiento.\n• Se finalizaron los diagnósticos: ambiental, social arqueológico, la certidumbre jurídica del predio, y la evaluación de la viabilidad técnica de las alternativas.\n• Se continúa con el diseño de obras de la opción definitiva (El Árbolito, Qro. y Xihmai,Hgo.), dimensionando para la producción de energía en cuatro horas.\n• Se finalizó estudio hidroenergético para opciones definitivas El Árbolito, Qro. y Xihmai,Hgo, obteniendo potencias óptimas de 329 MW y 260 MW correspondientemente."
         },
         "grupos": [
           {
             "clave": "1",
             "titulo": "Planteamiento de sitios aprovechables",
-            "real": 78,
-            "prog": 96,
+            "real": 100,
+            "prog": 100,
             "items": [
               {
                 "clave": "1.1",
@@ -1109,7 +1109,7 @@
                 "titulo": "Análisis de riesgos y áreas restringidas",
                 "real": 100,
                 "prog": 100,
-                "nota": "Se complementará el análisis con identificación en campo"
+                "nota": "Se concluye el análisis con identificación en campo"
               },
               {
                 "clave": "1.4",
@@ -1120,66 +1120,67 @@
               {
                 "clave": "1.5",
                 "titulo": "Diagnóstico ambiental",
-                "real": 62,
-                "prog": 92
+                "real": 100,
+                "prog": 100,
+                "nota": "Se realizaron los diagnóstico de campo"
               },
               {
                 "clave": "1.6",
                 "titulo": "Diagnóstico Social",
-                "real": 62,
-                "prog": 92
+                "real": 100,
+                "prog": 100
               },
               {
                 "clave": "1.7",
                 "titulo": "Diagnóstico Arqueológico",
-                "real": 50,
-                "prog": 92
+                "real": 100,
+                "prog": 100
               },
               {
                 "clave": "1.8",
                 "titulo": "Diagnóstico de la Certidumbre jurídica del predio",
-                "real": 50,
-                "prog": 92
+                "real": 100,
+                "prog": 100
               }
             ]
           },
           {
             "clave": "2",
             "titulo": "Análisis, priorización y selección de sitios",
-            "real": 41,
-            "prog": 59,
+            "real": 62,
+            "prog": 86,
             "items": [
               {
                 "clave": "2.1",
                 "titulo": "Evaluación de la viabilidad técnica de alternativas",
-                "real": 85,
-                "prog": 85,
+                "real": 100,
+                "prog": 100,
                 "nota": "Se realizó evaluación de alternativas seleccionando 2 sitios"
               },
               {
                 "clave": "2.2",
                 "titulo": "Opción definitiva",
-                "real": 45,
-                "prog": 85,
+                "real": 60,
+                "prog": 100,
                 "nota": "Se seleccionarán 2 opciones para estudio en campo."
               },
               {
                 "clave": "2.3",
                 "titulo": "Estimación preliminar de CAPEX",
-                "real": 68,
-                "prog": 79
+                "real": 80,
+                "prog": 93
               },
               {
                 "clave": "2.4",
                 "titulo": "Gestión del presupuesto para preinversión",
-                "real": 2,
-                "prog": 25
+                "real": 30,
+                "prog": 75
               },
               {
                 "clave": "2.5",
                 "titulo": "Informe",
-                "real": 5,
-                "prog": 20
+                "real": 40,
+                "prog": 60
               }
             ]
           }
@@ -1388,21 +1389,21 @@
         "general": {
           "clave": "general",
           "titulo": "General",
-          "real": 37,
-          "prog": 61,
+          "real": 42,
+          "prog": 83,
           "nota": "• La actividad 2.1 Se está trabajando con el planteamiento de obras y cuantificación y presupuesto de las dos opciones filtradas; tomando en cuenta la instalación de potencia teórica máxima.\n• El diagnostico ambiental: Se ha trabajado en la descripción del proyecto y en la delimitación de los 4 polígonos de trabajo para las obras. (Avance en caracterización ambiental, revisión de POERTEO y UGAS en las que inciden los reservorios, avances en los mapas de caracterización ambiental).\n• En materia social: Antecedentes históricos e información arqueológica; tenencia de la tierra. Elaboración de itinerario investigación en campo sobre las condiciones sociales y de seguridad para visita interdisciplinaria. Avances del Diagnóstico Social (Contextualización) en un 65%, planificación de reunión de trabajo con personal del Organismo de Cuenca Pacífico Sur .\n• Área Social: Diagnóstico Arqueológico (50%) .\n• Se propone una visita multidisciplinaria al sitio, condicionada a la realización de las gestiones sociales correspondientes. Paralelamente, se elabora la cartografía social y los guiones de entrevista para las actividades de investigación en campo con autoridades municipales y funcionarios del Distrito de Riego 19.\n• Se gestionará información acerca del nodo de interconexión."
         },
         "grupos": [
           {
             "clave": "1",
             "titulo": "Planteamiento de sitios aprovechables",
-            "real": 52,
-            "prog": 87,
+            "real": 59,
+            "prog": 96,
             "items": [
               {
                 "clave": "1.1",
                 "titulo": "Análisis de la disponibilidad y factibilidad del uso del recurso hídrico",
-                "real": 90,
+                "real": 100,
                 "prog": 100
               },
               {
@@ -1427,7 +1428,7 @@
               {
                 "clave": "1.5",
                 "titulo": "Análisis de demanda y generación de energía eléctrica",
-                "real": 10,
+                "real": 20,
                 "prog": 100
               },
               {
@@ -1440,60 +1441,60 @@
                 "clave": "1.7",
                 "titulo": "Propuesta de interconexión",
                 "real": 10,
-                "prog": 57
+                "prog": 86
               },
               {
                 "clave": "1.8",
                 "titulo": "Diagnóstico ambiental",
-                "real": 40,
-                "prog": 80,
+                "real": 45,
+                "prog": 93,
                 "nota": "Análisis del nodo de interconexión"
               },
               {
                 "clave": "1.9",
                 "titulo": "Diagnóstico Social",
-                "real": 70,
-                "prog": 80,
+                "real": 90,
+                "prog": 93,
                 "nota": "Se está realizando cartografía social."
               },
               {
                 "clave": "1.10",
                 "titulo": "Diagnóstico Arqueológico",
-                "real": 50,
-                "prog": 57
+                "real": 70,
+                "prog": 86
               }
             ]
           },
           {
             "clave": "2",
             "titulo": "Análisis, priorización y selección de sitios.",
-            "real": 23,
-            "prog": 34,
+            "real": 25,
+            "prog": 70,
             "items": [
               {
                 "clave": "2.1",
                 "titulo": "Evaluación de la viabilidad técnica de alternativas",
                 "real": 90,
-                "prog": 79
+                "prog": 93
               },
               {
                 "clave": "2.2",
                 "titulo": "Opción definitiva",
-                "real": 0,
-                "prog": 57,
+                "real": 10,
+                "prog": 86,
                 "nota": "Se requieren los estudios de campo, así como información actualizada del embalse."
               },
               {
                 "clave": "2.3",
                 "titulo": "Estimación preliminar de CAPEX",
                 "real": 0,
-                "prog": 0
+                "prog": 50
               },
               {
                 "clave": "2.4",
                 "titulo": "Gestión del presupuesto para preinversión",
                 "real": 0,
-                "prog": 0
+                "prog": 50
               }
             ]
           }

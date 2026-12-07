@@ -53,6 +53,33 @@
           "real": 37
         }
       }
+    },
+    {
+      "corte": "2026-12-03",
+      "fecha": "2026-12-03",
+      "excel": "2026-12-07T17:38:27.000Z",
+      "proyectos": {
+        "pfv-isla-cayacal-petacalco": {
+          "prog": 95,
+          "real": 99
+        },
+        "peh-tecate": {
+          "prog": 85,
+          "real": 83
+        },
+        "paeb-agua-prieta": {
+          "prog": 87,
+          "real": 68
+        },
+        "paeb-zimapan-alternativa-b": {
+          "prog": 93,
+          "real": 81
+        },
+        "paeb-benito-juarez": {
+          "prog": 83,
+          "real": 42
+        }
+      }
     }
   ]
 }

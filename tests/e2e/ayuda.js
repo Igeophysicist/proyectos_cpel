@@ -32,6 +32,8 @@ function datos() {
     mixtos,
     mixtosHistorial: leer("cartera-mixtos/data/historial.json").cortes,
     mixtosActualizaciones: leer("cartera-mixtos/data/actualizaciones.json").registros,
+    anteproyectos: leer("cartera-anteproyectos/data/anteproyectos.json").proyectos,
+    anteHistorial: leer("cartera-anteproyectos/data/historial.json").cortes,
   };
 }
 
