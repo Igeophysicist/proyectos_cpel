@@ -125,6 +125,7 @@
     const mapEmpty = document.getElementById("mapEmpty");
 
     if (!pm) {
+      if (global.MapaPulso) global.MapaPulso.quitar(map);
       if (mapEmpty) {
         mapEmpty.hidden = false;
         mapEmpty.textContent = "Este proyecto no tiene ubicación registrada en el KML.";
@@ -169,6 +170,10 @@
     });
 
     layer.addTo(layerGroup);
+    // El proyecto destella en su mapa mientras se ve su ficha (shared/mapa-pulso.js).
+    if (global.MapaPulso) {
+      global.MapaPulso.poner(map, layer.getLatLng ? layer.getLatLng() : layer.getBounds().getCenter(), color, { ms: 0 });
+    }
 
     // Polígonos fijos del proyecto (KML de secuencias, ver
     // buscarPoligonosSecuencia). Se dibujan siempre que el proyecto
@@ -237,6 +242,7 @@
       const punto = pm.type === "point" ? pm.latlngs : L.latLngBounds(pm.latlngs).getCenter();
       conUbicacion++;
       L.circleMarker(punto, { radius: 8, weight: 2, color: "#ffffff", fillColor: color, fillOpacity: 0.95 })
+        .on("click", () => global.MapaPulso && global.MapaPulso.poner(mapaVista, punto, color))
         .bindTooltip(esc(nombre), { direction: "top", offset: [0, -8] })
         .bindPopup(
           `<div class="map-popup"><div class="map-popup__title">${esc(nombre)}</div>` +

@@ -127,6 +127,7 @@
       });
       layer.addTo(layerGroup);
       markersById.set(project.id, layer);
+      layer.on("click", () => pulsar(layer, color));
 
       // Geometrías adicionales del mismo proyecto (p. ej. un polígono de
       // referencia vinculado por nombre desde otro KML, ver data.js:
@@ -156,6 +157,13 @@
     updateLabelVisibility();
   }
 
+  /** Destello sobre el punto (o el centro del polígono) del proyecto (shared/mapa-pulso.js). */
+  function pulsar(layer, color) {
+    if (!global.MapaPulso) return;
+    const centro = layer.getLatLng ? layer.getLatLng() : layer.getBounds().getCenter();
+    global.MapaPulso.poner(map, centro, color || layer.options.fillColor || layer.options.color);
+  }
+
   function highlight(projectId) {
     const layer = markersById.get(projectId);
     if (!layer) return false;
@@ -165,6 +173,7 @@
       map.fitBounds(layer.getBounds(), { padding: [40, 40] });
     }
     layer.openPopup();
+    pulsar(layer);
     return true;
   }
 

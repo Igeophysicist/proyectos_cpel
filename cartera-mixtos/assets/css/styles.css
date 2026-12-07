@@ -81,6 +81,13 @@ a{color:inherit;}
 .topbar__repbtn span{display:none;}
 .topbar__repbtn:hover{background:rgba(255,255,255,.18);}
 .topbar__repbtn:disabled{opacity:.6; cursor:progress;}
+/* Mientras se genera el PDF: un círculo girando en lugar del ícono */
+.topbar__repbtn.is-generando{opacity:1;}
+.topbar__repbtn.is-generando svg{display:none;}
+.topbar__repbtn.is-generando::before{
+  content:""; flex:none; width:16px; height:16px; border-radius:50%;
+  border:2px solid rgba(255,255,255,.3); border-top-color:#fff; animation:spin .8s linear infinite;
+}
 @media (min-width:900px){
   .topbar__repbtn{width:auto; padding:0 var(--space-3);}
   .topbar__repbtn span{display:inline;}
@@ -340,6 +347,9 @@ a{color:inherit;}
 .badge--a{background:var(--status-a-bg); color:var(--status-a);}
 .badge--b{background:var(--status-b-bg); color:var(--status-b-ink);}
 .badge--c{background:var(--status-c-bg); color:var(--status-c);}
+/* Cambió de grupo en la última actualización: destello breve (base.css) */
+.badge--cambio{animation:destello-chip 1.6s ease-out 4;}
+@media (prefers-reduced-motion: reduce){ .badge--cambio{animation:none;} }
 .pcard__meta{display:flex; flex-wrap:wrap; gap:6px 14px; font-size:12px; color:var(--ink-700); margin-bottom:var(--space-3);}
 .pcard__meta b{color:var(--ink-900); font-weight:600;}
 .pcard__bars{display:flex; flex-direction:column; gap:6px;}

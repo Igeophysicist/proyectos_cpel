@@ -81,7 +81,7 @@
         : "";
     const fila = (lado, etiqueta, v, extra = "") => `
         <div class="progress-row progress-row--${lado}">
-          <div class="progress-row__info"><span>${etiqueta}${extra}</span><span>${formatPct(v)}</span></div>
+          <div class="progress-row__info"><span>${etiqueta}${extra}</span><span class="progress-row__val">${formatPct(v)}</span></div>
           ${barra(lado, v)}
         </div>`;
     const semana = `<span class="avg__semana" data-semana hidden></span>`;

@@ -391,6 +391,7 @@
     $("rtaTitle").textContent = (p.rta && p.rta.titulo) || "Red de Transmisión Propuesta (RTA)";
     $("rtaBody").innerHTML = rtaHtml(p.rta);
     $("generalBody").innerHTML = generalHtml(p.avance);
+    if (window.Contador) window.Contador.animar($("generalBody").querySelectorAll(".progress-row__val"));
     const notaGeneral = !!(p.avance && p.avance.general && p.avance.general.nota);
     $("generalAbrir").hidden = !notaGeneral;
     $("generalAbrir").dataset.nota = "general";

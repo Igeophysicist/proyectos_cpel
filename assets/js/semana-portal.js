@@ -38,20 +38,24 @@
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
   };
 
+  // Cambios de 10 puntos o más: la flecha da un pequeño salto al aparecer.
+  const GRANDE = 10;
+
   /** Flecha con el cambio (puntos porcentuales). */
   function delta(v) {
     if (v === null) return "";
     if (v === 0) return `<span class="semana-delta semana-delta--igual">= sin cambio</span>`;
     const sube = v > 0;
-    return `<span class="semana-delta semana-delta--${sube ? "sube" : "baja"}" aria-label="${sube ? "subió" : "bajó"} ${fmtNum(v)} puntos">${sube ? "▲ +" : "▼ −"}${fmtNum(v)}</span>`;
+    return `<span class="semana-delta semana-delta--${sube ? "sube" : "baja"}${Math.abs(v) >= GRANDE ? " semana-delta--grande" : ""}" aria-label="${sube ? "subió" : "bajó"} ${fmtNum(v)} puntos">${sube ? "▲ +" : "▼ −"}${fmtNum(v)}</span>`;
   }
 
-  const grupo = (g) => `<span class="semana-grupo semana-grupo--${esc(g.toLowerCase())}">${esc(g)}</span>`;
+  const grupo = (g, cambio = false) =>
+    `<span class="semana-grupo semana-grupo--${esc(g.toLowerCase())}${cambio ? " semana-grupo--cambio" : ""}">${esc(g)}</span>`;
 
   function grupoLinea(c) {
     if (!c.grupoAhora) return "";
     if (c.grupoAntes && c.grupoAntes !== c.grupoAhora) {
-      return `<div class="semana-item__linea">Grupo ${grupo(c.grupoAntes)} → ${grupo(c.grupoAhora)} <b class="semana-item__nota">cambió</b></div>`;
+      return `<div class="semana-item__linea">Grupo ${grupo(c.grupoAntes)} → ${grupo(c.grupoAhora, true)} <b class="semana-item__nota">cambió</b></div>`;
     }
     return `<div class="semana-item__linea">Grupo ${grupo(c.grupoAhora)} <span class="semana-item__nota">se mantuvo</span></div>`;
   }

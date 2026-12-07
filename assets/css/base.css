@@ -76,3 +76,28 @@
   --font: -apple-system, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --topbar-h:56px;
 }
+
+/* ---------- Animaciones compartidas ---------- */
+/* Destello de "lo actual": un aro que crece y se desvanece. Lo usan Plazos
+   (cartera.css) y el marcador del proyecto en los mapas (.mapa-pulso). */
+@keyframes destello{
+  0%{ transform: scale(1); opacity: .85; }
+  100%{ transform: scale(1.9); opacity: 0; }
+}
+/* Destello breve de una etiqueta que cambió (grupo de atención). */
+@keyframes destello-chip{
+  0%{ box-shadow: 0 0 0 0 currentColor; }
+  70%, 100%{ box-shadow: 0 0 0 7px transparent; }
+}
+/* Marcador destellando en el mapa (shared/mapa-pulso.js) */
+.mapa-pulso{ pointer-events: none; }
+.mapa-pulso span{
+  position: absolute; inset: 0; border-radius: 50%;
+  border: 3px solid var(--pulso, var(--gold-500));
+  animation: destello 1.6s ease-out infinite;
+}
+.mapa-pulso span + span{ animation-delay: .8s; }
+@media (prefers-reduced-motion: reduce){
+  .mapa-pulso{ display: none; }
+}
+
