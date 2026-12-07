@@ -6,14 +6,14 @@ const { test, expect, slugify, FICHA_ANTE } = require("./ayuda.js");
 const datos = () => JSON.parse(fs.readFileSync(path.join(__dirname, "../../cartera-anteproyectos/data/anteproyectos.json"), "utf8"));
 const listo = (page) => expect(page.locator("#projectName")).not.toHaveText("Cargando…");
 
-test("el portal aún no muestra el acceso; la página abre por su dirección", async ({ page }) => {
+test("el portal muestra el acceso y lleva a la pantalla previa", async ({ page }) => {
   const { proyectos } = datos();
   await page.goto("/");
-  await expect(page.locator(".nav-card").first()).toBeVisible();
-  // Oculto hasta liberarla (index.html: <template id="accesoAnteproyectos">).
-  await expect(page.locator(".nav-card", { hasText: "Cartera Anteproyectos" })).toHaveCount(0);
-  // Por su dirección entra a la pantalla previa: una tarjeta por anteproyecto.
-  await page.goto("/cartera-anteproyectos/");
+  const acceso = page.locator(".nav-card", { hasText: "Cartera Anteproyectos" });
+  await expect(acceso).toBeVisible();
+  // Entra a la pantalla previa: una tarjeta por anteproyecto.
+  await acceso.click();
+  await expect(page).toHaveURL(/\/cartera-anteproyectos\//);
   await expect(page.locator("#vistaGrid .vcard")).toHaveCount(proyectos.length);
   await page.locator("#vistaGrid .vcard").first().click();
   await listo(page);
