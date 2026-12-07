@@ -236,7 +236,7 @@ b.semana-item__nota{color:var(--ink-900);}
 
 @media (min-width:700px){
   .nav-grid{flex-direction:row;}
-  .nav-card{flex-direction:column; align-items:flex-start; text-align:left;}
+  .nav-card{flex:1 1 0; min-width:0; flex-direction:column; align-items:flex-start; text-align:left;}
   .nav-card__arrow{display:none;}
 }
 
