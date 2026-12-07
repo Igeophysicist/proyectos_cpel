@@ -12,6 +12,7 @@
   const fmtMillones = new Intl.NumberFormat("es-MX", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
   // ---------------------------------------------------------------- KPIs
+  let kpisAnimados = false;
   function renderKPIs(elId, projects) {
     const total = projects.length;
     const geolocalizados = projects.filter((p) => p.geo).length;
@@ -58,6 +59,11 @@
       </div>`
       )
       .join("");
+    // La primera vez, las cifras suben hasta su valor (shared/contador.js).
+    if (!kpisAnimados && global.Contador) {
+      kpisAnimados = true;
+      global.Contador.animar(document.querySelectorAll(`#${elId} .kpi__value`));
+    }
   }
 
   // --------------------------------------------------------- Lista/tarjetas

@@ -450,6 +450,11 @@ function leerAnteproyectos(wb, XLSX, { kml = [], existe = () => true } = {}) {
     if (!ficha) warnings.push(`${nombre}: no tiene fila en la hoja "FICHA_${tipo}".`);
     if (!avance) warnings.push(`${nombre}: no tiene filas en la hoja "AVAN_${tipo}".`);
     const etapas = plazos ? plazos.porNo[clave] || plazos.porNo[id] || null : null;
+    // Cada etapa con el número de su nivel de estudio (color en Plazos).
+    if (etapas) etapas.forEach((e) => {
+      const nv = nivelDe(e.etapa);
+      if (nv) e.nivelNum = nv.n;
+    });
     if (plazos && !etapas) warnings.push(`${nombre}: no tiene filas en la hoja "PLAZOS".`);
     if (!geo.has(normalizeText(nombre))) warnings.push(`${nombre}: no tiene ubicación en el KML; no aparecerá en el mapa.`);
     // Nivel de estudio: nombre corto y número (color en la página y el portal).

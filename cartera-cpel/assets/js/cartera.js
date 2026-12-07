@@ -408,6 +408,8 @@
       A.pintarSemana(mitad("fisico"), historial, slugify(p.nombre), vigente);
       A.pintarSemana(mitad("financiero"), historial, slugify(p.nombre), vigente, "finReal");
     }
+    // Las cifras de Programado y Real suben hasta su valor (shared/contador.js).
+    if (window.Contador) window.Contador.animar($("generalBody").querySelectorAll(".progress-row__val"));
 
     // Avances particulares
     $("particularGrid").innerHTML = PARTICULARES.map(

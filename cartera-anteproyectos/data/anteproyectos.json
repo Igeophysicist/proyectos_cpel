@@ -273,31 +273,36 @@
           "etapa": "Gran Visión (identificación de regiones y predios)",
           "total": "1 mes",
           "inicio": "2026-02",
-          "fin": "2026-02"
+          "fin": "2026-02",
+          "nivelNum": 1
         },
         {
           "etapa": "Prefactibilidad (evaluación a nivel sitio)",
           "total": "6 meses",
           "inicio": "2026-07",
-          "fin": "2026-12"
+          "fin": "2026-12",
+          "nivelNum": 2
         },
         {
           "etapa": "Factibilidad e Ingeniería Básica",
           "total": "6 meses",
           "inicio": "2027-01",
-          "fin": "2027-06"
+          "fin": "2027-06",
+          "nivelNum": 3
         },
         {
           "etapa": "Evaluación económica-financiera y Caso de Negocio",
           "total": "0.5 mes",
           "inicio": "2027-07",
-          "fin": "2027-07"
+          "fin": "2027-07",
+          "nivelNum": 4
         },
         {
           "etapa": "Especificaciones y paquete de concurso",
           "total": "2 meses",
           "inicio": "2027-08",
-          "fin": "2027-09"
+          "fin": "2027-09",
+          "nivelNum": 5
         }
       ]
     },
@@ -577,31 +582,36 @@
           "etapa": "Gran Visión (análisis a nivel cuenca hidrográfica)",
           "total": "6 meses",
           "inicio": "2026-01",
-          "fin": "2026-06"
+          "fin": "2026-06",
+          "nivelNum": 1
         },
         {
           "etapa": "Prefactibilidad (análisis a nivel sitio)",
           "total": "6 meses",
           "inicio": "2026-07",
-          "fin": "2026-12"
+          "fin": "2026-12",
+          "nivelNum": 2
         },
         {
           "etapa": "Factibilidad e ingeniería básica",
           "total": "12 meses",
           "inicio": "2027-01",
-          "fin": "2027-12"
+          "fin": "2027-12",
+          "nivelNum": 3
         },
         {
           "etapa": "Evaluación Financiera y Caso de Negocio",
           "total": "1 mes",
           "inicio": "2028-01",
-          "fin": "2028-01"
+          "fin": "2028-01",
+          "nivelNum": 4
         },
         {
           "etapa": "Especificaciones y paquete de concurso",
           "total": "6 meses",
           "inicio": "2028-02",
-          "fin": "2028-07"
+          "fin": "2028-07",
+          "nivelNum": 5
         }
       ]
     },
@@ -886,31 +896,36 @@
           "etapa": "Gran Visión (análisis a nivel cuenca hidrográfica)",
           "total": "6 meses",
           "inicio": "2026-01",
-          "fin": "2026-06"
+          "fin": "2026-06",
+          "nivelNum": 1
         },
         {
           "etapa": "Prefactibilidad (análisis a nivel sitio)",
           "total": "6 meses",
           "inicio": "2026-07",
-          "fin": "2026-12"
+          "fin": "2026-12",
+          "nivelNum": 2
         },
         {
           "etapa": "Factibilidad",
           "total": "18 meses",
           "inicio": "2027-01",
-          "fin": "2028-06"
+          "fin": "2028-06",
+          "nivelNum": 3
         },
         {
           "etapa": "Evaluación Financiera y Caso de Negocio",
           "total": "1 mes",
           "inicio": "2028-07",
-          "fin": "2028-07"
+          "fin": "2028-07",
+          "nivelNum": 4
         },
         {
           "etapa": "Ingeniería Básica, especificaciones y paquete de concurso",
           "total": "6 meses",
           "inicio": "2028-08",
-          "fin": "2029-01"
+          "fin": "2029-01",
+          "nivelNum": 5
         }
       ]
     },
@@ -1196,31 +1211,36 @@
           "etapa": "Gran Visión (análisis a nivel cuenca hidrográfica)",
           "total": "6 meses",
           "inicio": "2026-07",
-          "fin": "2026-12"
+          "fin": "2026-12",
+          "nivelNum": 1
         },
         {
           "etapa": "Prefactibilidad (análisis a nivel sitio)",
           "total": "6 meses",
           "inicio": "2027-01",
-          "fin": "2027-06"
+          "fin": "2027-06",
+          "nivelNum": 2
         },
         {
           "etapa": "Factibilidad",
           "total": "18 meses",
           "inicio": "2027-07",
-          "fin": "2028-12"
+          "fin": "2028-12",
+          "nivelNum": 3
         },
         {
           "etapa": "Evaluación Financiera y Caso de Negocio",
           "total": "1 mes",
           "inicio": "2029-01",
-          "fin": "2029-01"
+          "fin": "2029-01",
+          "nivelNum": 4
         },
         {
           "etapa": "Ingeniería Básica, especificaciones y paquete de concurso",
           "total": "6 meses",
           "inicio": "2029-02",
-          "fin": "2029-07"
+          "fin": "2029-07",
+          "nivelNum": 5
         }
       ]
     },
@@ -1511,31 +1531,36 @@
           "etapa": "Gran Visión (análisis a nivel cuenca hidrográfica)",
           "total": "6 meses",
           "inicio": "2026-07",
-          "fin": "2026-12"
+          "fin": "2026-12",
+          "nivelNum": 1
         },
         {
           "etapa": "Prefactibilidad (análisis a nivel sitio)",
           "total": "6 meses",
           "inicio": "2027-01",
-          "fin": "2027-06"
+          "fin": "2027-06",
+          "nivelNum": 2
         },
         {
           "etapa": "Factibilidad",
           "total": "18 meses",
           "inicio": "2027-07",
-          "fin": "2028-12"
+          "fin": "2028-12",
+          "nivelNum": 3
         },
         {
           "etapa": "Evaluación Financiera y Caso de Negocio",
           "total": "1 mes",
           "inicio": "2029-01",
-          "fin": "2029-01"
+          "fin": "2029-01",
+          "nivelNum": 4
         },
         {
           "etapa": "Ingeniería Básica, especificaciones y paquete de concurso",
           "total": "6 meses",
           "inicio": "2029-02",
-          "fin": "2029-07"
+          "fin": "2029-07",
+          "nivelNum": 5
         }
       ]
     }

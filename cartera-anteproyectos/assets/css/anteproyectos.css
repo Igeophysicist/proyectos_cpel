@@ -144,3 +144,16 @@ body.modo-pdf .nota-ayuda, body.modo-pdf .nota-marca, body.modo-pdf .card__abrir
 @media (max-width: 899px){
   .sheet--nota .sheet__panel{ height: 60vh; height: 60dvh; }
 }
+
+/* ---------- Plazos: cada etapa con el color de su nivel de estudio ---------- */
+.tl__hito[class*="nivel-"] .tl__punto{ border-color: var(--nivel); color: var(--nivel); }
+.tl__hito[class*="nivel-"] .tl__nombre{ color: var(--nivel); }
+.tl__hito--pasado[class*="nivel-"] .tl__punto{ background: var(--nivel); color: #fff; }
+.tl__hito--hoy[class*="nivel-"] .tl__punto{ background: var(--nivel); border-color: var(--nivel); color: #fff; box-shadow: 0 0 0 4px var(--nivel-bg); }
+.tl__hito--proximo[class*="nivel-"] .tl__punto{ box-shadow: 0 0 0 4px var(--nivel-bg); }
+.tl__hito[class*="nivel-"] .tl__estado{ background: var(--nivel-bg); color: var(--nivel); }
+.tl__hito--hoy[class*="nivel-"] .tl__fecha{ color: var(--nivel); }
+.tl__hito--hoy[class*="nivel-"] .tl__mini{ background: var(--nivel-bg); }
+.tl__hito--hoy[class*="nivel-"] .tl__mini i{ background: var(--nivel); }
+.plazo-actual[class*="nivel-"]{ color: var(--nivel); }
+/* La etapa actual destella con el color de su nivel (animación en cartera.css). */

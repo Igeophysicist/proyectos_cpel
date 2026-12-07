@@ -502,6 +502,7 @@
     btn.disabled = false;
     btn.addEventListener("click", async () => {
       btn.disabled = true;
+      btn.classList.add("is-generando"); // el ícono se vuelve un círculo girando
       const antes = etiqueta.textContent;
       etiqueta.textContent = "Generando…";
       try {
@@ -515,6 +516,7 @@
         global.alert("No se pudo generar el reporte. Revisa tu conexión e inténtalo de nuevo.");
       } finally {
         etiqueta.textContent = antes;
+        btn.classList.remove("is-generando");
         btn.disabled = false;
       }
     });

@@ -542,6 +542,18 @@ body.vista-cargando #vista{ display: block; }
 .tl__hoy .tl__cuerpo{ background: #fbf6ea; border: 1px solid #ead9b3; border-radius: var(--radius-m); padding: 6px 10px; margin-bottom: 14px; }
 .tl__hoy .tl__nombre{ color: var(--gold-ink); font-size: 13px; }
 .tl__hoy .tl__rel{ color: #5c4a21; }
+/* Lo actual destella (la fila Hoy o el hito/etapa de hoy): un aro que crece y se
+   desvanece. Lo comparten Cartera CPEL y Cartera Anteproyectos; en Anteproyectos
+   toma el color del nivel de estudio (--nivel), aquí el dorado. */
+.tl__hoy .tl__punto::after, .tl__hito--hoy .tl__punto::after{
+  content: ""; position: absolute; inset: -3px; border-radius: 50%;
+  border: 2px solid var(--nivel, var(--gold-500)); pointer-events: none;
+  animation: destello 1.8s ease-out infinite; /* base.css */
+}
+@media (prefers-reduced-motion: reduce){
+  .tl__hoy .tl__punto::after, .tl__hito--hoy .tl__punto::after{ animation: none; display: none; }
+}
+body.modo-pdf .tl__punto::after{ display: none; }
 .tl__mini{ height: 5px; border-radius: 99px; background: #ead9b3; margin-top: 6px; overflow: hidden; }
 .tl__mini i{ display: block; height: 100%; background: var(--gold-500); border-radius: inherit; animation: bar-grow .7s ease-out; }
 @media (prefers-reduced-motion: reduce){ .tl__mini i{ animation: none; } }
@@ -655,6 +667,7 @@ body.vista-cargando #vista{ display: block; }
    activa al imprimir (computadora) y al generar el archivo PDF
    (celular), para que ambas salidas se vean igual. */
 @media print{
+  .tl__punto::after{ display: none; }
   /* Ancho carta; el alto lo ajusta pdf.js para que todo quepa en una hoja. */
   @page{ size: letter portrait; margin: 9mm; }
   *{ -webkit-print-color-adjust: exact; print-color-adjust: exact; }

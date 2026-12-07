@@ -201,7 +201,8 @@
   }
 
   // ------------------------------------------------------------ plazos
-  // Etapas de la hoja PLAZOS: { etapa, total, inicio: "AAAA-MM", fin: "AAAA-MM" }.
+  // Etapas de la hoja PLAZOS: { etapa, total, inicio: "AAAA-MM", fin: "AAAA-MM", nivelNum }.
+  // nivelNum (1 a 5) da el color de su nivel de estudio (.nivel-N, landing.css).
   const MESES_CORTOS = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
   const MESES_LARGOS = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
   /** "2026-07" -> número de mes corrido (para restar). */
@@ -288,7 +289,7 @@
             ? `concluyó en ${esc(mesLargo(e.fin))}`
             : `inicia en ${enMeses(a - h)}`;
       filas.push(`
-        <li class="tl__fila tl__hito tl__hito--${clase[est]}">
+        <li class="tl__fila tl__hito tl__hito--${clase[est]}${e.nivelNum ? ` nivel-${e.nivelNum}` : ""}">
           <span class="tl__fecha">${esc(mesCorto(e.inicio))}${a === b ? "" : `<br><span class="tl__fecha-fin">a ${esc(mesCorto(e.fin))}</span>`}</span>
           <span class="tl__punto" aria-hidden="true">${est === "concluida" ? CHECK : i + 1}</span>
           <div class="tl__cuerpo">
@@ -315,7 +316,7 @@
         </div>
         <div class="plazo-summary__item">
           <div class="plazo-summary__label">Etapa actual</div>
-          <div class="plazo-summary__value plazo-actual">${esc(estadoTxt)}</div>
+          <div class="plazo-summary__value plazo-actual${actualEt && actualEt.nivelNum ? ` nivel-${actualEt.nivelNum}` : ""}">${esc(estadoTxt)}</div>
         </div>
       </div>
       <h3 class="tl__titulo">Línea de tiempo</h3>
@@ -390,6 +391,7 @@
     $("rtaTitle").textContent = (p.rta && p.rta.titulo) || "Red de Transmisión Propuesta (RTA)";
     $("rtaBody").innerHTML = rtaHtml(p.rta);
     $("generalBody").innerHTML = generalHtml(p.avance);
+    if (window.Contador) window.Contador.animar($("generalBody").querySelectorAll(".progress-row__val"));
     const notaGeneral = !!(p.avance && p.avance.general && p.avance.general.nota);
     $("generalAbrir").hidden = !notaGeneral;
     $("generalAbrir").dataset.nota = "general";

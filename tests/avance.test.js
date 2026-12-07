@@ -59,7 +59,7 @@ test("generalHtml y miniHtml: Programado y Real con dos decimales, semáforo y P
   assert.match(g, /variance--leve">Atraso de 2\.93 pts/);
   assert.match(A.generalHtml(120, 50), /width:100%/); // barra acotada a 0–100
   const p = A.generalHtml(12, 80, { pendiente: true });
-  assert.match(p, /Programado<\/span><span>—/);
+  assert.match(p, /Programado<\/span><span class="progress-row__val">—/);
   assert.doesNotMatch(p, /variance/);
   const m = A.miniHtml(6.46, 6.36);
   assert.match(m, /mini-row__tag--prog">P[\s\S]*6\.36%[\s\S]*mini-row__tag--real">R[\s\S]*6\.46%/);
