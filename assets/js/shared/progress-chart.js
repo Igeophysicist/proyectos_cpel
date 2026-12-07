@@ -3,8 +3,7 @@
  * Gráfica de avance en el tiempo (Chart.js) con el mismo estilo en ambos
  * tableros: eje X por fecha de corte, eje Y en %, líneas de 2 px, puntos
  * con borde blanco y tooltip al tocar/pasar el cursor. La tendencia se
- * dibuja punteada en el color de la serie que proyecta. Al abrirse, las
- * líneas se trazan de izquierda a derecha (animacionTrazo).
+ * dibuja punteada en el color de la serie que proyecta.
  *
  * Colores validados (contraste, croma y daltonismo) con la guía de
  * visualización del proyecto; ver COLORS.
@@ -37,31 +36,6 @@
     return Math.min(100, Math.max(10, Math.ceil((max + 5) / 10) * 10));
   }
 
-  /**
-   * Dibujo progresivo: cada línea se traza de izquierda a derecha, punto por
-   * punto, como si avanzara en el tiempo (~1.4 s en total). Sin animación
-   * con "reducir movimiento".
-   */
-  const TRAZO_MS = 1400;
-  function animacionTrazo() {
-    if (global.matchMedia && global.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
-    const paso = (ctx) => TRAZO_MS / Math.max(1, ctx.chart.data.datasets[ctx.datasetIndex].data.length);
-    const retraso = (marca) => (ctx) => {
-      if (ctx.type !== "data" || ctx[marca]) return 0;
-      ctx[marca] = true;
-      return ctx.index * paso(ctx);
-    };
-    // Cada punto sale del anterior (el primero, desde 0 %).
-    const yAnterior = (ctx) => {
-      const prev = ctx.index > 0 ? ctx.chart.getDatasetMeta(ctx.datasetIndex).data[ctx.index - 1] : null;
-      return prev ? prev.getProps(["y"], true).y : ctx.chart.scales.y.getPixelForValue(0);
-    };
-    return {
-      x: { type: "number", easing: "linear", duration: paso, from: NaN, delay: retraso("xIniciado") },
-      y: { type: "number", easing: "linear", duration: paso, from: yAnterior, delay: retraso("yIniciado") },
-    };
-  }
-
   function render(canvas, { series, end }) {
     const all = series.flatMap((s) => s.points.map((p) => p.t));
     const min = Math.min(...all) - 3 * DAY_MS;
@@ -90,7 +64,6 @@
       options: {
         maintainAspectRatio: false,
         animation: { duration: 300 },
-        animations: animacionTrazo(),
         interaction: { mode: "nearest", axis: "x", intersect: false },
         plugins: {
           legend: { display: false }, // la leyenda va en HTML, junto a la gráfica

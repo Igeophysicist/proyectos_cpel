@@ -42,8 +42,6 @@
   const DATA_FILE = config.datos || "data/DATOS_MIXTOS.json";
   // Cortes semanales (Parque/LT/Global) para la evolución en la ficha.
   const HISTORIAL_FILE = "data/historial.json";
-  // Registro de actualizaciones (cambios de Parque y grupo), solo Mixtos.
-  const ACTUALIZACIONES_FILE = "data/actualizaciones.json";
 
   const KML_SOURCES = config.kml ? config.kml.split(",").map((k) => k.trim()) : [
     "data/ENTRADA_PROYECTOS.kml",
@@ -159,48 +157,11 @@
     return out;
   }
 
-  /**
-   * Cambios de grupo de la semana de la última actualización (registro de
-   * data/actualizaciones.json, solo Mixtos): slug -> { antes, ahora }. Es la
-   * misma semana que muestra el portal en "Últimas actualizaciones". Opcional.
-   */
-  async function fetchCambiosGrupo() {
-    if (config.datos) return new Map(); // Mixtos 2da Ronda no lleva este registro
-    try {
-      const res = await fetch(ACTUALIZACIONES_FILE, { cache: "no-store" });
-      if (!res.ok) return new Map();
-      const { registros = [] } = await res.json();
-      if (!registros.length) return new Map();
-      const ultimo = registros.reduce((a, b) => (b.excel > a.excel ? b : a));
-      const [y, m, d] = ultimo.fecha.split("-").map(Number);
-      const dom = new Date(Date.UTC(y, m - 1, d - new Date(Date.UTC(y, m - 1, d)).getUTCDay()));
-      const ini = dom.toISOString().slice(0, 10);
-      const fin = new Date(dom.getTime() + 6 * 86400000).toISOString().slice(0, 10);
-      const porSlug = new Map();
-      registros
-        .filter((r) => r.fecha >= ini && r.fecha <= fin)
-        .sort((a, b) => (a.excel < b.excel ? -1 : 1))
-        .forEach((r) =>
-          r.cambios.forEach((c) => {
-            const prev = porSlug.get(c.slug);
-            porSlug.set(c.slug, { antes: prev ? prev.antes : c.antes.grupo, ahora: c.ahora.grupo });
-          })
-        );
-      porSlug.forEach((v, k) => {
-        if (!v.antes || !v.ahora || v.antes === v.ahora) porSlug.delete(k);
-      });
-      return porSlug;
-    } catch {
-      return new Map();
-    }
-  }
-
   async function loadDataset() {
-    const [{ rows: rawRows, modified }, geo, historial, cambiosGrupo] = await Promise.all([
+    const [{ rows: rawRows, modified }, geo, historial] = await Promise.all([
       fetchDataRows(DATA_FILE),
       buildGeoIndex(KML_SOURCES),
       fetchHistorial(HISTORIAL_FILE),
-      fetchCambiosGrupo(),
     ]);
     const cortes = historial.cortes || [];
 
@@ -279,12 +240,6 @@
           globalPct: parsePercent(raw["Global"]),
           // Grupo de atención según el avance de Parque (ver grupo.js).
           grupo: global.AppGrupo.grupoPorParque(parsePercent(raw["Parque"])) || "",
-          // Cambió de grupo en la semana de la última actualización: { antes, ahora } o null.
-          grupoCambio: (() => {
-            const c = cambiosGrupo.get(slugify(nombre));
-            const g = global.AppGrupo.grupoPorParque(parsePercent(raw["Parque"]));
-            return c && c.ahora === g ? c : null;
-          })(),
           // Columna PRIORI: "P" = prioritario (ranking del Resumen), "CIMP" =
           // CIM pendiente, "2RDA" = 2da ronda (los tres con tarjeta destacada
           // y su etiqueta), "NoP" = no prioritario. Ver prioridad.js.

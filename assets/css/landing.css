@@ -165,18 +165,6 @@ b.semana-item__nota{color:var(--ink-900);}
 .semana-grupo--a{background:var(--status-a-bg); color:var(--status-a);}
 .semana-grupo--b{background:var(--status-b-bg); color:var(--status-b-ink);}
 .semana-grupo--c{background:var(--status-c-bg); color:var(--status-c);}
-/* Grupo que cambió: destello breve (base.css) */
-.semana-grupo--cambio{animation:destello-chip 1.6s ease-out 4;}
-/* Cambios grandes (≥ 10 pts): la flecha da un salto al aparecer */
-.semana-delta--grande{display:inline-block; animation:delta-salto .9s cubic-bezier(.3,1.6,.5,1) .5s both;}
-@keyframes delta-salto{
-  0%{ transform:translateY(6px) scale(.6); opacity:0; }
-  60%{ transform:translateY(-4px) scale(1.12); opacity:1; }
-  100%{ transform:none; opacity:1; }
-}
-@media (prefers-reduced-motion: reduce){
-  .semana-grupo--cambio, .semana-delta--grande{animation:none;}
-}
 
 /* Cartera: tabla compacta, una fila por proyecto */
 .semana-tabla{width:100%; border-collapse:collapse; font-size:12.5px; font-variant-numeric:tabular-nums;}

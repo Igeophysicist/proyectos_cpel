@@ -194,11 +194,6 @@
     return esc(t);
   }
 
-  // Grupo que cambió en la última actualización: la etiqueta destella (badge--cambio).
-  const cambioClase = (p) => (p.grupoCambio ? " badge--cambio" : "");
-  const cambioTitulo = (p) =>
-    p.grupoCambio ? ` title="Cambió de grupo ${esc(p.grupoCambio.antes)} a ${esc(p.grupoCambio.ahora)} en la última actualización"` : "";
-
   function projectCardHtml(p) {
     const grupoInfo = GRUPO_INFO[p.grupo];
     return `
@@ -207,7 +202,7 @@
           <h2 class="pcard__title"><button type="button" class="pcard__open" data-id="${esc(p.id)}">${esc(p.nombre)}</button></h2>
           ${
             p.destacado || grupoInfo
-              ? `<div class="pcard__chips">${prioChip(p)}${grupoInfo ? `<span class="badge badge--${grupoInfo.css}${cambioClase(p)}"${cambioTitulo(p)}>${grupoInfo.label}</span>` : ""}</div>`
+              ? `<div class="pcard__chips">${prioChip(p)}${grupoInfo ? `<span class="badge badge--${grupoInfo.css}">${grupoInfo.label}</span>` : ""}</div>`
               : ""
           }
           <div class="pcard__sub">${esc([p.socio, p.ubicacion].filter(Boolean).join(" · "))}</div>
@@ -298,7 +293,7 @@
     document.getElementById(elId).innerHTML = `
       <div class="detail__head">
         <button class="detail__close" data-close-detail aria-label="Cerrar">&times;</button>
-        ${grupoInfo ? `<span class="detail__badge badge--${grupoInfo.css}${cambioClase(p)}"${cambioTitulo(p)}>${grupoInfo.label}</span>` : ""}
+        ${grupoInfo ? `<span class="detail__badge badge--${grupoInfo.css}">${grupoInfo.label}</span>` : ""}
         ${p.destacado ? `<span class="detail__badge detail__badge--prio${prioClase(p, "detail__badge")}">${esc(global.AppPrioridad.etiqueta(p.prioridad))}</span>` : ""}
         <div class="detail__title" id="detail-title">${esc(p.nombre)}</div>
         <div class="detail__sub">${esc([p.socio, p.ubicacion].filter(Boolean).join(" · "))}</div>
