@@ -148,6 +148,10 @@ test("Plazos: el botón abre las etapas de la hoja PLAZOS con su estado según e
   // Línea de tiempo: una fila por etapa; la del mes de hoy "En curso" (sin fila Hoy aparte).
   await expect(ventana.locator(".tl__hito")).toHaveCount(p.plazos.length);
   await expect(ventana.locator(".tl__hito").first()).toContainText(p.plazos[0].etapa);
+  // Cada etapa con el color de su nivel de estudio
+  for (const [i, et] of p.plazos.entries()) {
+    if (et.nivelNum) await expect(ventana.locator(".tl__hito").nth(i)).toHaveClass(new RegExp(`nivel-${et.nivelNum}`));
+  }
   await expect(ventana.locator(".tl__hito--hoy")).toHaveCount(1);
   await expect(ventana.locator(".tl__hito--hoy")).toContainText(e.etapa);
   await expect(ventana.locator(".tl__hito--hoy")).toContainText("mes 1 de");
