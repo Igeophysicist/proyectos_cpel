@@ -28,6 +28,7 @@ test("Esta semana muestra lo mismo que dicen los datos", async ({ page }) => {
   // Cada anteproyecto con su nivel de estudio
   const primero = d.anteproyectos.find((p) => p.nombre === ante.filas[0].nombre);
   await expect(page.locator("#semanaAnteproyectos .semana-nivel").first()).toHaveText(primero.nivel);
+  await expect(page.locator("#semanaAnteproyectos .semana-nivel").first()).toHaveClass(new RegExp(`nivel-${primero.nivelNum}`));
 });
 
 test("Mixtos en Esta semana se pliega y abre con Ver más", async ({ page }) => {

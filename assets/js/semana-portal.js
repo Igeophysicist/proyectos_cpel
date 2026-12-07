@@ -121,7 +121,7 @@
             (f) => `
           <tr>
             <td><a class="semana-item__nombre" href="${base}?proyecto=${encodeURIComponent(f.slug)}">${esc(f.nombre)}</a>${
-              f.nivel ? `<span class="semana-nivel">${esc(f.nivel)}</span>` : ""
+              f.nivel ? `<span class="semana-nivel${f.nivelNum ? " nivel-" + f.nivelNum : ""}">${esc(f.nivel)}</span>` : ""
             }</td>
             <td class="semana-real">${fmtPct(f.real)}</td>
             <td>${fmtPct(f.prog)}</td>
@@ -163,7 +163,7 @@
     ]);
     const nivel = new Map();
     const proyectos = datos.proyectos
-      .map((p) => ({ nombre: String(p.nombre || "").trim(), nivel: String(p.nivel || "").trim() }))
+      .map((p) => ({ nombre: String(p.nombre || "").trim(), nivel: { texto: String(p.nivel || "").trim(), n: p.nivelNum } }))
       .filter((p) => p.nombre)
       .map((p) => {
         const slug = slugify(p.nombre);
@@ -172,7 +172,11 @@
       });
     const r = resumenCartera(hist.cortes, proyectos);
     if (!r) return null;
-    r.filas.forEach((f) => (f.nivel = nivel.get(f.slug) || ""));
+    r.filas.forEach((f) => {
+      const nv = nivel.get(f.slug) || {};
+      f.nivel = nv.texto || "";
+      f.nivelNum = nv.n || null;
+    });
     return htmlCartera(r, { base: ANTEPROYECTOS, titulo: "Cartera Anteproyectos" });
   }
 

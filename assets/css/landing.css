@@ -179,8 +179,14 @@ b.semana-item__nota{color:var(--ink-900);}
 .semana-tabla .semana-item__nombre{font-size:12.5px;}
 .semana-tabla .semana-real{font-weight:700; color:var(--ink-900);}
 .semana-tabla .semana-delta{font-size:12.5px;}
-/* Nivel de estudio (Cartera Anteproyectos) */
-.semana-nivel{display:block; width:max-content; margin-top:3px; padding:1px 8px; border-radius:999px; background:var(--teal-100); color:var(--teal-800); font-size:11px; font-weight:600;}
+/* Nivel de estudio (Cartera Anteproyectos): color por nivel (.nivel-1 … .nivel-5) */
+.nivel-1{--nivel:var(--nivel-1); --nivel-bg:var(--nivel-1-bg);}
+.nivel-2{--nivel:var(--nivel-2); --nivel-bg:var(--nivel-2-bg);}
+.nivel-3{--nivel:var(--nivel-3); --nivel-bg:var(--nivel-3-bg);}
+.nivel-4{--nivel:var(--nivel-4); --nivel-bg:var(--nivel-4-bg);}
+.nivel-5{--nivel:var(--nivel-5); --nivel-bg:var(--nivel-5-bg);}
+.semana-nivel{display:flex; align-items:center; gap:5px; width:max-content; margin-top:3px; padding:1px 8px; border-radius:999px; background:var(--nivel-bg, var(--teal-100)); color:var(--nivel, var(--teal-800)); font-size:11px; font-weight:700;}
+.semana-nivel::before{content:""; width:6px; height:6px; border-radius:50%; background:currentColor;}
 /* Mixtos: primeros cambios y "Ver más" (shared/plegable.js) */
 .semana-entradas.plegable.is-plegado{
   max-height:300px; overflow:hidden;

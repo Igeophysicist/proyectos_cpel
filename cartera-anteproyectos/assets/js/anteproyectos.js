@@ -375,6 +375,8 @@
     $("projectTech").hidden = !p.tecnologia;
     $("projectNivel").textContent = p.nivel || "";
     $("projectNivel").hidden = !p.nivel;
+    // Color de su nivel de estudio (1 a 5; ver scripts/niveles-estudio.js)
+    $("projectNivel").className = "hero-card__nivel" + (p.nivelNum ? ` nivel-${p.nivelNum}` : "");
     document.querySelectorAll("[data-project-name]").forEach((el) => (el.textContent = p.nombre));
 
     $("descVal").innerHTML = textoHtml(p.descripcion) || `<p class="state-msg">Sin descripción para este anteproyecto.</p>`;
