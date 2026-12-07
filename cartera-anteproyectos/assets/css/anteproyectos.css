@@ -156,19 +156,4 @@ body.modo-pdf .nota-ayuda, body.modo-pdf .nota-marca, body.modo-pdf .card__abrir
 .tl__hito--hoy[class*="nivel-"] .tl__mini{ background: var(--nivel-bg); }
 .tl__hito--hoy[class*="nivel-"] .tl__mini i{ background: var(--nivel); }
 .plazo-actual[class*="nivel-"]{ color: var(--nivel); }
-
-/* La etapa actual destella: un aro de su color que crece y se desvanece */
-.tl__hito--hoy[class*="nivel-"] .tl__punto::after{
-  content: ""; position: absolute; inset: -3px; border-radius: 50%;
-  border: 2px solid var(--nivel); pointer-events: none;
-  animation: nivel-destello 1.8s ease-out infinite;
-}
-@keyframes nivel-destello{
-  0%{ transform: scale(1); opacity: .85; }
-  100%{ transform: scale(1.9); opacity: 0; }
-}
-@media (prefers-reduced-motion: reduce){
-  .tl__hito--hoy[class*="nivel-"] .tl__punto::after{ animation: none; display: none; }
-}
-body.modo-pdf .tl__hito--hoy .tl__punto::after{ display: none; }
-@media print{ .tl__hito--hoy .tl__punto::after{ display: none; } }
+/* La etapa actual destella con el color de su nivel (animación en cartera.css). */
