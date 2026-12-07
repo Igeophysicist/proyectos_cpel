@@ -29,7 +29,13 @@
   --sand-300:#c9b280;
 
   /* Superficies */
-  --bg:#F3F3F3;
+  --bg:#E5E7E6;
+  /* Niveles de estudio de Cartera Anteproyectos (texto / fondo, contraste ≥ 4.5) */
+  --nivel-1:#9a4236; --nivel-1-bg:#f7e4e0; /* Gran Visión: rojizo */
+  --nivel-2:#2b6a8c; --nivel-2-bg:#e1eff6; /* Prefactibilidad: azul */
+  --nivel-3:#6a4c9c; --nivel-3-bg:#efe9f7; /* Factibilidad: violeta */
+  --nivel-4:#7f6122; --nivel-4-bg:#f6ecd8; /* Evaluación financiera: dorado */
+  --nivel-5:#1e6b48; --nivel-5-bg:#dff1e7; /* Paquete de concurso: verde */
   --surface:#ffffff;
   --surface-sunken:#eef1f0;
   --border:#dfe3e1;

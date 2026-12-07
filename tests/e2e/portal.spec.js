@@ -19,6 +19,32 @@ test("Esta semana muestra lo mismo que dicen los datos", async ({ page }) => {
     d.cartera.map((p) => ({ slug: slugify(p.nombre), nombre: p.nombre }))
   );
   await expect(page.locator("#semanaCartera tbody tr")).toHaveCount(cartera.filas.length);
+
+  const ante = resumenCartera(
+    d.anteHistorial,
+    d.anteproyectos.map((p) => ({ slug: slugify(p.nombre), nombre: p.nombre }))
+  );
+  await expect(page.locator("#semanaAnteproyectos tbody tr")).toHaveCount(ante.filas.length);
+  // Cada anteproyecto con su nivel de estudio
+  const primero = d.anteproyectos.find((p) => p.nombre === ante.filas[0].nombre);
+  await expect(page.locator("#semanaAnteproyectos .semana-nivel").first()).toHaveText(primero.nivel);
+  await expect(page.locator("#semanaAnteproyectos .semana-nivel").first()).toHaveClass(new RegExp(`nivel-${primero.nivelNum}`));
+});
+
+test("Mixtos en Esta semana se pliega y abre con Ver más", async ({ page }) => {
+  await page.goto("/");
+  const lista = page.locator("#semanaMixtos .semana-entradas");
+  await expect(lista).toBeVisible();
+  const btn = page.locator("#semanaMixtos .plegable__btn");
+  if ((await lista.evaluate((el) => el.scrollHeight)) <= 304) {
+    await expect(btn).toHaveCount(0); // pocos cambios: sin botón
+    return;
+  }
+  await expect(lista).toHaveClass(/is-plegado/);
+  await expect(btn).toHaveText("Ver más");
+  await btn.click();
+  await expect(lista).not.toHaveClass(/is-plegado/);
+  await expect(btn).toHaveText("Ver menos");
 });
 
 test("un proyecto de Esta semana abre su ficha en Mixtos", async ({ page }) => {

@@ -7,10 +7,14 @@
 /* ---------- Nivel de estudio sobre la foto (esquina inferior derecha) ---------- */
 .hero-card__nivel{
   position: absolute; z-index: 1; right: var(--space-4); bottom: var(--space-4);
-  font-size: 11px; font-weight: 700; letter-spacing: .3px; color: var(--teal-900);
-  background: rgba(255,255,255,.92); border-radius: 99px; padding: 3px 10px;
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 11px; font-weight: 700; letter-spacing: .3px; color: var(--nivel, var(--teal-900));
+  background: var(--nivel-bg, rgba(255,255,255,.92)); border-radius: 99px; padding: 3px 10px;
   box-shadow: 0 1px 4px rgba(0,0,0,.2);
 }
+.hero-card__nivel[hidden]{ display: none; }
+/* Punto de color de su nivel (.nivel-1 … .nivel-5, landing.css) */
+.hero-card__nivel[class*="nivel-"]::before{ content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
 /* El texto del encabezado deja libre esa esquina */
 .ante .hero-card__overlay{ padding-right: 130px; }
 

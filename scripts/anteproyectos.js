@@ -8,7 +8,8 @@
  *
  * HOJAS (los campos pueden aumentar o disminuir sin tocar el código):
  *   PRES   Presentación: No., Proyecto, Tecnología, Ubicación, Imagen y
- *          Nivel de estudio (va sobre la foto); columnas extra se muestran
+ *          Nivel de estudio (va sobre la foto con su color; ver
+ *          niveles-estudio.js); columnas extra se muestran
  *          como datos adicionales.
  *   DESC   Descripción técnica: No., Proyecto, Descripción (texto).
  *   RTA    Red de Transmisión Propuesta: fila de grupos ("Especificaciones
@@ -41,6 +42,7 @@
  * PowerPoint y los asteriscos de notas al pie en los encabezados.
  */
 const { normalizeText, parseNumber, slugify } = require("../assets/js/shared/text-utils.js");
+const { nivelDe, NIVELES } = require("./niveles-estudio.js");
 
 // Tecnología (texto de PRES) -> sufijo de sus hojas. El orden importa:
 // "Equipamiento Hidroeléctrico" antes que "Hidroeléctrico".
@@ -450,6 +452,12 @@ function leerAnteproyectos(wb, XLSX, { kml = [], existe = () => true } = {}) {
     const etapas = plazos ? plazos.porNo[clave] || plazos.porNo[id] || null : null;
     if (plazos && !etapas) warnings.push(`${nombre}: no tiene filas en la hoja "PLAZOS".`);
     if (!geo.has(normalizeText(nombre))) warnings.push(`${nombre}: no tiene ubicación en el KML; no aparecerá en el mapa.`);
+    // Nivel de estudio: nombre corto y número (color en la página y el portal).
+    const textoNivel = cNivel >= 0 ? String(fila[cNivel] || "").trim() : "";
+    const nivel = nivelDe(textoNivel);
+    if (textoNivel && !nivel) {
+      warnings.push(`${nombre}: el nivel de estudio "${textoNivel}" no es uno de: ${NIVELES.map((x) => x.nombre).join(", ")}; se muestra sin color.`);
+    }
 
     proyectos.push({
       no,
@@ -457,7 +465,7 @@ function leerAnteproyectos(wb, XLSX, { kml = [], existe = () => true } = {}) {
       tecnologia,
       tipo,
       ubicacion: cUbi >= 0 ? fila[cUbi] : "",
-      ...(cNivel >= 0 && fila[cNivel] ? { nivel: fila[cNivel] } : {}),
+      ...(nivel ? { nivel: nivel.nombre, nivelNum: nivel.n } : textoNivel ? { nivel: textoNivel } : {}),
       imagen,
       ...(extras.length ? { extras } : {}),
       descripcion: descripciones[clave] || "",

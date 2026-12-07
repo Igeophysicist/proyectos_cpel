@@ -5,7 +5,11 @@
  * actualizaciones que genera la Action "Datos"; no hay que capturar nada. Si algo no carga o aún no hay cortes
  * suficientes, la sección (o la tarjeta de ese tablero) no aparece.
  *
- * Requiere: shared/text-utils.js y semana-resumen.js.
+ * Mixtos muestra sus primeros cambios y "Ver más" para el resto
+ * (shared/plegable.js). Cartera CPEL y Cartera Anteproyectos usan la misma
+ * tabla; Anteproyectos agrega el nivel de estudio de cada proyecto.
+ *
+ * Requiere: shared/text-utils.js, shared/plegable.js y semana-resumen.js.
  */
 (function () {
   const { esc, slugify } = window.TextUtils;
@@ -13,6 +17,7 @@
 
   const MIXTOS = "cartera-mixtos/";
   const CARTERA = "cartera-cpel/";
+  const ANTEPROYECTOS = "cartera-anteproyectos/";
 
   const getJson = (url) =>
     fetch(url, { cache: "no-store" }).then((r) => {
@@ -90,8 +95,7 @@
         <a class="semana-card__titulo" href="${MIXTOS}">Mixtos</a>
         <div class="semana-card__sub">${sub}</div>
       </div>
-      <ol class="semana-entradas">${entradas}</ol>
-      <div class="semana-card__pie">Cada cambio se compara con el dato anterior del proyecto.</div>`;
+      <ol class="semana-entradas">${entradas}</ol>`;
   }
 
   /** Flecha corta para la tabla de Cartera. */
@@ -101,12 +105,13 @@
     return delta(v);
   }
 
-  function htmlCartera(r) {
+  /** Tabla de Cartera CPEL o Cartera Anteproyectos (con su nivel de estudio). */
+  function htmlCartera(r, { base, titulo }) {
     const corte = r.esJueves ? fecha(r.fecha, { weekday: "long", day: "numeric", month: "short" }) : fCorta(r.fecha);
     const sub = `Corte del ${corte}` + (r.desde ? ` · cambio vs. ${fCorta(r.desde)}` : "");
     return `
       <div class="semana-card__head">
-        <a class="semana-card__titulo" href="${CARTERA}">Cartera CPEL</a>
+        <a class="semana-card__titulo" href="${base}">${titulo}</a>
         <div class="semana-card__sub">${sub}</div>
       </div>
       <table class="semana-tabla">
@@ -115,7 +120,9 @@
           .map(
             (f) => `
           <tr>
-            <td><a class="semana-item__nombre" href="${CARTERA}?proyecto=${encodeURIComponent(f.slug)}">${esc(f.nombre)}</a></td>
+            <td><a class="semana-item__nombre" href="${base}?proyecto=${encodeURIComponent(f.slug)}">${esc(f.nombre)}</a>${
+              f.nivel ? `<span class="semana-nivel${f.nivelNum ? " nivel-" + f.nivelNum : ""}">${esc(f.nivel)}</span>` : ""
+            }</td>
             <td class="semana-real">${fmtPct(f.real)}</td>
             <td>${fmtPct(f.prog)}</td>
             ${r.desde ? `<td>${flecha(f.cambio)}</td>` : ""}
@@ -146,17 +153,44 @@
       .filter(Boolean)
       .map((nombre) => ({ slug: slugify(nombre), nombre }));
     const r = resumenCartera(hist.cortes, proyectos);
-    return r && htmlCartera(r);
+    return r && htmlCartera(r, { base: CARTERA, titulo: "Cartera CPEL" });
+  }
+
+  async function anteproyectos() {
+    const [datos, hist] = await Promise.all([
+      getJson(ANTEPROYECTOS + "data/anteproyectos.json"),
+      getJson(ANTEPROYECTOS + "data/historial.json"),
+    ]);
+    const nivel = new Map();
+    const proyectos = datos.proyectos
+      .map((p) => ({ nombre: String(p.nombre || "").trim(), nivel: { texto: String(p.nivel || "").trim(), n: p.nivelNum } }))
+      .filter((p) => p.nombre)
+      .map((p) => {
+        const slug = slugify(p.nombre);
+        nivel.set(slug, p.nivel);
+        return { slug, nombre: p.nombre };
+      });
+    const r = resumenCartera(hist.cortes, proyectos);
+    if (!r) return null;
+    r.filas.forEach((f) => {
+      const nv = nivel.get(f.slug) || {};
+      f.nivel = nv.texto || "";
+      f.nivelNum = nv.n || null;
+    });
+    return htmlCartera(r, { base: ANTEPROYECTOS, titulo: "Cartera Anteproyectos" });
   }
 
   async function init() {
     const seccion = document.getElementById("semana");
     if (!seccion) return;
-    const [m, c] = await Promise.allSettled([mixtos(), cartera()]);
-    [m, c].forEach((res) => res.status === "rejected" && console.error("Esta semana:", res.reason));
-    const okM = m.status === "fulfilled" && pintar("semanaMixtos", m.value);
-    const okC = c.status === "fulfilled" && pintar("semanaCartera", c.value);
-    seccion.hidden = !(okM || okC);
+    const res = await Promise.allSettled([mixtos(), cartera(), anteproyectos()]);
+    res.forEach((r) => r.status === "rejected" && console.error("Esta semana:", r.reason));
+    const ok = ["semanaMixtos", "semanaCartera", "semanaAnteproyectos"].map(
+      (id, i) => res[i].status === "fulfilled" && pintar(id, res[i].value)
+    );
+    seccion.hidden = !ok.some(Boolean);
+    // Mixtos: primeros cambios y "Ver más" (se mide ya visible).
+    if (ok[0]) window.Plegable.aplicar(document.querySelector("#semanaMixtos .semana-entradas"));
   }
 
   document.addEventListener("DOMContentLoaded", init);
