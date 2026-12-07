@@ -95,8 +95,7 @@
         <a class="semana-card__titulo" href="${MIXTOS}">Mixtos</a>
         <div class="semana-card__sub">${sub}</div>
       </div>
-      <ol class="semana-entradas">${entradas}</ol>
-      <div class="semana-card__pie">Cada cambio se compara con el dato anterior del proyecto.</div>`;
+      <ol class="semana-entradas">${entradas}</ol>`;
   }
 
   /** Flecha corta para la tabla de Cartera. */
