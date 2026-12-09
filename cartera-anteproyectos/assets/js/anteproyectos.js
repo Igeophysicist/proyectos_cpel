@@ -159,9 +159,7 @@
           return `${titulo}<div class="rta-specs">${s.campos
             .map((c) => {
               const { nombre, unidad } = separarUnidad(c.campo);
-              // La unidad del encabezado solo junto a números ("115 / 230 kV"), no a "Por definir" ni a "100 MW …".
-              const conUnidad = unidad && /^[\d\s.,/–-]+$/.test(String(c.valor || ""));
-              return `<div class="rta-spec"><div class="rta-spec__valor">${esc(c.valor || "—")}${conUnidad ? ` <small>${esc(unidad)}</small>` : ""}</div><div class="rta-spec__campo">${esc(nombre)}</div></div>`;
+              return `<div class="rta-spec"><div class="rta-spec__valor">${esc(c.valor || "—")}${unidad && c.valor ? ` <small>${esc(unidad)}</small>` : ""}</div><div class="rta-spec__campo">${esc(nombre)}</div></div>`;
             })
             .join("")}</div>`;
         }

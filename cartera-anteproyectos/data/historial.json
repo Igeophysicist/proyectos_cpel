@@ -57,7 +57,7 @@
     {
       "corte": "2026-12-03",
       "fecha": "2026-12-03",
-      "excel": "2026-12-08T00:24:06.000Z",
+      "excel": "2026-12-07T17:38:27.000Z",
       "proyectos": {
         "pfv-isla-cayacal-petacalco": {
           "prog": 95,
@@ -78,14 +78,6 @@
         "paeb-benito-juarez": {
           "prog": 83,
           "real": 42
-        },
-        "hibrido-el-crucero": {
-          "prog": 79,
-          "real": 40
-        },
-        "hibrido-la-pitahaya": {
-          "prog": 35,
-          "real": 11
         }
       }
     }
