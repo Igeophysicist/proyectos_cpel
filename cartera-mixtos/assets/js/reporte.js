@@ -14,6 +14,9 @@
  * Lo que es fijo del formato está aquí: la revisión (REV; para una nueva
  * revisión solo se cambia el número), los títulos y las notas.
  *
+ * El reporte se abre primero en el visor de la presentación (presentacion.js),
+ * con su botón "Descargar PDF".
+ *
  * jsPDF (~360 KB) se descarga solo la primera vez que se genera el reporte.
  *
  * Expone: window.AppReporte.init({ proyectos: () => [...], fecha: Date })
@@ -470,29 +473,34 @@
     }
   }
 
-  function descargar(file) {
-    const url = URL.createObjectURL(file);
+  // Dirección del último reporte generado (se libera al generar otro).
+  let urlAnterior = null;
+
+  /**
+   * Muestra el reporte en el visor de la presentación (presentacion.js), que
+   * trae el botón "Descargar PDF" (en celular, el menú de compartir). Sin
+   * visor, se descarga directo.
+   */
+  async function mostrar(file) {
+    if (urlAnterior) URL.revokeObjectURL(urlAnterior);
+    const url = (urlAnterior = URL.createObjectURL(file));
+    if (global.MixtosVisor) {
+      return global.MixtosVisor.abrir({
+        datos: await file.arrayBuffer(),
+        url,
+        titulo: "Estado de trámites y permisos",
+        sub: "Proyectos Mixtos, primera ronda",
+        nombre: file.name,
+        unidad: ["página", "páginas"],
+        cargando: "Preparando el reporte…",
+      });
+    }
     const a = document.createElement("a");
     a.href = url;
     a.download = file.name;
     document.body.appendChild(a);
     a.click();
     a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 60000);
-  }
-
-  /** Celular: menú de compartir; si no hay (o en computadora), descarga. */
-  async function entregar(file) {
-    const celular = global.matchMedia && global.matchMedia("(pointer: coarse)").matches;
-    if (celular && navigator.canShare && navigator.canShare({ files: [file] })) {
-      try {
-        await navigator.share({ files: [file], title: file.name });
-        return;
-      } catch (err) {
-        if (err.name === "AbortError") return;
-      }
-    }
-    descargar(file);
   }
 
   function init({ proyectos, fecha }) {
@@ -510,7 +518,7 @@
         const pdf = crearPdf(jsPDF, filas(proyectos()), { logo, fecha });
         const d = new Date();
         const nombre = `Estado_Tramites_Mixtos_Rev${REV}_${d.getFullYear()}-${dos(d.getMonth() + 1)}-${dos(d.getDate())}.pdf`;
-        await entregar(new File([pdf.output("blob")], nombre, { type: "application/pdf" }));
+        await mostrar(new File([pdf.output("blob")], nombre, { type: "application/pdf" }));
       } catch (err) {
         console.error(err);
         global.alert("No se pudo generar el reporte. Revisa tu conexión e inténtalo de nuevo.");

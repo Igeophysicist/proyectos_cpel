@@ -17,6 +17,11 @@
  *
  * Para actualizarla basta con subir el PDF nuevo con el mismo nombre.
  *
+ * El mismo visor muestra otros PDF de la página, p. ej. el Reporte de
+ * trámites (reporte.js): window.MixtosVisor.abrir({ datos, url, titulo,
+ * sub, nombre, unidad }) con el PDF ya generado (datos: ArrayBuffer; url:
+ * su dirección blob: para el botón de descarga).
+ *
  * Requiere: shared/dialog.js
  */
 (function (global) {
@@ -43,11 +48,24 @@
   const paginas = $("presentacion-paginas");
   const estado = $("presentacion-estado");
   const info = $("presentacion-info");
+  const tituloEl = $("presentacion-title");
   const descargar = panel.querySelector(".pres__descargar");
-  const NOMBRE_ARCHIVO = descargar.getAttribute("download");
+
+  // Qué PDF se ve: la presentación (por omisión) u otro que se pase a abrir().
+  const PRESENTACION = {
+    clave: "presentacion",
+    titulo: tituloEl.textContent,
+    sub: info.textContent,
+    nombre: descargar.getAttribute("download"),
+    unidad: ["diapositiva", "diapositivas"],
+    cargando: "Cargando presentación…",
+    url: null, // se busca entre CANDIDATOS
+  };
+  let fuente = PRESENTACION;
 
   let libPromise = null;
-  let doc = null; // documento ya abierto (se reutiliza al volver a abrir)
+  let doc = null; // documento ya abierto (se reutiliza al volver a abrir el mismo)
+  let docClave = null; // de qué fuente es "doc"
   let archivo = null; // el PDF listo para compartir (celular)
   let preparando = null;
 
@@ -102,12 +120,16 @@
   }
 
   async function abrirDocumento() {
-    const [lib, url] = await Promise.all([cargarVisor(), buscarPdf()]);
+    const [lib, url] = await Promise.all([cargarVisor(), fuente.url || buscarPdf()]);
     if (!url) throw Object.assign(new Error("Sin PDF"), { name: "MissingPDFException" });
     descargar.href = url;
-    const tarea = lib.getDocument({ url, isEvalSupported: false });
+    // Un PDF generado en la página (fuente.datos) se pasa tal cual: la CSP no
+    // deja leer direcciones blob: con fetch; la dirección solo sirve para descargar.
+    const tarea = fuente.datos
+      ? lib.getDocument({ data: new Uint8Array(fuente.datos.slice(0)), isEvalSupported: false })
+      : lib.getDocument({ url, isEvalSupported: false });
     tarea.onProgress = ({ loaded, total }) => {
-      if (total) estado.textContent = `Cargando presentación… ${Math.min(100, Math.round((loaded / total) * 100))} % de ${mb(total)}`;
+      if (total > 2 * 1048576) estado.textContent = `${fuente.cargando} ${Math.min(100, Math.round((loaded / total) * 100))} % de ${mb(total)}`;
     };
     return tarea.promise;
   }
@@ -193,12 +215,12 @@
     const primera = await doc.getPage(1);
     const { width, height } = primera.getViewport({ scale: 1 });
     const total = doc.numPages;
-    info.textContent = `${total} diapositiva${total === 1 ? "" : "s"}`;
+    info.textContent = `${total} ${fuente.unidad[total === 1 ? 0 : 1]}`;
     for (let n = 1; n <= total; n++) {
       const hoja = document.createElement("div");
       hoja.className = "pres__hoja";
       hoja.dataset.pagina = n;
-      hoja.dataset.etiqueta = `Diapositiva ${n} de ${total}`;
+      hoja.dataset.etiqueta = `${fuente.unidad[0][0].toUpperCase() + fuente.unidad[0].slice(1)} ${n} de ${total}`;
       hoja.style.aspectRatio = `${width} / ${height}`;
       paginas.appendChild(hoja);
     }
@@ -250,7 +272,7 @@
       preparando = actual
         .getData()
         .then((datos) => {
-          if (doc === actual) archivo = new File([datos], NOMBRE_ARCHIVO, { type: "application/pdf" });
+          if (doc === actual) archivo = new File([datos], fuente.nombre, { type: "application/pdf" });
           return archivo;
         })
         .catch((err) => {
@@ -290,14 +312,23 @@
     }
   });
 
-  async function abrir() {
+  /** Abre el visor con la presentación o con otra fuente ({ url, titulo, sub, nombre, unidad }). */
+  async function abrir(otra) {
+    fuente = otra ? { ...PRESENTACION, clave: otra.url, url: otra.url, cargando: "Cargando…", ...otra } : PRESENTACION;
+    tituloEl.textContent = fuente.titulo;
+    info.textContent = fuente.sub;
+    descargar.setAttribute("download", fuente.nombre);
+    etiqueta("Descargar PDF");
     global.Dialog.open(panel, { onClose: limpiar });
     estado.hidden = false;
-    estado.textContent = "Cargando presentación…";
+    estado.textContent = fuente.cargando;
     try {
       descargar.hidden = false;
-      if (!doc) {
+      if (!doc || docClave !== fuente.clave) {
+        if (doc) doc.destroy();
+        doc = null;
         archivo = preparando = null;
+        docClave = fuente.clave;
         doc = await abrirDocumento();
       }
       estado.hidden = true;
@@ -305,11 +336,14 @@
       await mostrar();
     } catch (err) {
       doc = null;
+      docClave = null;
       descargar.hidden = err && err.name === "MissingPDFException";
       estado.textContent =
         err && err.name === "MissingPDFException"
           ? "Aún no hay presentación publicada."
-          : "No se pudo mostrar la presentación. Revisa tu conexión e inténtalo de nuevo.";
+          : fuente === PRESENTACION
+            ? "No se pudo mostrar la presentación. Revisa tu conexión e inténtalo de nuevo."
+            : "No se pudo mostrar el PDF. Inténtalo de nuevo.";
     }
   }
 
@@ -317,4 +351,6 @@
     if (e.target.closest("[data-open-presentacion]")) abrir();
     else if (e.target.closest("[data-close-presentacion]")) global.Dialog.close(panel);
   });
+
+  global.MixtosVisor = { abrir: (otra) => abrir(otra) };
 })(window);
