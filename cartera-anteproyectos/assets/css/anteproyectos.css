@@ -157,3 +157,6 @@ body.modo-pdf .nota-ayuda, body.modo-pdf .nota-marca, body.modo-pdf .card__abrir
 .tl__hito--hoy[class*="nivel-"] .tl__mini i{ background: var(--nivel); }
 .plazo-actual[class*="nivel-"]{ color: var(--nivel); }
 /* La etapa actual destella con el color de su nivel (animación en cartera.css). */
+
+/* Anteproyecto sin avance capturado: sus tarjetas y botón se ocultan (anteproyectos.js). */
+.ante .card[hidden], .actionbar__btn[hidden]{ display: none !important; }

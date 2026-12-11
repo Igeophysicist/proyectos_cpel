@@ -172,6 +172,9 @@
       });
     const r = resumenCartera(hist.cortes, proyectos);
     if (!r) return null;
+    // Los anteproyectos aún sin avance capturado no se listan.
+    r.filas = r.filas.filter((f) => f.real !== null);
+    if (!r.filas.length) return null;
     r.filas.forEach((f) => {
       const nv = nivel.get(f.slug) || {};
       f.nivel = nv.texto || "";

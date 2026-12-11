@@ -175,3 +175,24 @@ test("Plazos: el botón abre las etapas de la hoja PLAZOS con su estado según e
     await expect(ventana.locator(".tl__hito--hoy")).toHaveCount(0);
   }
 });
+
+test("un anteproyecto sin avance no muestra Avance General, Avances particulares, Plazos ni Curva", async ({ page }) => {
+  const sinAvance = datos().proyectos.find((p) => !(p.avance && p.avance.general));
+  test.skip(!sinAvance, "todos los anteproyectos tienen avance");
+  await page.goto(`/cartera-anteproyectos/?proyecto=${slugify(sinAvance.nombre)}`);
+  await listo(page);
+  await expect(page.locator("#projectName")).toHaveText(sinAvance.nombre);
+  await expect(page.locator("#generalCard")).toBeHidden();
+  await expect(page.locator("#particularesCard")).toBeHidden();
+  await expect(page.locator("#plazosBtn")).toBeHidden();
+  await expect(page.locator("#curvaBtn")).toBeHidden();
+  // Lo demás sí: descripción, RTA y ficha técnica.
+  await expect(page.locator("#descVal")).not.toBeEmpty();
+  await expect(page.locator("#rtaBody")).not.toBeEmpty();
+  // Y al volver a uno con avance, reaparecen.
+  const conAvance = datos().proyectos.find((p) => p.avance && p.avance.general);
+  await page.goto(`/cartera-anteproyectos/?proyecto=${slugify(conAvance.nombre)}`);
+  await listo(page);
+  await expect(page.locator("#generalCard")).toBeVisible();
+  await expect(page.locator("#curvaBtn")).toBeVisible();
+});
