@@ -117,8 +117,8 @@
     p.destacado ? `<span class="prio-chip${prioClase(p, "prio-chip")}">${esc(global.AppPrioridad.etiqueta(p.prioridad))}</span>` : "";
   // Trámites finalizados (Parque y LT al 100 %): tarjeta azul con su etiqueta
   // en una línea propia (arriba de prioridad y grupo); su color manda sobre el
-  // de la prioridad. Las barras ocupan la mitad y la otra mitad lleva los logos
-  // del socio, CFE y CPEL.
+  // de la prioridad. Los datos y las barras van en la mitad izquierda (sin el
+  // monto) y la mitad derecha lleva los logos de CFE y CPEL y, debajo, el del socio.
   const FIN_ETIQUETA = "✓ Trámites finalizados";
   const finChip = (p) => (p.finalizado ? `<div class="pcard__fin-etq"><span class="prio-chip prio-chip--fin">${FIN_ETIQUETA}</span></div>` : "");
   // Logo de cada socio (assets/img/socios/), por nombre; sin logo, solo CFE y CPEL.
@@ -127,11 +127,11 @@
     const socio = LOGOS_SOCIO[normalizeText(p.socio)];
     return `
           <div class="pcard__logos">
-            ${socio ? `<img class="pcard__logo pcard__logo--socio" src="${socio}" alt="${esc(p.socio)}" loading="lazy">` : ""}
             <div class="pcard__logos-cfe">
               <img class="pcard__logo" src="../assets/img/logo-cfe.png" alt="CFE" loading="lazy">
               <img class="pcard__logo" src="../assets/img/logo-cpel.png" alt="CPEL" loading="lazy">
             </div>
+            ${socio ? `<img class="pcard__logo pcard__logo--socio" src="${socio}" alt="${esc(p.socio)}" loading="lazy">` : ""}
           </div>`;
   }
   const tarjetaClase = (p) =>
@@ -225,6 +225,7 @@
     const grupoInfo = GRUPO_INFO[p.grupo];
     return `
       <div class="pcard${tarjetaClase(p)}${p.geo ? "" : " pcard--nogeo"}" data-id="${esc(p.id)}">
+        ${p.finalizado ? `<div class="pcard__fin"><div class="pcard__fin-datos">` : ""}
         <div class="pcard__top">
           <h2 class="pcard__title"><button type="button" class="pcard__open" data-id="${esc(p.id)}">${esc(p.nombre)}</button></h2>
           ${finChip(p)}
@@ -238,15 +239,14 @@
         <div class="pcard__meta">
           ${p.tecnologia ? `<span><b>${datoHtml(p.tecnologia)}</b></span>` : ""}
           ${p.capacidad ? `<span>${datoHtml(p.capacidad)}</span>` : ""}
-          ${p.capex ? `<span>${datoHtml(p.capex)}</span>` : ""}
+          ${p.capex && !p.finalizado ? `<span>${datoHtml(p.capex)}</span>` : ""}
         </div>
-        ${p.finalizado ? `<div class="pcard__fin">` : ""}
         <div class="pcard__bars">
           ${progressRow("Parque", p.parquePct, p.grupo)}
           ${progressRow("LT", p.ltPct)}
           ${progressRow("Global", p.globalPct)}
         </div>
-        ${p.finalizado ? `${logosFin(p)}</div>` : ""}
+        ${p.finalizado ? `</div>${logosFin(p)}</div>` : ""}
         ${!p.geo ? `<div class="geo-flag">Sin ubicación vinculada en el KML</div>` : ""}
       </div>`;
   }
