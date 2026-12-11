@@ -159,7 +159,9 @@
           return `${titulo}<div class="rta-specs">${s.campos
             .map((c) => {
               const { nombre, unidad } = separarUnidad(c.campo);
-              return `<div class="rta-spec"><div class="rta-spec__valor">${esc(c.valor || "—")}${unidad && c.valor ? ` <small>${esc(unidad)}</small>` : ""}</div><div class="rta-spec__campo">${esc(nombre)}</div></div>`;
+              // La unidad del encabezado solo junto a números ("115 / 230 kV"), no a "Por definir" ni a "100 MW …".
+              const conUnidad = unidad && /^[\d\s.,/–-]+$/.test(String(c.valor || ""));
+              return `<div class="rta-spec"><div class="rta-spec__valor">${esc(c.valor || "—")}${conUnidad ? ` <small>${esc(unidad)}</small>` : ""}</div><div class="rta-spec__campo">${esc(nombre)}</div></div>`;
             })
             .join("")}</div>`;
         }
@@ -390,6 +392,12 @@
 
     $("rtaTitle").textContent = (p.rta && p.rta.titulo) || "Red de Transmisión Propuesta (RTA)";
     $("rtaBody").innerHTML = rtaHtml(p.rta);
+    // Sin avance capturado (p. ej. un anteproyecto recién agregado): no se
+    // muestran Avance General, Avances particulares ni la Curva de avance.
+    const conAvance = !!(p.avance && p.avance.general);
+    $("generalCard").hidden = !conAvance;
+    $("particularesCard").hidden = !conAvance;
+    $("curvaBtn").hidden = !conAvance;
     $("generalBody").innerHTML = generalHtml(p.avance);
     if (window.Contador) window.Contador.animar($("generalBody").querySelectorAll(".progress-row__val"));
     const notaGeneral = !!(p.avance && p.avance.general && p.avance.general.nota);

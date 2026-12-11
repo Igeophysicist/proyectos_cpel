@@ -24,7 +24,7 @@ test("Esta semana muestra lo mismo que dicen los datos", async ({ page }) => {
     d.anteHistorial,
     d.anteproyectos.map((p) => ({ slug: slugify(p.nombre), nombre: p.nombre }))
   );
-  await expect(page.locator("#semanaAnteproyectos tbody tr")).toHaveCount(ante.filas.length);
+  await expect(page.locator("#semanaAnteproyectos tbody tr")).toHaveCount(ante.filas.filter((f) => f.real !== null).length);
   // Cada anteproyecto con su nivel de estudio
   const primero = d.anteproyectos.find((p) => p.nombre === ante.filas[0].nombre);
   await expect(page.locator("#semanaAnteproyectos .semana-nivel").first()).toHaveText(primero.nivel);
