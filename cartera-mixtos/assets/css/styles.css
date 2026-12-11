@@ -277,7 +277,7 @@ a{color:inherit;}
 .pcard:hover{transform:translateY(-2px); box-shadow:var(--shadow-float);}
 /* Prioritario: fondo verde azulado muy claro, franja a la izquierda y distintivo. */
 /* Colores por tipo de destacado (columna PRIORI, ver prioridad.js):
-   Prioritario en verde azulado, CIM pendiente en violeta y 2da ronda en azul. */
+   Prioritario en verde azulado, CIM pendiente en violeta y 2da ronda en dorado (más amarillo que el Grupo B); Trámites finalizados en azul (.pcard--fin). */
 .pcard--prio{
   --dest-bg:var(--prio-bg); --dest-borde:var(--prio-border); --dest-franja:var(--teal-800);
   --dest-brillo:#4f9a80; --dest-halo:rgba(60,150,115,.22);
@@ -289,9 +289,9 @@ a{color:inherit;}
   --dest-luz:rgba(110,80,170,.16); --dest-luz-centro:rgba(240,232,252,.75);
 }
 .pcard--2rda{
-  --dest-bg:#f6ebe3; --dest-borde:#d4a98d; --dest-franja:#8a4b2a;
-  --dest-brillo:#b86b43; --dest-halo:rgba(150,80,40,.22);
-  --dest-luz:rgba(180,100,60,.16); --dest-luz-centro:rgba(252,240,230,.8);
+  --dest-bg:#fbf4cf; --dest-borde:#e2c95c; --dest-franja:#8a6d00;
+  --dest-brillo:#c9a800; --dest-halo:rgba(201,168,0,.25);
+  --dest-luz:rgba(230,195,40,.2); --dest-luz-centro:rgba(255,250,215,.85);
 }
 .pcard--prio{background:var(--dest-bg); border-color:var(--dest-borde); box-shadow:inset 5px 0 0 var(--dest-franja), var(--shadow-card);}
 .pcard--prio:hover{box-shadow:inset 5px 0 0 var(--dest-franja), var(--shadow-float);}
@@ -322,7 +322,7 @@ a{color:inherit;}
   white-space:nowrap; background:var(--teal-800); color:#fff;
 }
 .prio-chip--cimp{background:#5b3f8f;}
-.prio-chip--2rda{background:#8a4b2a;}
+.prio-chip--2rda{background:#8a6d00;}
 /* Trámites finalizados (Parque y LT al 100 %): tarjeta, etiqueta e indicador en azul. */
 .pcard--fin{
   --fin:#14274a;
@@ -488,7 +488,7 @@ a{color:inherit;}
 .detail__badge{display:inline-flex; font-size:11px; font-weight:700; border-radius:99px; padding:3px 10px; margin-bottom:8px;}
 .detail__badge--prio{background:#fff; color:var(--teal-800); margin-left:4px;}
 .detail__badge--cimp{color:#5b3f8f;}
-.detail__badge--2rda{color:#8a4b2a;}
+.detail__badge--2rda{color:#7a6000;}
 .detail__title{font-size:18px; font-weight:800; line-height:1.25; padding-right:34px;}
 .detail__sub{font-size:12.5px; color:#bcd0cb; margin-top:4px;}
 .detail__body{padding:var(--space-4); overflow-y:auto; flex:1; min-height:0;}
