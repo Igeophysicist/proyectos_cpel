@@ -177,8 +177,16 @@ test("Plazos: el botón abre las etapas de la hoja PLAZOS con su estado según e
 });
 
 test("un anteproyecto sin avance no muestra Avance General, Avances particulares, Plazos ni Curva", async ({ page }) => {
-  const sinAvance = datos().proyectos.find((p) => !(p.avance && p.avance.general));
-  test.skip(!sinAvance, "todos los anteproyectos tienen avance");
+  // Se simula con los datos reales: al último proyecto se le quitan avance y plazos.
+  const d = datos();
+  const sinAvance = d.proyectos[d.proyectos.length - 1];
+  await page.route("**/cartera-anteproyectos/data/anteproyectos.json*", (route) => {
+    const copia = JSON.parse(JSON.stringify(d));
+    const p = copia.proyectos[copia.proyectos.length - 1];
+    p.avance = null;
+    p.plazos = [];
+    route.fulfill({ contentType: "application/json", body: JSON.stringify(copia) });
+  });
   await page.goto(`/cartera-anteproyectos/?proyecto=${slugify(sinAvance.nombre)}`);
   await listo(page);
   await expect(page.locator("#projectName")).toHaveText(sinAvance.nombre);
@@ -190,7 +198,7 @@ test("un anteproyecto sin avance no muestra Avance General, Avances particulares
   await expect(page.locator("#descVal")).not.toBeEmpty();
   await expect(page.locator("#rtaBody")).not.toBeEmpty();
   // Y al volver a uno con avance, reaparecen.
-  const conAvance = datos().proyectos.find((p) => p.avance && p.avance.general);
+  const conAvance = d.proyectos.find((p) => p.avance && p.avance.general);
   await page.goto(`/cartera-anteproyectos/?proyecto=${slugify(conAvance.nombre)}`);
   await listo(page);
   await expect(page.locator("#generalCard")).toBeVisible();

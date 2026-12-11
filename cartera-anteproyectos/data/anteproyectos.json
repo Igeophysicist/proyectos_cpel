@@ -1,6 +1,6 @@
 {
   "fuente": "datos_anteproyectos.xlsx",
-  "excelModificado": "2026-12-11T19:41:46.000Z",
+  "excelModificado": "2026-12-11T21:04:35.000Z",
   "proyectos": [
     {
       "no": "1",
@@ -1746,7 +1746,296 @@
           "valor": "1,050.0"
         }
       ],
-      "avance": null
+      "avance": {
+        "general": {
+          "clave": "general",
+          "titulo": "General",
+          "real": 63.48,
+          "prog": 74.67,
+          "nota": "Bajo el Esquema Mixto, corren a cargo del Inversionista la renta o adquisición del predio, gestión del agua, MIA, ETJ, MISSE, permiso CONAGUA, AFAC, PEMEX y estudios de campo (geotécnico, resistividad del terreno, corrosividad del terreno, sísmico, climatológico)."
+        },
+        "grupos": [
+          {
+            "clave": "1",
+            "titulo": "Gran Visión",
+            "real": 100,
+            "prog": 100,
+            "items": [
+              {
+                "clave": "1.1",
+                "titulo": "Preselección de sitios",
+                "real": 100,
+                "prog": 100
+              }
+            ]
+          },
+          {
+            "clave": "2",
+            "titulo": "Prefactibilidad",
+            "real": 100,
+            "prog": 100,
+            "items": [
+              {
+                "clave": "2.1",
+                "titulo": "Revisión legal del predio",
+                "real": 100,
+                "prog": 100
+              },
+              {
+                "clave": "2.2",
+                "titulo": "Avalúo del terreno (opción renta)",
+                "real": 100,
+                "prog": 100
+              },
+              {
+                "clave": "2.3",
+                "titulo": "Análisis técnico y económico de arreglos preliminares",
+                "real": 100,
+                "prog": 100
+              }
+            ]
+          },
+          {
+            "clave": "3",
+            "titulo": "Factibilidad e Ingeniería Básica",
+            "real": 72.8,
+            "prog": 78.78,
+            "items": [
+              {
+                "clave": "3.1",
+                "titulo": "Estudio topográfico",
+                "real": 100,
+                "prog": 100
+              },
+              {
+                "clave": "3.2",
+                "titulo": "Estudio hidrológico",
+                "real": 100,
+                "prog": 100
+              },
+              {
+                "clave": "3.3",
+                "titulo": "Gestión INAH",
+                "real": 100,
+                "prog": 100
+              },
+              {
+                "clave": "3.4",
+                "titulo": "Prospección INAH",
+                "real": 100,
+                "prog": 100
+              },
+              {
+                "clave": "3.5",
+                "titulo": "Actualización del cuadernillo Técnico de las obras de refuerzo e interconexión con el SAEB",
+                "real": 50,
+                "prog": 100
+              },
+              {
+                "clave": "3.6",
+                "titulo": "Licitación Estudios Socioambientales (MIA, ETJ, Fauna Voladora y MISSE)",
+                "real": 32,
+                "prog": 32.26
+              },
+              {
+                "clave": "3.7",
+                "titulo": "Estudios (MIA, ETJ, Fauna voladora y MISSE)",
+                "real": 0,
+                "prog": 0
+              },
+              {
+                "clave": "3.8",
+                "titulo": "Estudios de Campo",
+                "real": 66,
+                "prog": 65.57
+              },
+              {
+                "clave": "3.9",
+                "titulo": "Proceso de Compra-Venta del predio",
+                "real": 80,
+                "prog": 90,
+                "nota": "en elaboracion de los planos de deslinde"
+              },
+              {
+                "clave": "3.10",
+                "titulo": "Obras de refuerzo y actualización de estudios de interconexión",
+                "real": 100,
+                "prog": 100
+              }
+            ]
+          },
+          {
+            "clave": "4",
+            "titulo": "Evaluación financiera y Caso de Negocio",
+            "real": 33.33,
+            "prog": 72.04,
+            "items": [
+              {
+                "clave": "4.1",
+                "titulo": "Obtención de Generación mensual para los años de vida útil de la Central",
+                "real": 100,
+                "prog": 100
+              },
+              {
+                "clave": "4.2",
+                "titulo": "Calculadora financiera",
+                "real": 50,
+                "prog": 100
+              },
+              {
+                "clave": "4.3",
+                "titulo": "Análisis de mercado",
+                "real": 10,
+                "prog": 100
+              },
+              {
+                "clave": "4.4",
+                "titulo": "Debida diligencia técnica, legal, financiera y ambiental",
+                "real": 10,
+                "prog": 32.26
+              },
+              {
+                "clave": "4.5",
+                "titulo": "Estructuración financiera del proyecto mixto",
+                "real": 30,
+                "prog": 100
+              },
+              {
+                "clave": "4.6",
+                "titulo": "Dictamen de viabilidad técnica y financiera",
+                "real": 0,
+                "prog": 0
+              }
+            ]
+          },
+          {
+            "clave": "5",
+            "titulo": "Especificaciones y paquete de concurso",
+            "real": 91.43,
+            "prog": 99.25,
+            "items": [
+              {
+                "clave": "5.1",
+                "titulo": "Sección 7",
+                "real": 90,
+                "prog": 100
+              },
+              {
+                "clave": "5.2",
+                "titulo": "Anexo Técnico 7 (Campo Termosolar)",
+                "real": 100,
+                "prog": 94.78
+              },
+              {
+                "clave": "5.3",
+                "titulo": "Anexo Técnico 7A (FV+SAEB)",
+                "real": 100,
+                "prog": 100
+              },
+              {
+                "clave": "5.4",
+                "titulo": "Anexo Técnico 7B (Subestaciones e Interconexión)",
+                "real": 100,
+                "prog": 100
+              },
+              {
+                "clave": "5.5",
+                "titulo": "Documento integrador de la estrategia operativa del proyecto híbrido ( Anexo tecnico 7 )",
+                "real": 100,
+                "prog": 100
+              },
+              {
+                "clave": "5.6",
+                "titulo": "SECCIÓN 3 y Ots",
+                "real": 90,
+                "prog": 100
+              },
+              {
+                "clave": "5.7",
+                "titulo": "Documentos de licitación (Bases)",
+                "real": 60,
+                "prog": 100
+              }
+            ]
+          },
+          {
+            "clave": "6",
+            "titulo": "Proceso competitivo y adjudicación",
+            "real": 0,
+            "prog": 0,
+            "items": [
+              {
+                "clave": "6.1",
+                "titulo": "Convocatoria",
+                "real": 0,
+                "prog": 0
+              },
+              {
+                "clave": "6.2",
+                "titulo": "Revisión Propuestas",
+                "real": 0,
+                "prog": 0
+              },
+              {
+                "clave": "6.3",
+                "titulo": "Aprobacion del Resultado del procedimiento de selección por proceso competitivo.",
+                "real": 0,
+                "prog": 0
+              },
+              {
+                "clave": "6.4",
+                "titulo": "Fallo",
+                "real": 0,
+                "prog": 0
+              }
+            ]
+          }
+        ],
+        "programadoPendiente": false
+      },
+      "plazos": [
+        {
+          "etapa": "Gran Visión",
+          "total": "3 meses",
+          "inicio": "2025-12",
+          "fin": "2026-02",
+          "nivelNum": 1
+        },
+        {
+          "etapa": "Prefactibilidad",
+          "total": "7 meses",
+          "inicio": "2026-02",
+          "fin": "2026-08",
+          "nivelNum": 2
+        },
+        {
+          "etapa": "Factibilidad e Ingeniería Básica",
+          "total": "19 meses",
+          "inicio": "2026-04",
+          "fin": "2027-10",
+          "nivelNum": 3
+        },
+        {
+          "etapa": "Evaluación financiera y Caso de Negocio",
+          "total": "6 meses",
+          "inicio": "2026-09",
+          "fin": "2027-02",
+          "nivelNum": 4
+        },
+        {
+          "etapa": "Especificaciones y paquete de concurso",
+          "total": "9 meses",
+          "inicio": "2026-04",
+          "fin": "2026-12",
+          "nivelNum": 5
+        },
+        {
+          "etapa": "Proceso competitivo y adjudicación",
+          "total": "4 meses",
+          "inicio": "2026-11",
+          "fin": "2027-02"
+        }
+      ]
     },
     {
       "no": "7",
@@ -1935,7 +2224,294 @@
           "valor": "500.0"
         }
       ],
-      "avance": null
+      "avance": {
+        "general": {
+          "clave": "general",
+          "titulo": "General",
+          "real": 20.67,
+          "prog": 28.12,
+          "nota": "Bajo el Esquema Mixto, corren a cargo del Inversionista la renta o adquisición del predio, gestión del agua, MIA, INAH, ETJ, MISSE, permiso CONAGUA, AFAC, PEMEX y estudios de campo (geotécnico, resistividad del terreno, corrosividad del terreno, sísmico, climatológico, topografía, hidrológico)."
+        },
+        "grupos": [
+          {
+            "clave": "1",
+            "titulo": "Gran Visión",
+            "real": 100,
+            "prog": 100,
+            "items": [
+              {
+                "clave": "1.1",
+                "titulo": "Preselección de sitios",
+                "real": 100,
+                "prog": 100
+              },
+              {
+                "clave": "1.2",
+                "titulo": "Selección definitiva del sitio óptimo",
+                "real": 100,
+                "prog": 100
+              }
+            ]
+          },
+          {
+            "clave": "2",
+            "titulo": "Prefactibilidad",
+            "real": 90,
+            "prog": 100,
+            "items": [
+              {
+                "clave": "2.1",
+                "titulo": "Revisión legal del predio",
+                "real": 80,
+                "prog": 100
+              },
+              {
+                "clave": "2.2",
+                "titulo": "Análisis técnico y económico de arreglos preliminares",
+                "real": 100,
+                "prog": 100
+              }
+            ]
+          },
+          {
+            "clave": "3",
+            "titulo": "Factibilidad e Ingeniería Básica",
+            "real": 29.67,
+            "prog": 32.97,
+            "items": [
+              {
+                "clave": "3.1",
+                "titulo": "Cuadernillo Técnico de las obras de refuerzo e interconexión",
+                "real": 0,
+                "prog": 0,
+                "nota": "no se tiene avance por parte del asesor de SENER"
+              },
+              {
+                "clave": "3.2",
+                "titulo": "Licitación Estudios Socioambientales (MIA, ETJ, Fauna Voladora y MISSE)",
+                "real": 32,
+                "prog": 32.26,
+                "nota": "en proceso"
+              },
+              {
+                "clave": "3.3",
+                "titulo": "Estudios (MIA, ETJ, Fauna voladora y MISSE)",
+                "real": 0,
+                "prog": 0,
+                "nota": "en proceso"
+              },
+              {
+                "clave": "3.4",
+                "titulo": "Estudios de Campo",
+                "real": 66,
+                "prog": 65.57,
+                "nota": "en proceso"
+              },
+              {
+                "clave": "3.5",
+                "titulo": "Proceso de Compra-Venta del predio",
+                "real": 80,
+                "prog": 100,
+                "nota": "en proceso"
+              },
+              {
+                "clave": "3.6",
+                "titulo": "Obras de refuerzo y actualización de estudios de interconexión",
+                "real": 0,
+                "prog": 0,
+                "nota": "debe definirse la fecha de licitación"
+              }
+            ]
+          },
+          {
+            "clave": "4",
+            "titulo": "Evaluación financiera y Caso de Negocio",
+            "real": 0,
+            "prog": 0,
+            "items": [
+              {
+                "clave": "4.1",
+                "titulo": "Obtención de Generación mensual para los años de vida úitl de la Central",
+                "real": 0,
+                "prog": 0,
+                "nota": "no se tiene avance por parte del asesor de SENER"
+              },
+              {
+                "clave": "4.2",
+                "titulo": "Calculadora financiera",
+                "real": 0,
+                "prog": 0,
+                "nota": "debe definirse la fecha de licitación"
+              },
+              {
+                "clave": "4.3",
+                "titulo": "Análisis de mercado",
+                "real": 0,
+                "prog": 0,
+                "nota": "debe definirse la fecha de licitación"
+              },
+              {
+                "clave": "4.4",
+                "titulo": "Debida diligencia técnica, legal, financiera y ambiental",
+                "real": 0,
+                "prog": 0,
+                "nota": "debe definirse la fecha de licitación"
+              },
+              {
+                "clave": "4.5",
+                "titulo": "Estructuración financiera del proyecto mixto",
+                "real": 0,
+                "prog": 0,
+                "nota": "debe definirse la fecha de licitación"
+              },
+              {
+                "clave": "4.6",
+                "titulo": "Dictamen de viabilidad técnica y financiera",
+                "real": 0,
+                "prog": 0,
+                "nota": "debe definirse la fecha de licitación"
+              }
+            ]
+          },
+          {
+            "clave": "5",
+            "titulo": "Especificaciones y paquete de concurso",
+            "real": 0,
+            "prog": 23.04,
+            "items": [
+              {
+                "clave": "5.1",
+                "titulo": "Sección 7",
+                "real": 0,
+                "prog": 32.26,
+                "nota": "no se tiene avance por parte del asesor de SENER"
+              },
+              {
+                "clave": "5.2",
+                "titulo": "Anexo técnico 7 de las bases de licitación (Campo termosolar)",
+                "real": 0,
+                "prog": 32.26,
+                "nota": "no se tiene avance por parte del asesor de SENER"
+              },
+              {
+                "clave": "5.3",
+                "titulo": "Anexo Técnico 7A (FV+SAEB)",
+                "real": 0,
+                "prog": 32.26,
+                "nota": "no se tiene avance por parte del asesor de SENER"
+              },
+              {
+                "clave": "5.4",
+                "titulo": "Anexo ténico 7B (Subestaciones e interconexión)",
+                "real": 0,
+                "prog": 32.26,
+                "nota": "no se tiene avance por parte del asesor de SENER"
+              },
+              {
+                "clave": "5.5",
+                "titulo": "Documento integrador de la estrategia operativa del proyecto híbrido ( Anexo tecnico 7 )",
+                "real": 0,
+                "prog": 16.13,
+                "nota": "no se tiene avance por parte del asesor de SENER"
+              },
+              {
+                "clave": "5.6",
+                "titulo": "SECCIÓN 3 y OT",
+                "real": 0,
+                "prog": 16.13,
+                "nota": "no se tiene avance por parte del asesor de SENER"
+              },
+              {
+                "clave": "5.7",
+                "titulo": "Documentos de licitación (Bases)",
+                "real": 0,
+                "prog": 0,
+                "nota": "debe definirse la fecha de licitación"
+              }
+            ]
+          },
+          {
+            "clave": "6",
+            "titulo": "Proceso competitivo y adjudicación",
+            "real": 0,
+            "prog": 0,
+            "items": [
+              {
+                "clave": "6.1",
+                "titulo": "Convocatoria",
+                "real": 0,
+                "prog": 0,
+                "nota": "debe definirse la fecha de licitación"
+              },
+              {
+                "clave": "6.2",
+                "titulo": "Revisión Propuestas",
+                "real": 0,
+                "prog": 0,
+                "nota": "debe definirse la fecha de licitación"
+              },
+              {
+                "clave": "6.3",
+                "titulo": "Aprobacion del Resultado del procedimiento de selección por proceso competitivo.",
+                "real": 0,
+                "prog": 0,
+                "nota": "debe definirse la fecha de licitación"
+              },
+              {
+                "clave": "6.4",
+                "titulo": "Fallo",
+                "real": 0,
+                "prog": 0,
+                "nota": "debe definirse la fecha de licitación"
+              }
+            ]
+          }
+        ],
+        "programadoPendiente": false
+      },
+      "plazos": [
+        {
+          "etapa": "Gran Visión",
+          "total": "9 meses",
+          "inicio": "2026-01",
+          "fin": "2026-09",
+          "nivelNum": 1
+        },
+        {
+          "etapa": "Prefactibilidad",
+          "total": "10 meses",
+          "inicio": "2026-02",
+          "fin": "2026-11",
+          "nivelNum": 2
+        },
+        {
+          "etapa": "Factibilidad e Ingeniería Básica",
+          "total": "12 meses",
+          "inicio": "2026-11",
+          "fin": "2027-10",
+          "nivelNum": 3
+        },
+        {
+          "etapa": "Evaluación financiera y Caso de Negocio",
+          "total": "8 meses",
+          "inicio": "2027-01",
+          "fin": "2027-08",
+          "nivelNum": 4
+        },
+        {
+          "etapa": "Especificaciones y paquete de concurso",
+          "total": "5 meses",
+          "inicio": "2026-12",
+          "fin": "2027-04",
+          "nivelNum": 5
+        },
+        {
+          "etapa": "Proceso competitivo y adjudicación",
+          "total": "4 meses",
+          "inicio": "2027-05",
+          "fin": "2027-08"
+        }
+      ]
     }
   ]
 }

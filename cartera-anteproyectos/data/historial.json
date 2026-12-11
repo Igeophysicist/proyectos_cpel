@@ -78,21 +78,13 @@
         "paeb-benito-juarez": {
           "prog": 83,
           "real": 42
-        },
-        "hibrido-el-crucero": {
-          "prog": 79,
-          "real": 40
-        },
-        "hibrido-la-pitahaya": {
-          "prog": 35,
-          "real": 11
         }
       }
     },
     {
       "corte": "2026-12-10",
       "fecha": "2026-12-10",
-      "excel": "2026-12-11T19:41:46.000Z",
+      "excel": "2026-12-11T21:04:35.000Z",
       "proyectos": {
         "pfv-isla-cayacal-petacalco": {
           "prog": 95,
@@ -115,12 +107,12 @@
           "real": 42
         },
         "hibrido-el-crucero": {
-          "prog": null,
-          "real": null
+          "prog": 74.67,
+          "real": 63.48
         },
         "hibrido-la-pitahaya": {
-          "prog": null,
-          "real": null
+          "prog": 28.12,
+          "real": 20.67
         }
       }
     }
