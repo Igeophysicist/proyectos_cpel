@@ -323,6 +323,15 @@ a{color:inherit;}
 }
 .prio-chip--cimp{background:#5b3f8f;}
 .prio-chip--2rda{background:#2c4f86;}
+/* Trámites finalizados (Parque y LT al 100 %): tarjeta, etiqueta e indicador dorados. */
+.pcard--fin{
+  --dest-bg:#f8efd9; --dest-borde:#d9b86a; --dest-franja:var(--gold-700);
+  --dest-brillo:#c9a24a; --dest-halo:rgba(182,137,58,.28);
+  --dest-luz:rgba(214,170,70,.24); --dest-luz-centro:rgba(255,244,214,.85);
+}
+.prio-chip--fin{background:var(--gold-700);}
+.detail__badge--fin{background:var(--gold-700); color:#fff; margin-left:4px;}
+.kpi--fin .kpi__value{color:var(--gold-700);}
 /* Foco visible para quien navega con teclado (tarjetas y ranking son activables con Enter). */
 .ranking__btn:focus-visible, .map-popup__link:focus-visible{outline:2px solid var(--gold-500); outline-offset:2px;}
 /* El nombre del proyecto es el botón que abre la ficha; su ::after cubre
@@ -638,7 +647,7 @@ html.dialogo-abierto{overflow:hidden;}
   .main{padding:var(--space-5); max-width:1500px;}
   .tabgroup{display:block !important; margin-bottom:var(--space-5);}
 
-  .kpis{grid-template-columns:repeat(5,minmax(0,1fr));}
+  .kpis{grid-template-columns:repeat(6,minmax(0,1fr));}
   .kpis > .kpi:last-child:nth-child(odd){grid-column:auto;}
 
   #group-mapa.tabgroup{padding:0; max-width:none; margin-bottom:var(--space-5);}

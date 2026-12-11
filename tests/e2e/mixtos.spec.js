@@ -383,3 +383,17 @@ test("ficha: apartado CENACE después de Financiero, con los montos del Excel; s
     await expect(page.locator("#detail .detail__section-title", { hasText: "CENACE" })).toHaveCount(0);
   }
 });
+
+test("Trámites finalizados: tarjeta dorada, etiqueta en la ficha e indicador (Parque y LT al 100 %)", async ({ page }) => {
+  const pct = (v) => parseFloat(String(v).replace("%", ""));
+  const finalizados = datos().mixtos.filter((r) => pct(r.Parque) >= 99.995 && pct(r.LT) >= 99.995);
+  await page.goto("/cartera-mixtos/");
+  await cargado(page);
+  await expect(page.locator("#project-list .pcard--fin")).toHaveCount(finalizados.length);
+  await expect(page.locator(".kpi--fin .kpi__value")).toHaveText(String(finalizados.length));
+  test.skip(!finalizados.length, "aún no hay proyectos con trámites finalizados");
+  const tarjeta = page.locator("#project-list .pcard--fin", { hasText: finalizados[0].nombre });
+  await expect(tarjeta.locator(".prio-chip--fin")).toHaveText("✓ Trámites finalizados");
+  await tarjeta.locator(".pcard__open").click();
+  await expect(page.locator("#detail.is-open .detail__badge--fin")).toHaveText("✓ Trámites finalizados");
+});
