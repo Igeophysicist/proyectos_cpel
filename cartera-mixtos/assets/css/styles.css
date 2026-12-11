@@ -277,7 +277,7 @@ a{color:inherit;}
 .pcard:hover{transform:translateY(-2px); box-shadow:var(--shadow-float);}
 /* Prioritario: fondo verde azulado muy claro, franja a la izquierda y distintivo. */
 /* Colores por tipo de destacado (columna PRIORI, ver prioridad.js):
-   Prioritario en verde azulado, CIM pendiente en violeta y 2da ronda en azul. */
+   Prioritario en verde azulado, CIM pendiente en violeta y 2da ronda en azul; Trámites finalizados en dorado, más amarillo que el del Grupo B (.pcard--fin). */
 .pcard--prio{
   --dest-bg:var(--prio-bg); --dest-borde:var(--prio-border); --dest-franja:var(--teal-800);
   --dest-brillo:#4f9a80; --dest-halo:rgba(60,150,115,.22);
@@ -323,6 +323,33 @@ a{color:inherit;}
 }
 .prio-chip--cimp{background:#5b3f8f;}
 .prio-chip--2rda{background:#2c4f86;}
+/* Trámites finalizados (Parque y LT al 100 %): tarjeta, etiqueta, barras e
+   indicador en dorado, más amarillo que el ocre del Grupo B. */
+.pcard--fin{
+  --fin:#8a6d00;
+  --dest-bg:#fbf4cf; --dest-borde:#e2c95c; --dest-franja:var(--fin);
+  --dest-brillo:#c9a800; --dest-halo:rgba(201,168,0,.25);
+  --dest-luz:rgba(230,195,40,.2); --dest-luz-centro:rgba(255,250,215,.85);
+}
+.prio-chip--fin{background:#8a6d00;}
+.pcard__fin-etq{margin-bottom:6px;}
+/* Datos y barras (en el azul de la tarjeta) en la mitad izquierda; logos en
+   toda la mitad derecha, de arriba abajo. */
+.pcard__fin{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:var(--space-3); align-items:stretch;}
+.pcard__fin-datos{display:flex; flex-direction:column; gap:var(--space-3); min-width:0;}
+.pcard__fin-datos .pcard__bars{margin-top:auto;}
+.pcard__fin-datos .pcard__top, .pcard__fin-datos .pcard__meta{margin-bottom:0;}
+.pcard--fin .pbar__fill{background:var(--fin);}
+.pcard--fin .pbar__track{background:rgba(138,109,0,.15);}
+.pcard--fin .pbar__label{width:40px;}
+.pcard__logos{display:flex; flex-direction:column; align-items:center; justify-content:space-evenly; gap:var(--space-3); background:#fff; border-radius:var(--radius-m); padding:var(--space-3); min-width:0;}
+.pcard__logos-cfe{display:flex; align-items:center; justify-content:center; gap:12px; width:100%;}
+.pcard__logos-cfe .pcard__logo{height:28px; max-width:45%; object-fit:contain;}
+.pcard__logo{display:block; width:auto; max-width:100%;}
+.pcard__logo--socio{height:auto; width:85%; max-height:70px; object-fit:contain;}
+.detail__fin{margin-bottom:6px;}
+.detail__badge--fin{background:#c9a800; color:#1a1a00; box-shadow:0 0 0 1px rgba(255,255,255,.35);}
+.kpi--fin .kpi__value{color:#8a6d00;}
 /* Foco visible para quien navega con teclado (tarjetas y ranking son activables con Enter). */
 .ranking__btn:focus-visible, .map-popup__link:focus-visible{outline:2px solid var(--gold-500); outline-offset:2px;}
 /* El nombre del proyecto es el botón que abre la ficha; su ::after cubre
@@ -638,7 +665,7 @@ html.dialogo-abierto{overflow:hidden;}
   .main{padding:var(--space-5); max-width:1500px;}
   .tabgroup{display:block !important; margin-bottom:var(--space-5);}
 
-  .kpis{grid-template-columns:repeat(5,minmax(0,1fr));}
+  .kpis{grid-template-columns:repeat(6,minmax(0,1fr));}
   .kpis > .kpi:last-child:nth-child(odd){grid-column:auto;}
 
   #group-mapa.tabgroup{padding:0; max-width:none; margin-bottom:var(--space-5);}

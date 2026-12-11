@@ -244,6 +244,9 @@
           // CIM pendiente, "2RDA" = 2da ronda (los tres con tarjeta destacada
           // y su etiqueta), "NoP" = no prioritario. Ver prioridad.js.
           prioridad: global.AppPrioridad.codigo(raw["PRIORI"]),
+          // Trámites finalizados: Parque y LT al 100 % (todos los trámites
+          // liberados o sin aplicar). No cambia el grupo ni la prioridad.
+          finalizado: parsePercent(raw["Parque"]) >= 99.995 && parsePercent(raw["LT"]) >= 99.995,
           prioritario: global.AppPrioridad.codigo(raw["PRIORI"]) === "P",
           destacado: global.AppPrioridad.destacado(raw["PRIORI"]),
           // Desglose de trámites y permisos (ver tramites.js); null si el
