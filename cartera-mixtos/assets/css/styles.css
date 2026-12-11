@@ -289,9 +289,9 @@ a{color:inherit;}
   --dest-luz:rgba(110,80,170,.16); --dest-luz-centro:rgba(240,232,252,.75);
 }
 .pcard--2rda{
-  --dest-bg:#e3ebf7; --dest-borde:#9db4d9; --dest-franja:#2c4f86;
-  --dest-brillo:#4a72b3; --dest-halo:rgba(60,100,170,.22);
-  --dest-luz:rgba(60,100,170,.16); --dest-luz-centro:rgba(228,238,252,.75);
+  --dest-bg:#f6ebe3; --dest-borde:#d4a98d; --dest-franja:#8a4b2a;
+  --dest-brillo:#b86b43; --dest-halo:rgba(150,80,40,.22);
+  --dest-luz:rgba(180,100,60,.16); --dest-luz-centro:rgba(252,240,230,.8);
 }
 .pcard--prio{background:var(--dest-bg); border-color:var(--dest-borde); box-shadow:inset 5px 0 0 var(--dest-franja), var(--shadow-card);}
 .pcard--prio:hover{box-shadow:inset 5px 0 0 var(--dest-franja), var(--shadow-float);}
@@ -322,16 +322,28 @@ a{color:inherit;}
   white-space:nowrap; background:var(--teal-800); color:#fff;
 }
 .prio-chip--cimp{background:#5b3f8f;}
-.prio-chip--2rda{background:#2c4f86;}
-/* Trámites finalizados (Parque y LT al 100 %): tarjeta, etiqueta e indicador dorados. */
+.prio-chip--2rda{background:#8a4b2a;}
+/* Trámites finalizados (Parque y LT al 100 %): tarjeta, etiqueta e indicador en azul. */
 .pcard--fin{
-  --dest-bg:#f8efd9; --dest-borde:#d9b86a; --dest-franja:var(--gold-700);
-  --dest-brillo:#c9a24a; --dest-halo:rgba(182,137,58,.28);
-  --dest-luz:rgba(214,170,70,.24); --dest-luz-centro:rgba(255,244,214,.85);
+  --fin:#14274a;
+  --dest-bg:#e6ecf5; --dest-borde:#9aaccb; --dest-franja:var(--fin);
+  --dest-brillo:#3c5a8c; --dest-halo:rgba(20,39,74,.22);
+  --dest-luz:rgba(60,90,140,.16); --dest-luz-centro:rgba(232,239,250,.8);
 }
-.prio-chip--fin{background:var(--gold-700);}
-.detail__badge--fin{background:var(--gold-700); color:#fff; margin-left:4px;}
-.kpi--fin .kpi__value{color:var(--gold-700);}
+.prio-chip--fin{background:#14274a;}
+.pcard__fin-etq{margin-bottom:6px;}
+/* Barras a la mitad (en el azul de la tarjeta) y logos en la otra mitad. */
+.pcard__fin{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:var(--space-3); align-items:center;}
+.pcard--fin .pbar__fill{background:var(--fin);}
+.pcard--fin .pbar__track{background:rgba(20,39,74,.12);}
+.pcard--fin .pbar__label{width:40px;}
+.pcard__logos{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; background:#fff; border-radius:var(--radius-m); padding:8px 10px; min-width:0;}
+.pcard__logos-cfe{display:flex; align-items:center; justify-content:center; gap:10px;}
+.pcard__logo{display:block; height:20px; width:auto; max-width:100%;}
+.pcard__logo--socio{height:34px;}
+.detail__fin{margin-bottom:6px;}
+.detail__badge--fin{background:#14274a; color:#fff; box-shadow:0 0 0 1px rgba(255,255,255,.35);}
+.kpi--fin .kpi__value{color:#14274a;}
 /* Foco visible para quien navega con teclado (tarjetas y ranking son activables con Enter). */
 .ranking__btn:focus-visible, .map-popup__link:focus-visible{outline:2px solid var(--gold-500); outline-offset:2px;}
 /* El nombre del proyecto es el botón que abre la ficha; su ::after cubre
@@ -471,7 +483,7 @@ a{color:inherit;}
 .detail__badge{display:inline-flex; font-size:11px; font-weight:700; border-radius:99px; padding:3px 10px; margin-bottom:8px;}
 .detail__badge--prio{background:#fff; color:var(--teal-800); margin-left:4px;}
 .detail__badge--cimp{color:#5b3f8f;}
-.detail__badge--2rda{color:#2c4f86;}
+.detail__badge--2rda{color:#8a4b2a;}
 .detail__title{font-size:18px; font-weight:800; line-height:1.25; padding-right:34px;}
 .detail__sub{font-size:12.5px; color:#bcd0cb; margin-top:4px;}
 .detail__body{padding:var(--space-4); overflow-y:auto; flex:1; min-height:0;}
