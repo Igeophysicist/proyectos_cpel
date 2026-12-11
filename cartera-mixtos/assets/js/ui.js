@@ -115,7 +115,7 @@
   const prioClase = (p, base) => (p.prioridad === "P" ? "" : ` ${base}--${p.prioridad.toLowerCase()}`);
   const prioChip = (p) =>
     p.destacado ? `<span class="prio-chip${prioClase(p, "prio-chip")}">${esc(global.AppPrioridad.etiqueta(p.prioridad))}</span>` : "";
-  // Trámites finalizados (Parque y LT al 100 %): tarjeta azul con su etiqueta
+  // Trámites finalizados (Parque y LT al 100 %): tarjeta dorada con su etiqueta
   // en una línea propia (arriba de prioridad y grupo); su color manda sobre el
   // de la prioridad. Los datos y las barras van en la mitad izquierda (sin el
   // monto) y la mitad derecha lleva los logos de CFE y CPEL y, debajo, el del socio.

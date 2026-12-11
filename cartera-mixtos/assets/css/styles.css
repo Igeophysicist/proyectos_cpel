@@ -277,7 +277,7 @@ a{color:inherit;}
 .pcard:hover{transform:translateY(-2px); box-shadow:var(--shadow-float);}
 /* Prioritario: fondo verde azulado muy claro, franja a la izquierda y distintivo. */
 /* Colores por tipo de destacado (columna PRIORI, ver prioridad.js):
-   Prioritario en verde azulado, CIM pendiente en violeta y 2da ronda en dorado (más amarillo que el Grupo B); Trámites finalizados en azul (.pcard--fin). */
+   Prioritario en verde azulado, CIM pendiente en violeta y 2da ronda en azul; Trámites finalizados en dorado, más amarillo que el del Grupo B (.pcard--fin). */
 .pcard--prio{
   --dest-bg:var(--prio-bg); --dest-borde:var(--prio-border); --dest-franja:var(--teal-800);
   --dest-brillo:#4f9a80; --dest-halo:rgba(60,150,115,.22);
@@ -289,9 +289,9 @@ a{color:inherit;}
   --dest-luz:rgba(110,80,170,.16); --dest-luz-centro:rgba(240,232,252,.75);
 }
 .pcard--2rda{
-  --dest-bg:#fbf4cf; --dest-borde:#e2c95c; --dest-franja:#8a6d00;
-  --dest-brillo:#c9a800; --dest-halo:rgba(201,168,0,.25);
-  --dest-luz:rgba(230,195,40,.2); --dest-luz-centro:rgba(255,250,215,.85);
+  --dest-bg:#e3ebf7; --dest-borde:#9db4d9; --dest-franja:#2c4f86;
+  --dest-brillo:#4a72b3; --dest-halo:rgba(60,100,170,.22);
+  --dest-luz:rgba(60,100,170,.16); --dest-luz-centro:rgba(228,238,252,.75);
 }
 .pcard--prio{background:var(--dest-bg); border-color:var(--dest-borde); box-shadow:inset 5px 0 0 var(--dest-franja), var(--shadow-card);}
 .pcard--prio:hover{box-shadow:inset 5px 0 0 var(--dest-franja), var(--shadow-float);}
@@ -322,15 +322,16 @@ a{color:inherit;}
   white-space:nowrap; background:var(--teal-800); color:#fff;
 }
 .prio-chip--cimp{background:#5b3f8f;}
-.prio-chip--2rda{background:#8a6d00;}
-/* Trámites finalizados (Parque y LT al 100 %): tarjeta, etiqueta e indicador en azul. */
+.prio-chip--2rda{background:#2c4f86;}
+/* Trámites finalizados (Parque y LT al 100 %): tarjeta, etiqueta, barras e
+   indicador en dorado, más amarillo que el ocre del Grupo B. */
 .pcard--fin{
-  --fin:#14274a;
-  --dest-bg:#e6ecf5; --dest-borde:#9aaccb; --dest-franja:var(--fin);
-  --dest-brillo:#3c5a8c; --dest-halo:rgba(20,39,74,.22);
-  --dest-luz:rgba(60,90,140,.16); --dest-luz-centro:rgba(232,239,250,.8);
+  --fin:#8a6d00;
+  --dest-bg:#fbf4cf; --dest-borde:#e2c95c; --dest-franja:var(--fin);
+  --dest-brillo:#c9a800; --dest-halo:rgba(201,168,0,.25);
+  --dest-luz:rgba(230,195,40,.2); --dest-luz-centro:rgba(255,250,215,.85);
 }
-.prio-chip--fin{background:#14274a;}
+.prio-chip--fin{background:#8a6d00;}
 .pcard__fin-etq{margin-bottom:6px;}
 /* Datos y barras (en el azul de la tarjeta) en la mitad izquierda; logos en
    toda la mitad derecha, de arriba abajo. */
@@ -339,7 +340,7 @@ a{color:inherit;}
 .pcard__fin-datos .pcard__bars{margin-top:auto;}
 .pcard__fin-datos .pcard__top, .pcard__fin-datos .pcard__meta{margin-bottom:0;}
 .pcard--fin .pbar__fill{background:var(--fin);}
-.pcard--fin .pbar__track{background:rgba(20,39,74,.12);}
+.pcard--fin .pbar__track{background:rgba(138,109,0,.15);}
 .pcard--fin .pbar__label{width:40px;}
 .pcard__logos{display:flex; flex-direction:column; align-items:center; justify-content:space-evenly; gap:var(--space-3); background:#fff; border-radius:var(--radius-m); padding:var(--space-3); min-width:0;}
 .pcard__logos-cfe{display:flex; align-items:center; justify-content:center; gap:12px; width:100%;}
@@ -347,8 +348,8 @@ a{color:inherit;}
 .pcard__logo{display:block; width:auto; max-width:100%;}
 .pcard__logo--socio{height:auto; width:85%; max-height:70px; object-fit:contain;}
 .detail__fin{margin-bottom:6px;}
-.detail__badge--fin{background:#14274a; color:#fff; box-shadow:0 0 0 1px rgba(255,255,255,.35);}
-.kpi--fin .kpi__value{color:#14274a;}
+.detail__badge--fin{background:#c9a800; color:#1a1a00; box-shadow:0 0 0 1px rgba(255,255,255,.35);}
+.kpi--fin .kpi__value{color:#8a6d00;}
 /* Foco visible para quien navega con teclado (tarjetas y ranking son activables con Enter). */
 .ranking__btn:focus-visible, .map-popup__link:focus-visible{outline:2px solid var(--gold-500); outline-offset:2px;}
 /* El nombre del proyecto es el botón que abre la ficha; su ::after cubre
@@ -488,7 +489,7 @@ a{color:inherit;}
 .detail__badge{display:inline-flex; font-size:11px; font-weight:700; border-radius:99px; padding:3px 10px; margin-bottom:8px;}
 .detail__badge--prio{background:#fff; color:var(--teal-800); margin-left:4px;}
 .detail__badge--cimp{color:#5b3f8f;}
-.detail__badge--2rda{color:#7a6000;}
+.detail__badge--2rda{color:#2c4f86;}
 .detail__title{font-size:18px; font-weight:800; line-height:1.25; padding-right:34px;}
 .detail__sub{font-size:12.5px; color:#bcd0cb; margin-top:4px;}
 .detail__body{padding:var(--space-4); overflow-y:auto; flex:1; min-height:0;}
