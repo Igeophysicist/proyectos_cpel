@@ -131,7 +131,10 @@
               <img class="pcard__logo" src="../assets/img/logo-cfe.png" alt="CFE" loading="lazy">
               <img class="pcard__logo" src="../assets/img/logo-cpel.png" alt="CPEL" loading="lazy">
             </div>
-            ${socio ? `<img class="pcard__logo pcard__logo--socio" src="${socio}" alt="${esc(p.socio)}" loading="lazy">` : ""}
+            <div class="pcard__logos-fila">
+              ${socio ? `<img class="pcard__logo pcard__logo--socio" src="${socio}" alt="${esc(p.socio)}" loading="lazy">` : ""}
+              <img class="pcard__logo pcard__logo--dipi" src="assets/img/logo-dipi-casco.png" alt="En la DIPI tenemos el casco bien puesto" loading="lazy">
+            </div>
           </div>`;
   }
   const tarjetaClase = (p) =>
