@@ -5,7 +5,7 @@
  */
 (function (global) {
   const GRUPO_INFO = global.AppData.GRUPO_INFO;
-  const { esc, formatPct, formatPts, textoHtml, normalizeText } = global.TextUtils;
+  const { esc, formatPct, formatPts, textoHtml, slugify } = global.TextUtils;
   const fmtInt = new Intl.NumberFormat("es-MX", { maximumFractionDigits: 0 });
   // CAPEX en millones de dólares, con comas en los miles: "8,112.9 M"
   // (la moneda va en el título de la tarjeta).
@@ -121,10 +121,19 @@
   // monto) y la mitad derecha lleva los logos de CFE y CPEL y, debajo, el del socio.
   const FIN_ETIQUETA = "✓ Trámites finalizados";
   const finChip = (p) => (p.finalizado ? `<div class="pcard__fin-etq"><span class="prio-chip prio-chip--fin">${FIN_ETIQUETA}</span></div>` : "");
-  // Logo de cada socio (assets/img/socios/), por nombre; sin logo, solo CFE y CPEL.
-  const LOGOS_SOCIO = { FISTERRA: "assets/img/socios/fisterra.png" };
+  // Logo de cada socio: assets/img/socios/<socio>.png, con el nombre del socio en
+  // minúsculas, sin acentos y con guiones (ver el README de esa carpeta). Si el
+  // archivo no existe, la imagen se quita sola y queda solo el logo de la DIPI.
+  const logoSocio = (socio) => (socio ? `assets/img/socios/${slugify(socio)}.png` : "");
+  document.addEventListener(
+    "error",
+    (e) => {
+      if (e.target instanceof HTMLImageElement && e.target.classList.contains("pcard__logo--socio")) e.target.remove();
+    },
+    true
+  );
   function logosFin(p) {
-    const socio = LOGOS_SOCIO[normalizeText(p.socio)];
+    const socio = logoSocio(p.socio);
     return `
           <div class="pcard__logos">
             <div class="pcard__logos-cfe">

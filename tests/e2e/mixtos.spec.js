@@ -401,3 +401,33 @@ test("Trámites finalizados: tarjeta dorada, etiqueta en la ficha e indicador (P
   await tarjeta.locator(".pcard__open").click();
   await expect(page.locator("#detail.is-open .detail__badge--fin")).toHaveText("✓ Trámites finalizados");
 });
+
+test("Trámites finalizados: logos de CFE, CPEL, socio (si hay archivo) y DIPI", async ({ page }) => {
+  const pct = (v) => parseFloat(String(v).replace("%", ""));
+  const fin = datos().mixtos.find((r) => pct(r.Parque) >= 99.995 && pct(r.LT) >= 99.995);
+  test.skip(!fin, "aún no hay proyectos con trámites finalizados");
+  const fs = require("fs");
+  const path = require("path");
+  const archivo = `${slugify(fin.Socio)}.png`;
+  const hayLogo = fs.existsSync(path.join(__dirname, "../../cartera-mixtos/assets/img/socios", archivo));
+  await page.goto("/cartera-mixtos/");
+  await cargado(page);
+  const logos = page.locator("#project-list .pcard--fin", { hasText: fin.nombre }).locator(".pcard__logos");
+  await expect(logos.locator('img[alt="CFE"]')).toBeVisible();
+  await expect(logos.locator('img[alt="CPEL"]')).toBeVisible();
+  await expect(logos.locator(".pcard__logo--dipi")).toBeVisible();
+  await expect(logos.locator(".pcard__logo--socio")).toHaveCount(hayLogo ? 1 : 0);
+  // Un socio sin archivo de logo: la imagen se quita sola y queda la DIPI.
+  // (El service worker serviría la imagen desde su caché; se bloquea para esta parte.)
+  const { baseURL, storageState } = test.info().project.use;
+  const contexto = await page.context().browser().newContext({ serviceWorkers: "block", baseURL, storageState });
+  const otra = await contexto.newPage();
+  await otra.route("**/assets/img/socios/*.png", (route) => route.fulfill({ status: 404, body: "" }));
+  await otra.goto("/cartera-mixtos/");
+  await cargado(otra);
+  const logos2 = otra.locator("#project-list .pcard--fin", { hasText: fin.nombre }).locator(".pcard__logos");
+  await logos2.scrollIntoViewIfNeeded();
+  await expect(logos2.locator(".pcard__logo--socio")).toHaveCount(0);
+  await expect(logos2.locator(".pcard__logo--dipi")).toBeVisible();
+  await contexto.close();
+});
