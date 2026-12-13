@@ -335,20 +335,20 @@ a{color:inherit;}
 .pcard__fin-etq{margin-bottom:6px;}
 /* Datos y barras (en el azul de la tarjeta) en la mitad izquierda; logos en
    toda la mitad derecha, de arriba abajo. */
-.pcard__fin{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:var(--space-3); align-items:stretch;}
+.pcard__fin{display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); gap:var(--space-3); align-items:stretch;}
 .pcard__fin-datos{display:flex; flex-direction:column; gap:var(--space-3); min-width:0;}
 .pcard__fin-datos .pcard__bars{margin-top:auto;}
 .pcard__fin-datos .pcard__top, .pcard__fin-datos .pcard__meta{margin-bottom:0;}
 .pcard--fin .pbar__fill{background:var(--fin);}
 .pcard--fin .pbar__track{background:rgba(138,109,0,.15);}
 .pcard--fin .pbar__label{width:40px;}
-.pcard__logos{display:flex; flex-direction:column; align-items:center; justify-content:space-evenly; gap:var(--space-4); padding:var(--space-2) 0; min-width:0;}
-.pcard__logos-cfe{display:flex; align-items:center; justify-content:center; gap:12px; width:100%;}
-.pcard__logos-cfe .pcard__logo{height:34px; max-width:46%; object-fit:contain;}
+.pcard__logos{display:flex; flex-direction:column; align-items:center; justify-content:space-evenly; gap:var(--space-3); padding:var(--space-2) 0; min-width:0;}
+.pcard__logos-cfe{display:flex; align-items:center; justify-content:center; gap:8px; width:100%;}
+.pcard__logos-cfe .pcard__logo{height:24px; max-width:46%; object-fit:contain;}
 .pcard__logo{display:block; width:auto; max-width:100%;}
-.pcard__logos-fila{display:flex; align-items:center; justify-content:center; gap:10px; width:100%;}
-.pcard__logo--socio{height:auto; width:52%; max-height:46px; object-fit:contain;}
-.pcard__logo--dipi{height:auto; width:42%; max-height:84px; object-fit:contain;}
+.pcard__logos-fila{display:flex; align-items:center; justify-content:center; gap:6px; width:100%;}
+.pcard__logo--socio{height:auto; width:52%; max-height:32px; object-fit:contain;}
+.pcard__logo--dipi{height:auto; width:42%; max-height:58px; object-fit:contain;}
 .detail__fin{margin-bottom:6px;}
 .detail__badge--fin{background:#c9a800; color:#1a1a00; box-shadow:0 0 0 1px rgba(255,255,255,.35);}
 .kpi--fin .kpi__value{color:#8a6d00;}
