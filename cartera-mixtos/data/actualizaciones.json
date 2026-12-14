@@ -1763,6 +1763,96 @@
           }
         }
       ]
+    },
+    {
+      "excel": "2026-12-11T20:00:00.000Z",
+      "fecha": "2026-12-11",
+      "cambios": [
+        {
+          "slug": "sunora",
+          "nombre": "SUNORA",
+          "antes": {
+            "parque": 60,
+            "grupo": "C"
+          },
+          "ahora": {
+            "parque": 62,
+            "grupo": "C"
+          }
+        },
+        {
+          "slug": "san-pedro-solar",
+          "nombre": "SAN PEDRO SOLAR",
+          "antes": {
+            "parque": 92,
+            "grupo": "A"
+          },
+          "ahora": {
+            "parque": 94,
+            "grupo": "A"
+          }
+        },
+        {
+          "slug": "tikinmul",
+          "nombre": "TIKINMUL",
+          "antes": {
+            "parque": 43,
+            "grupo": "C"
+          },
+          "ahora": {
+            "parque": 47,
+            "grupo": "C"
+          }
+        },
+        {
+          "slug": "selka-power-plant-i",
+          "nombre": "SELKA POWER PLANT I",
+          "antes": {
+            "parque": 88,
+            "grupo": "A"
+          },
+          "ahora": {
+            "parque": 92,
+            "grupo": "A"
+          }
+        },
+        {
+          "slug": "central-fotovoltaica-quasara",
+          "nombre": "CENTRAL FOTOVOLTAICA QUASARA",
+          "antes": {
+            "parque": 62.5,
+            "grupo": "C"
+          },
+          "ahora": {
+            "parque": 66.5,
+            "grupo": "C"
+          }
+        },
+        {
+          "slug": "el-guajillo",
+          "nombre": "EL GUAJILLO",
+          "antes": {
+            "parque": 35,
+            "grupo": "C"
+          },
+          "ahora": {
+            "parque": 45,
+            "grupo": "C"
+          }
+        },
+        {
+          "slug": "montecristo",
+          "nombre": "MONTECRISTO",
+          "antes": {
+            "parque": 60,
+            "grupo": "C"
+          },
+          "ahora": {
+            "parque": 62,
+            "grupo": "C"
+          }
+        }
+      ]
     }
   ]
 }

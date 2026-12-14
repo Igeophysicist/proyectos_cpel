@@ -2471,8 +2471,8 @@
     },
     {
       "semana": "2026-12-06",
-      "fecha": "2026-12-10",
-      "excel": "2026-12-10T17:34:17.000Z",
+      "fecha": "2026-12-11",
+      "excel": "2026-12-11T20:00:00.000Z",
       "proyectos": {
         "pv-moquel-solar": {
           "parque": 87.5,
@@ -2541,9 +2541,9 @@
           "grupo": "C"
         },
         "sunora": {
-          "parque": 60,
-          "lt": 60,
-          "global": 60,
+          "parque": 62,
+          "lt": 64,
+          "global": 62.4,
           "grupo": "C"
         },
         "parque-fv-energias-renovables-de-tamaulipas": {
@@ -2577,9 +2577,9 @@
           "grupo": "B"
         },
         "san-pedro-solar": {
-          "parque": 92,
-          "lt": 77,
-          "global": 89,
+          "parque": 94,
+          "lt": 73,
+          "global": 89.8,
           "grupo": "A"
         },
         "el-palmar": {
@@ -2595,9 +2595,9 @@
           "grupo": "C"
         },
         "tikinmul": {
-          "parque": 43,
+          "parque": 47,
           "lt": 36,
-          "global": 41.6,
+          "global": 44.8,
           "grupo": "C"
         },
         "planta-solar-haab-kiin": {
@@ -2608,8 +2608,8 @@
         },
         "planta-solar-cerro-colorado": {
           "parque": 91,
-          "lt": 74.5,
-          "global": 87.7,
+          "lt": 66.5,
+          "global": 86.1,
           "grupo": "A"
         },
         "san-simon-solar": {
@@ -2661,15 +2661,15 @@
           "grupo": "B"
         },
         "selka-power-plant-i": {
-          "parque": 88,
-          "lt": 35,
-          "global": 77.4,
+          "parque": 92,
+          "lt": 39,
+          "global": 81.4,
           "grupo": "A"
         },
         "central-fotovoltaica-quasara": {
-          "parque": 62.5,
+          "parque": 66.5,
           "lt": 37.5,
-          "global": 57.5,
+          "global": 60.7,
           "grupo": "C"
         },
         "sierra-madre-el-chorro-2da-ronda": {
@@ -2680,14 +2680,14 @@
         },
         "delaro-2da-ronda": {
           "parque": 86.5,
-          "lt": 86.5,
-          "global": 86.5,
+          "lt": 88.5,
+          "global": 86.9,
           "grupo": "A"
         },
         "el-guajillo": {
-          "parque": 35,
+          "parque": 45,
           "lt": 23,
-          "global": 32.6,
+          "global": 40.6,
           "grupo": "C"
         },
         "energeo-los-molinos": {
@@ -2697,9 +2697,9 @@
           "grupo": "A"
         },
         "montecristo": {
-          "parque": 60,
+          "parque": 62,
           "lt": 23,
-          "global": 52.6,
+          "global": 54.2,
           "grupo": "C"
         },
         "santa-gertrudis": {
