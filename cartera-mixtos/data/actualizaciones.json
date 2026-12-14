@@ -1853,6 +1853,48 @@
           }
         }
       ]
+    },
+    {
+      "excel": "2026-12-14T22:16:58.000Z",
+      "fecha": "2026-12-14",
+      "cambios": [
+        {
+          "slug": "proyecto-eolico-region-noreste-la-noria",
+          "nombre": "PROYECTO EÓLICO REGIÓN NORESTE (LA NORIA)",
+          "antes": {
+            "parque": 65,
+            "grupo": "C"
+          },
+          "ahora": {
+            "parque": 67.5,
+            "grupo": "C"
+          }
+        },
+        {
+          "slug": "solitario",
+          "nombre": "SOLITARIO",
+          "antes": {
+            "parque": 75,
+            "grupo": "C"
+          },
+          "ahora": {
+            "parque": 77.5,
+            "grupo": "B"
+          }
+        },
+        {
+          "slug": "alvaro-obregon",
+          "nombre": "ÁLVARO OBREGÓN",
+          "antes": {
+            "parque": 86.5,
+            "grupo": "A"
+          },
+          "ahora": {
+            "parque": 92.5,
+            "grupo": "A"
+          }
+        }
+      ]
     }
   ]
 }
