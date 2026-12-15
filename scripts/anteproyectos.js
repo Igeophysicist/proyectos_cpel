@@ -31,6 +31,12 @@
  *          por etapa (Total "6 meses", Inicio y Final "julio 2026").
  *          Las etapas y su número salen de la hoja.
  *   TIPOS  (opcional) Tecnología | Sufijo, para tecnologías nuevas.
+ *   CALENDARIO (opcional) Calendario de eventos (botón "Calendario SDEP"):
+ *          Proyectos | No. | Hito | Fecha | Periodo | Tipo. "Proyectos" es
+ *          el No. de PRES de cada proyecto al que aplica, separados por coma
+ *          ("6, 7"); Fecha dd/mm/aaaa; Periodo agrupa los hitos (p. ej.
+ *          "Diciembre 2026"; vacío = mes y año de la fecha); Tipo opcional:
+ *          "Clave" (dorado) u "Obra" (rojo).
  *
  * <TIPO> sale de la tecnología de PRES: Fotovoltaico -> FOTOV, Termosolar
  * -> TERSOL, Eólico -> EO, Equipamiento Hidroeléctrico -> EQUIHIDRO,
@@ -41,7 +47,7 @@
  * nombre). Se limpian los caracteres invisibles que deja copiar desde
  * PowerPoint y los asteriscos de notas al pie en los encabezados.
  */
-const { normalizeText, parseNumber, slugify } = require("../assets/js/shared/text-utils.js");
+const { normalizeText, parseNumber, slugify, parseDate } = require("../assets/js/shared/text-utils.js");
 const { nivelDe, NIVELES } = require("./niveles-estudio.js");
 
 // Tecnología (texto de PRES) -> sufijo de sus hojas. El orden importa:
@@ -352,6 +358,63 @@ function leerPlazos(t, errors) {
 }
 
 /**
+ * Calendario de eventos (hoja CALENDARIO, opcional). Devuelve { porNo: {
+ * "6": [{ n, hito, fecha: "AAAA-MM-DD", periodo, tipo }] } }, ordenado por
+ * fecha (y por No. dentro del mismo día).
+ */
+function leerCalendario(t, errors) {
+  const donde = 'Hoja "CALENDARIO"';
+  const enc = (t.filas[0] || []).map((h) => normalizeText(encabezado(h)));
+  const col = (re) => enc.findIndex((h) => re.test(h));
+  const cProy = col(/^PROYECTO/);
+  const cNo = col(/^NO\b|^NUM/);
+  const cHito = col(/^HITO|^EVENTO/);
+  const cFecha = col(/^FECHA/);
+  const cPeriodo = col(/^PERIODO|^GRUPO|^ETAPA/);
+  const cTipo = col(/^TIPO/);
+  const faltan = [
+    [cProy, "Proyectos"],
+    [cHito, "Hito"],
+    [cFecha, "Fecha"],
+  ].filter(([c]) => c < 0);
+  if (faltan.length) {
+    errors.push(`${donde}: falta la columna ${faltan.map(([, n]) => `"${n}"`).join(", ")}.`);
+    return { porNo: {} };
+  }
+  const MES = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+  const porNo = {};
+  for (let r = 1; r < t.filas.length; r++) {
+    const fila = (t.filas[r] || []).map(limpiar);
+    if (!fila.some((v) => !vacio(v))) continue;
+    const hito = fila[cHito];
+    const proys = String(fila[cProy] || "").split(/[,;y]+/).map((x) => x.trim()).filter(Boolean);
+    if (!hito && vacio(fila[cFecha])) continue; // notas al pie (p. ej. la fuente)
+    if (!hito) {
+      errors.push(`${donde}, fila ${r + 1}: falta el nombre del hito.`);
+      continue;
+    }
+    if (!proys.length) {
+      errors.push(`${donde}, fila ${r + 1} (${hito}): falta el No. de los proyectos a los que aplica.`);
+      continue;
+    }
+    const d = parseDate(fila[cFecha]);
+    if (!d) {
+      errors.push(`${donde}, fila ${r + 1} (${hito}): "${fila[cFecha]}" no es una fecha válida; escríbela como 21/12/2026.`);
+      continue;
+    }
+    const fecha = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    const tipoTxt = normalizeText(cTipo >= 0 ? fila[cTipo] : "");
+    const tipo = /^CLAVE/.test(tipoTxt) ? "clave" : /^OBRA/.test(tipoTxt) ? "obra" : "";
+    if (tipoTxt && !tipo) errors.push(`${donde}, fila ${r + 1} (${hito}): el tipo "${fila[cTipo]}" debe ser "Clave", "Obra" o quedar vacío.`);
+    const periodo = (cPeriodo >= 0 && fila[cPeriodo]) || `${MES[d.getMonth()]} ${d.getFullYear()}`;
+    const n = cNo >= 0 ? parseNumber(fila[cNo]) : null;
+    proys.forEach((no) => (porNo[no] ??= []).push({ n, hito, fecha, periodo, tipo }));
+  }
+  Object.values(porNo).forEach((l) => l.sort((a, b) => a.fecha.localeCompare(b.fecha) || (a.n ?? 0) - (b.n ?? 0)));
+  return { porNo };
+}
+
+/**
  * Lee el libro completo. kml = nombres de los Placemark (para avisar si
  * un proyecto no sale en el mapa); existe(ruta) comprueba imágenes.
  * Devuelve { errors, warnings, titulo, proyectos: [...] }.
@@ -389,6 +452,8 @@ function leerAnteproyectos(wb, XLSX, { kml = [], existe = () => true } = {}) {
   const rta = tabla(hoja("RTA"), XLSX).filas.length ? leerRta(tabla(hoja("RTA"), XLSX), errors) : { titulo: "", porNo: {} };
   const tPlazos = tabla(hoja("PLAZOS"), XLSX);
   const plazos = tPlazos.filas.length ? leerPlazos(tPlazos, errors) : null;
+  const tCal = tabla(hoja("CALENDARIO"), XLSX);
+  const calendario = tCal.filas.length ? leerCalendario(tCal, errors) : null;
 
   const fichas = {};
   const avances = {};
@@ -455,6 +520,7 @@ function leerAnteproyectos(wb, XLSX, { kml = [], existe = () => true } = {}) {
       const nv = nivelDe(e.etapa);
       if (nv) e.nivelNum = nv.n;
     });
+    const hitosCal = calendario ? calendario.porNo[clave] || null : null;
     if (plazos && !etapas) warnings.push(`${nombre}: no tiene filas en la hoja "PLAZOS".`);
     if (!geo.has(normalizeText(nombre))) warnings.push(`${nombre}: no tiene ubicación en el KML; no aparecerá en el mapa.`);
     // Nivel de estudio: nombre corto y número (color en la página y el portal).
@@ -478,9 +544,16 @@ function leerAnteproyectos(wb, XLSX, { kml = [], existe = () => true } = {}) {
       ficha,
       avance,
       ...(etapas ? { plazos: etapas } : {}),
+      ...(hitosCal ? { calendario: hitosCal } : {}),
     });
   });
   if (!proyectos.length && !errors.length) errors.push('La hoja "PRES" no tiene proyectos.');
+  if (calendario) {
+    const nos = new Set(proyectos.map((p) => String(p.no)));
+    Object.keys(calendario.porNo)
+      .filter((no) => !nos.has(no))
+      .forEach((no) => warnings.push(`Hoja "CALENDARIO": el proyecto No. ${no} no está en la hoja "PRES"; sus hitos no se muestran.`));
+  }
   return { errors, warnings, proyectos };
 }
 
@@ -497,4 +570,4 @@ function snapshotAnteproyectos(proyectos) {
   return out;
 }
 
-module.exports = { leerAnteproyectos, snapshotAnteproyectos, sufijoDe, limpiar, encabezado, mesAnio };
+module.exports = { leerAnteproyectos, snapshotAnteproyectos, sufijoDe, limpiar, encabezado, mesAnio, leerCalendario };

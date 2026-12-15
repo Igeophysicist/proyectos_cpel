@@ -181,3 +181,52 @@ test("PLAZOS: los meses se escriben como \"febrero 2026\"", () => {
   assert.equal(mesAnio("sept. 2027"), "2027-09");
   assert.equal(mesAnio("2026"), null);
 });
+
+test("hoja CALENDARIO: hitos por proyecto, ordenados, con periodo y tipo", () => {
+  const wb = libro({
+    ...BASE,
+    CALENDARIO: {
+      filas: [
+        ["Proyectos", "No.", "Hito", "Fecha", "Periodo", "Tipo"],
+        ["1, 2", 2, "Visita a sitio", "23/12/2026", "", ""],
+        ["1, 2", 1, "Solicitud de propuesta", "21/12/2026", "Diciembre 2026", "Clave"],
+        ["2", 3, "Término de la obra", "30/04/2030", "Inicio y fin de la obra", "Obra"],
+        [],
+        ["Fuente: SDEP"],
+      ],
+    },
+  });
+  const { errors, warnings, proyectos } = leerAnteproyectos(wb, XLSX);
+  assert.deepEqual(errors, []);
+  assert.deepEqual(warnings.filter((w) => /CALENDARIO/.test(w)), []);
+  const [uno, dos] = proyectos;
+  assert.deepEqual(
+    uno.calendario.map((h) => [h.n, h.hito, h.fecha, h.periodo, h.tipo]),
+    [
+      [1, "Solicitud de propuesta", "2026-12-21", "Diciembre 2026", "clave"],
+      [2, "Visita a sitio", "2026-12-23", "Diciembre 2026", ""],
+    ]
+  );
+  assert.equal(dos.calendario.length, 3);
+  assert.equal(dos.calendario[2].tipo, "obra");
+});
+
+test("hoja CALENDARIO: fecha inválida, tipo desconocido y proyecto inexistente", () => {
+  const wb = libro({
+    ...BASE,
+    CALENDARIO: {
+      filas: [
+        ["Proyectos", "No.", "Hito", "Fecha", "Periodo", "Tipo"],
+        ["1", 1, "Fallo", "mañana", "", ""],
+        ["1", 2, "Firma", "01/06/2027", "", "Importante"],
+        ["9", 3, "Otro", "02/06/2027", "", ""],
+      ],
+    },
+  });
+  const { errors, warnings, proyectos } = leerAnteproyectos(wb, XLSX);
+  assert.equal(errors.length, 2);
+  assert.match(errors[0], /"mañana" no es una fecha válida/);
+  assert.match(errors[1], /"Importante" debe ser "Clave", "Obra"/);
+  assert.ok(warnings.some((w) => /No\. 9 no está en la hoja "PRES"/.test(w)));
+  assert.equal(proyectos[0].calendario[0].periodo, "Junio 2027");
+});

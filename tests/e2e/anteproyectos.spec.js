@@ -204,3 +204,24 @@ test("un anteproyecto sin avance no muestra Avance General, Avances particulares
   await expect(page.locator("#generalCard")).toBeVisible();
   await expect(page.locator("#curvaBtn")).toBeVisible();
 });
+
+test("Calendario SDEP: solo en los proyectos con calendario; hitos, periodos y marca de Hoy", async ({ page }) => {
+  const d = datos();
+  const con = d.proyectos.find((p) => p.calendario && p.calendario.length);
+  const sin = d.proyectos.find((p) => !p.calendario);
+  test.skip(!con, "ningún anteproyecto tiene calendario");
+  await page.goto(`/cartera-anteproyectos/?proyecto=${slugify(sin.nombre)}`);
+  await listo(page);
+  await expect(page.locator("#calendarioBtn")).toBeHidden();
+  await page.goto(`/cartera-anteproyectos/?proyecto=${slugify(con.nombre)}`);
+  await listo(page);
+  await expect(page.locator("#calendarioBtn")).toBeVisible();
+  await expect(page.locator("#calendarioBtn")).toContainText("Calendario SDEP");
+  await page.locator("#calendarioBtn").click();
+  const cuerpo = page.locator("#sheetCalendario.is-open #calendarioBody");
+  await expect(cuerpo.locator(".tl__hito")).toHaveCount(con.calendario.length);
+  await expect(cuerpo.locator(".tl__grupo")).toHaveCount(new Set(con.calendario.map((h) => h.periodo)).size);
+  await expect(cuerpo.locator(".tl__hito").first()).toContainText(con.calendario[0].hito);
+  await expect(cuerpo.locator(".tl__hoy, .tl__hito--hoy")).toHaveCount(1);
+  await expect(cuerpo).toContainText("SDEP");
+});
