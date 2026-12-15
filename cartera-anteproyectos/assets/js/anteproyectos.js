@@ -326,6 +326,123 @@
       </ol>`;
   }
 
+  // --------------------------------------------------- calendario SDEP
+  /** Fecha de hoy en la Ciudad de México, "AAAA-MM-DD". */
+  const hoyMexico = (ahora = new Date()) =>
+    new Intl.DateTimeFormat("en-CA", { timeZone: "America/Mexico_City", year: "numeric", month: "2-digit", day: "2-digit" }).format(ahora);
+  /** "AAAA-MM-DD" -> día corrido (UTC). */
+  const diaNum = (iso) => {
+    const [y, m, d] = iso.split("-").map(Number);
+    return Math.round(Date.UTC(y, m - 1, d) / 86400000);
+  };
+  const fechaDe = (iso) => {
+    const [y, m, d] = iso.split("-").map(Number);
+    return formatDateShort(new Date(y, m - 1, d));
+  };
+  const enDias = (n) => `${n} día${n === 1 ? "" : "s"}`;
+  /** 1034 -> "2 años y 10 meses"; 112 -> "4 meses". */
+  function duracion(dias) {
+    const meses = Math.round(dias / 30.44);
+    const a = Math.floor(meses / 12);
+    const m = meses % 12;
+    return [a ? `${a} año${a === 1 ? "" : "s"}` : "", m ? `${m} mes${m === 1 ? "" : "es"}` : ""].filter(Boolean).join(" y ") || "1 mes";
+  }
+
+  /**
+   * Calendario de eventos de la SDEP (hoja CALENDARIO): hitos de un solo
+   * día, agrupados por periodo, con su estado respecto a hoy y la marca de
+   * Hoy antes del próximo hito (mismo estilo que Plazos).
+   */
+  function calendarioHtml(hitos, hoyIso = hoyMexico()) {
+    if (!hitos || !hitos.length) return `<div class="state-msg">Sin calendario para este anteproyecto.</div>`;
+    const hoy = diaNum(hoyIso);
+    const lista = hitos.map((h) => ({ ...h, dia: diaNum(h.fecha) }));
+    const iProx = lista.findIndex((h) => h.dia > hoy);
+    const estado = (h, i) => (h.dia < hoy ? "pasado" : h.dia === hoy ? "hoy" : i === iProx ? "proximo" : "futuro");
+    const etiqueta = { pasado: "Ya pasó", hoy: "Hoy", proximo: "Próximo", futuro: "" };
+    const relativo = (d) => {
+      const n = Math.abs(d - hoy);
+      const txt = `${enDias(n)}${n >= 365 ? ` (≈ ${duracion(n)})` : ""}`;
+      return d === hoy ? "hoy" : d < hoy ? `hace ${txt}` : `en ${txt}`;
+    };
+    const hayHoy = lista.some((h) => h.dia === hoy);
+    const filaHoy = () => {
+      const sig = iProx < 0 ? null : lista[iProx];
+      return `
+        <li class="tl__fila tl__hoy">
+          <span class="tl__fecha">${esc(fechaDe(hoyIso))}</span>
+          <span class="tl__punto" aria-hidden="true"></span>
+          <div class="tl__cuerpo">
+            <div class="tl__nombre">Hoy</div>
+            <div class="tl__rel">${sig ? `Faltan ${enDias(sig.dia - hoy)} para: ${esc(sig.hito)}` : "Ya pasaron todos los eventos del calendario"}</div>
+          </div>
+        </li>`;
+    };
+    const filas = [];
+    let periodo = null;
+    lista.forEach((h, i) => {
+      if (i) {
+        const gap = h.dia - lista[i - 1].dia;
+        if (gap >= 30) {
+          const est = h.dia <= hoy ? " tl__tramo--pasado" : lista[i - 1].dia < hoy ? " tl__tramo--curso" : "";
+          filas.push(`
+        <li class="tl__fila tl__tramo${est}">
+          <span class="tl__fecha"></span>
+          <span class="tl__punto" aria-hidden="true"></span>
+          <div class="tl__cuerpo">${enDias(gap)} <span>(≈ ${esc(duracion(gap))})</span></div>
+        </li>`);
+        }
+      }
+      if (i === iProx && !hayHoy) filas.push(filaHoy());
+      if (h.periodo !== periodo) {
+        periodo = h.periodo;
+        filas.push(`
+        <li class="tl__fila tl__grupo${h.tipo === "obra" ? " tl__grupo--obra" : ""}">
+          <span class="tl__fecha"></span>
+          <span class="tl__punto" aria-hidden="true"></span>
+          <div class="tl__cuerpo"><span>${esc(periodo)}</span></div>
+        </li>`);
+      }
+      const est = estado(h, i);
+      filas.push(`
+        <li class="tl__fila tl__hito tl__hito--${est}${h.tipo ? ` tl__hito--${h.tipo}` : ""}">
+          <span class="tl__fecha">${esc(fechaDe(h.fecha))}</span>
+          <span class="tl__punto" aria-hidden="true">${est === "pasado" ? CHECK : esc(h.n ?? i + 1)}</span>
+          <div class="tl__cuerpo">
+            <div class="tl__nombre">${esc(h.hito)}${etiqueta[est] ? ` <span class="tl__estado">${etiqueta[est]}</span>` : ""}</div>
+            <div class="tl__rel">${esc(relativo(h.dia))}</div>
+          </div>
+        </li>`);
+    });
+    if (iProx < 0 && !hayHoy) filas.push(filaHoy());
+    const prox = iProx < 0 ? null : lista[iProx];
+    const ini = lista[0];
+    const fin = lista[lista.length - 1];
+    return `
+      <div class="plazo-summary">
+        <div class="plazo-summary__item">
+          <div class="plazo-summary__label">Primer evento</div>
+          <div class="plazo-summary__value">${esc(fechaDe(ini.fecha))}</div>
+        </div>
+        <div class="plazo-summary__item">
+          <div class="plazo-summary__label">Último evento</div>
+          <div class="plazo-summary__value">${esc(fechaDe(fin.fecha))}</div>
+        </div>
+        <div class="plazo-summary__item">
+          <div class="plazo-summary__label">Eventos</div>
+          <div class="plazo-summary__value">${lista.length} hitos · ${lista.filter((h) => h.dia < hoy).length} cumplidos</div>
+        </div>
+        <div class="plazo-summary__item">
+          <div class="plazo-summary__label">Próximo evento</div>
+          <div class="plazo-summary__value plazo-actual">${prox ? `${esc(prox.hito)} <span class="cal-prox">${esc(relativo(prox.dia))}</span>` : "Calendario concluido"}</div>
+        </div>
+      </div>
+      <h3 class="tl__titulo">Calendario de eventos</h3>
+      <ol class="tl tl--calendario">${filas.join("")}
+      </ol>
+      <p class="cal-fuente">Fuente: Subdirección de Desarrollo y Evaluación de Proyectos (SDEP).</p>`;
+  }
+
   // ------------------------------------------------------------- carga
   async function cargar() {
     window.CarteraMap.configurar({ kml: KML_FILE_PATH, secuencias: null });
@@ -410,6 +527,8 @@
     $("fichaBody").innerHTML = fichaHtml(p);
     $("plazosBtn").hidden = !(p.plazos && p.plazos.length);
     $("plazosBody").innerHTML = plazosHtml(p.plazos);
+    $("calendarioBtn").hidden = !(p.calendario && p.calendario.length);
+    $("calendarioBody").innerHTML = calendarioHtml(p.calendario);
 
     // Color del punto: verde si va al día o sin programa (ver map.js de Cartera CPEL).
     const g = p.avance && p.avance.general;

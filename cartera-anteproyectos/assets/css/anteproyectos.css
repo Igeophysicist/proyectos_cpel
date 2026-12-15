@@ -160,3 +160,20 @@ body.modo-pdf .nota-ayuda, body.modo-pdf .nota-marca, body.modo-pdf .card__abrir
 
 /* Anteproyecto sin avance capturado: sus tarjetas y botón se ocultan (anteproyectos.js). */
 .ante .card[hidden], .actionbar__btn[hidden]{ display: none !important; }
+
+/* Calendario SDEP (hoja CALENDARIO): periodos, hitos clave (dorado) y de obra (rojo) */
+.tl__grupo .tl__punto{ visibility: hidden; height: 0; }
+.tl__grupo .tl__cuerpo{ padding: 2px 0 10px; }
+.tl__grupo .tl__cuerpo span{
+  display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase;
+  color: #fff; background: var(--teal-800, #1f4f45); border-radius: 6px; padding: 3px 10px;
+}
+.tl__grupo--obra .tl__cuerpo span{ background: #8f2323; }
+.tl__hito--clave .tl__punto{ border-color: var(--gold-500); color: var(--gold-ink); }
+.tl__hito--clave.tl__hito--pasado .tl__punto{ background: var(--gold-500); border-color: var(--gold-500); color: #fff; }
+.tl__hito--clave .tl__nombre{ color: var(--gold-ink); }
+.tl__hito--obra .tl__punto{ border-color: #8f2323; color: #8f2323; }
+.tl__hito--obra.tl__hito--pasado .tl__punto{ background: #8f2323; border-color: #8f2323; color: #fff; }
+.tl__hito--obra .tl__nombre{ color: #8f2323; }
+.cal-prox{ display: block; font-size: 12px; font-weight: 600; color: var(--ink-500); }
+.cal-fuente{ font-size: 11.5px; color: var(--ink-500); margin: 10px 0 0; }
