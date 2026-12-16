@@ -7,9 +7,10 @@
  * trámite × estatus (al tocar un número se consulta esa celda), y exporta
  * a PDF (en el visor de la presentación) o a Excel.
  *
- * Estatus: los del Excel, salvo que un "Liberado" cuya observación dice
- * "condicionado/condicionada" se cuenta aparte como "Liberado con
- * condición" (casi siempre, MISSE condicionada a la Consulta Indígena).
+ * Estatus: los del Excel. Un "Liberado" cuya observación dice
+ * "condicionado/condicionada" (casi siempre, MISSE condicionada a la
+ * Consulta Indígena) cuenta como Liberado; el botón "Solo con condición"
+ * deja únicamente esos.
  *
  * La consulta queda en la dirección (#consulta&t=mia&a=central&e=liberado),
  * así una liga guardada abre la misma consulta con los datos del día.
@@ -31,7 +32,6 @@
   // Categorías de estatus, en el orden en que se muestran.
   const ESTADOS = [
     { id: "liberado", nombre: "Liberado", color: "#D8E4BC" },
-    { id: "condicion", nombre: "Liberado con condición", color: "#EEE3A6" },
     { id: "na", nombre: "N/A", color: "#E4EAD7" },
     { id: "evaluacion", nombre: "En evaluación", color: "#FFFF99" },
     { id: "actualizacion", nombre: "En actualización", color: "#8DB4E2" },
@@ -55,17 +55,16 @@
     { id: "NoP", nombre: "No prioritario" },
   ];
   const GRUPOS = ["A", "B", "C"];
-  const POR_DEFECTO = { t: ["mia"], a: "central", e: ["liberado"], m: "todos", g: [], p: [], s: "" };
+  const POR_DEFECTO = { t: ["mia"], a: "central", e: ["liberado"], m: "todos", c: false, g: [], p: [], s: "" };
 
   // ------------------------------------------------------------- lógica
   const CONDICION = /condicionad[oa]/;
   /** Categoría de estatus de un trámite en un lado ("p" = Central, "lt"). */
   function categoria(item, lado) {
     const est = lado === "lt" ? item.estLt : item.estParque;
-    const obs = lado === "lt" ? item.obsLt : item.obsParque;
     if (!est) return "sin";
     const t = normalizeText(est.nombre).toLowerCase();
-    if (/^liberad[oa]$/.test(t)) return CONDICION.test(normalizeText(obs || "").toLowerCase()) ? "condicion" : "liberado";
+    if (/^liberad[oa]$/.test(t)) return "liberado";
     if (t === "n/a" || t === "na" || t === "no aplica") return "na";
     if (/^en evaluacion/.test(t)) return "evaluacion";
     if (/^en actualizacion/.test(t)) return "actualizacion";
@@ -75,9 +74,15 @@
     return "otro";
   }
 
-  /** ¿El trámite cumple con los estatus elegidos en el lado pedido? */
-  function cumpleTramite(item, lado, estados) {
-    const ok = (l) => !estados.length || estados.includes(categoria(item, l));
+  /** ¿Liberado con una condición en la observación (p. ej., condicionado a la Consulta Indígena)? */
+  function condicionado(item, lado) {
+    const obs = lado === "lt" ? item.obsLt : item.obsParque;
+    return categoria(item, lado) === "liberado" && CONDICION.test(normalizeText(obs || "").toLowerCase());
+  }
+
+  /** ¿El trámite cumple con los estatus elegidos en el lado pedido? (soloCond: solo liberados con condición) */
+  function cumpleTramite(item, lado, estados, soloCond = false) {
+    const ok = (l) => (!estados.length || estados.includes(categoria(item, l))) && (!soloCond || condicionado(item, l));
     if (lado === "central") return ok("p");
     if (lado === "lt") return ok("lt");
     if (lado === "ambos") return ok("p") && ok("lt");
@@ -93,7 +98,7 @@
       if (q.s && p.socio !== q.s) return false;
       if (!q.t.length) return true;
       const items = q.t.map((id) => p.tramites.find((x) => x.id === id)).filter(Boolean);
-      const r = items.map((it) => cumpleTramite(it, q.a, q.e));
+      const r = items.map((it) => cumpleTramite(it, q.a, q.e, q.c));
       return q.m === "alguno" ? r.some(Boolean) : r.every(Boolean);
     });
   }
@@ -127,6 +132,7 @@
     if (LADOS.some((l) => l.id === ps.get("a"))) q.a = ps.get("a");
     if (ps.has("e")) q.e = lista("e").filter((id) => ESTADO[id]);
     if (ps.get("m") === "alguno") q.m = "alguno";
+    q.c = ps.get("c") === "1";
     q.g = lista("g").filter((g) => GRUPOS.includes(g));
     q.p = lista("p").filter((p) => PRIORIDADES.some((x) => x.id === p));
     q.s = ps.get("s") || "";
@@ -138,6 +144,7 @@
     ps.set("a", q.a);
     ps.set("e", q.e.join(","));
     if (q.m === "alguno") ps.set("m", "alguno");
+    if (q.c) ps.set("c", "1");
     if (q.g.length) ps.set("g", q.g.join(","));
     if (q.p.length) ps.set("p", q.p.join(","));
     if (q.s) ps.set("s", q.s);
@@ -154,7 +161,7 @@
     const tr = q.t.length ? lista(q.t.map(nombreTramite)) : "Todos los trámites";
     const lado = LADOS.find((l) => l.id === q.a).nombre;
     const est = q.e.length ? lista(q.e.map((id) => ESTADO[id].nombre)) : "cualquier estatus";
-    partes.push(`${tr} · ${lado}: ${est}${q.t.length > 1 ? (q.m === "alguno" ? " (al menos uno)" : " (todos)") : ""}`);
+    partes.push(`${tr} · ${lado}: ${est}${q.c ? " (solo con condición)" : ""}${q.t.length > 1 ? (q.m === "alguno" ? " (al menos uno)" : " (todos)") : ""}`);
     if (q.g.length) partes.push(`Grupo ${lista(q.g)}`);
     if (q.p.length) partes.push(lista(q.p.map((id) => PRIORIDADES.find((x) => x.id === id).nombre)));
     if (q.s) partes.push(`Socio: ${q.s}`);
@@ -163,8 +170,8 @@
   const pctTxt = (v) => (v === null || v === undefined ? "—" : `${Number(v.toFixed(2))}%`);
   const estNombre = (it, l) => {
     const e = l === "lt" ? it.estLt : it.estParque;
-    const c = categoria(it, l);
-    return c === "condicion" ? `${e.nombre} (con condición)` : e ? e.nombre : "Sin estatus";
+    if (!e) return "Sin estatus";
+    return condicionado(it, l) ? `${e.nombre} (con condición)` : e.nombre;
   };
   const obsDe = (it, l) => (l === "lt" ? it.obsLt : it.obsParque) || "";
   /** Central y LT iguales (o trámite compartido): se muestran juntos. */
@@ -191,6 +198,7 @@
     $("cq-estados").innerHTML = ESTADOS.filter((e) => e.id !== "otro" || conteoEstado("otro"))
       .map((e) => chip("e", e.id, `<i style="background:${e.color}"></i>${esc(e.nombre)}`, q.e.includes(e.id)))
       .join("");
+    $("cq-cond").innerHTML = chip("c", "1", "Solo con condición", q.c, ' title="Solo los liberados con una condición en la observación (p. ej., condicionados a la Consulta Indígena)"');
     $("cq-grupos").innerHTML = GRUPOS.map((g) => chip("g", g, `Grupo ${g}`, q.g.includes(g))).join("");
     $("cq-prioridad").innerHTML = PRIORIDADES.map((x) => chip("p", x.id, esc(x.nombre), q.p.includes(x.id))).join("");
     $("cq-socio").innerHTML = `<option value="">Todos los socios</option>${socios.map((s) => `<option${s === q.s ? " selected" : ""}>${esc(s)}</option>`).join("")}`;
@@ -479,7 +487,7 @@
       pdf.setPage(i);
       pdf.setFont("helvetica", "normal").setFontSize(7).setTextColor(120, 120, 120);
       pdf.text(`Página ${i} de ${total}`, W - M, H - 14, { align: "right" });
-      pdf.text("Liberado con condición: liberado, con una condición en la observación (p. ej., condicionado a la Consulta Indígena).", M, H - 14);
+      pdf.text("Liberado (con condición): liberado, con una condición en la observación (p. ej., condicionado a la Consulta Indígena).", M, H - 14);
     }
     return pdf;
   }
@@ -544,6 +552,10 @@
         else if (cq === "p") q.p = alternar(q.p, id);
         else if (cq === "a") q.a = id;
         else if (cq === "m") q.m = id;
+        else if (cq === "c") {
+          q.c = !q.c;
+          if (q.c && !q.e.includes("liberado")) q.e = [...q.e, "liberado"];
+        }
         return actualizar();
       }
       const celda = e.target.closest("[data-cq-celda]");

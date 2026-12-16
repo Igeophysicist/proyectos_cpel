@@ -730,6 +730,7 @@ html.dialogo-abierto{overflow:hidden;}
 .cq-modo{align-items:center; font-size:12px; color:var(--ink-500); margin:-4px 0 var(--space-3);}
 .cq-modo span{width:100%;}
 .cq-modo[hidden]{display:none;}
+.cq-cond{margin-top:8px; padding-top:8px; border-top:1px dashed var(--border);}
 .cq-mas summary{cursor:pointer; font-size:12.5px; font-weight:700; color:var(--teal-800); margin-bottom:var(--space-3);}
 .cq-select{width:100%; min-height:34px; border:1px solid var(--border-strong); border-radius:var(--radius-m); padding:4px 8px; font:inherit; font-size:13px; background:var(--surface);}
 .cq-limpiar{border:0; background:none; color:var(--teal-800); font:inherit; font-size:12.5px; font-weight:700; text-decoration:underline; cursor:pointer; padding:0;}
