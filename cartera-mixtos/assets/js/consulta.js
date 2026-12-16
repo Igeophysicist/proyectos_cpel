@@ -12,7 +12,7 @@
  * Consulta Indígena) cuenta como Liberado; el botón "Solo con condición"
  * deja únicamente esos.
  *
- * La consulta queda en la dirección (#consulta&t=mia&a=central&e=liberado),
+ * La consulta queda en la dirección (?cq=mia&cqa=central&cqe=liberado),
  * así una liga guardada abre la misma consulta con los datos del día.
  *
  * Se calcula en el navegador con los datos ya publicados: no cambia el
@@ -122,35 +122,43 @@
   }
 
   // ------------------------------------------------------- dirección
-  function leerHash() {
-    const h = global.location.hash.replace(/^#/, "");
-    if (!h.startsWith("consulta")) return null;
-    const ps = new URLSearchParams(h.slice("consulta".length).replace(/^[&?]/, ""));
+  // La consulta va en la parte "?" de la dirección (cq=mia&cqa=central&cqe=liberado…),
+  // no en "#": así, quien abre la liga sin sesión llega a la misma consulta
+  // después de escribir la contraseña (el servidor nunca recibe lo que va
+  // después de "#"). url-state.js conserva estos parámetros.
+  const CLAVES = ["cq", "cqa", "cqe", "cqm", "cqc", "cqg", "cqp", "cqs"];
+  function leerUrl() {
+    const ps = new URLSearchParams(global.location.search);
+    if (!ps.has("cq")) return null;
     const lista = (k) => (ps.get(k) || "").split(",").filter(Boolean);
     const q = { ...POR_DEFECTO };
-    if (ps.has("t")) q.t = lista("t").filter((id) => T.TRAMITES.some((x) => x.id === id));
-    if (LADOS.some((l) => l.id === ps.get("a"))) q.a = ps.get("a");
-    if (ps.has("e")) q.e = lista("e").filter((id) => ESTADO[id]);
-    if (ps.get("m") === "alguno") q.m = "alguno";
-    q.c = ps.get("c") === "1";
-    q.g = lista("g").filter((g) => GRUPOS.includes(g));
-    q.p = lista("p").filter((p) => PRIORIDADES.some((x) => x.id === p));
-    q.s = ps.get("s") || "";
+    q.t = lista("cq").filter((id) => T.TRAMITES.some((x) => x.id === id));
+    if (LADOS.some((l) => l.id === ps.get("cqa"))) q.a = ps.get("cqa");
+    if (ps.has("cqe")) q.e = lista("cqe").filter((id) => ESTADO[id]);
+    if (ps.get("cqm") === "alguno") q.m = "alguno";
+    q.c = ps.get("cqc") === "1";
+    q.g = lista("cqg").filter((g) => GRUPOS.includes(g));
+    q.p = lista("cqp").filter((p) => PRIORIDADES.some((x) => x.id === p));
+    q.s = ps.get("cqs") || "";
     return q;
   }
-  function hashDe(q) {
-    const ps = new URLSearchParams();
-    ps.set("t", q.t.join(","));
-    ps.set("a", q.a);
-    ps.set("e", q.e.join(","));
-    if (q.m === "alguno") ps.set("m", "alguno");
-    if (q.c) ps.set("c", "1");
-    if (q.g.length) ps.set("g", q.g.join(","));
-    if (q.p.length) ps.set("p", q.p.join(","));
-    if (q.s) ps.set("s", q.s);
-    return "#consulta&" + ps.toString().replace(/%2C/g, ",");
+  /** Escribe la consulta en la dirección (q = null la quita), sin tocar los demás parámetros. */
+  function escribirUrl(q) {
+    const ps = new URLSearchParams(global.location.search);
+    CLAVES.forEach((k) => ps.delete(k));
+    if (q) {
+      ps.set("cq", q.t.join(",") || "todos");
+      ps.set("cqa", q.a);
+      ps.set("cqe", q.e.join(","));
+      if (q.m === "alguno") ps.set("cqm", "alguno");
+      if (q.c) ps.set("cqc", "1");
+      if (q.g.length) ps.set("cqg", q.g.join(","));
+      if (q.p.length) ps.set("cqp", q.p.join(","));
+      if (q.s) ps.set("cqs", q.s);
+    }
+    const query = ps.toString().replace(/%2C/g, ",");
+    global.history.replaceState(null, "", global.location.pathname + (query ? "?" + query : "") + global.location.hash);
   }
-  const escribirHash = (h) => global.history.replaceState(null, "", global.location.pathname + global.location.search + h);
 
   // ------------------------------------------------------------ textos
   const nombreTramite = (id) => (T.TRAMITES.find((x) => x.id === id) || {}).nombre || id;
@@ -278,7 +286,7 @@
   function actualizar() {
     pintarFiltros();
     pintarResultado();
-    escribirHash(hashDe(q));
+    escribirUrl(q);
   }
 
   // ---------------------------------------------------------- exportar
@@ -520,11 +528,11 @@
   // ----------------------------------------------------------- eventos
   function abrir() {
     const panel = $("consulta");
-    q = leerHash() || q;
+    q = leerUrl() || q;
     actualizar();
     global.Dialog.open(panel, {
       onClose: () => {
-        if (global.location.hash.startsWith("#consulta")) escribirHash("");
+        escribirUrl(null);
       },
     });
   }
@@ -588,8 +596,8 @@
       q.s = e.target.value;
       actualizar();
     });
-    if (leerHash()) abrir();
+    if (leerUrl()) abrir();
   }
 
-  global.AppConsulta = { init, categoria, cumple, matriz, ESTADOS, resumenFiltros, leerHash, hashDe };
+  global.AppConsulta = { init, categoria, cumple, matriz, ESTADOS, resumenFiltros, leerUrl, CLAVES };
 })(window);

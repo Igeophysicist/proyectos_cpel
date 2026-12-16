@@ -16,7 +16,7 @@ test("Consulta: MIA liberada en Central, con liga compartible y matriz", async (
   const esperado = liberados("A_MIA_P");
   await expect(panel.locator("#cq-total b")).toHaveText(String(esperado.length));
   await expect(panel.locator(".cq-proy")).toHaveCount(esperado.length);
-  await expect(page).toHaveURL(/#consulta&t=mia&a=central&e=liberado/);
+  await expect(page).toHaveURL(/\?cq=mia&cqa=central&cqe=liberado/);
   // MISSE en Central y LT, liberada (sin condición).
   await panel.locator('[data-cq="t"][data-id="mia"]').click();
   await panel.locator('[data-cq="t"][data-id="misse"]').click();
@@ -28,11 +28,11 @@ test("Consulta: MIA liberada en Central, con liga compartible y matriz", async (
   const celda = panel.locator('[data-cq-celda="mia|liberado|central"]');
   await celda.click();
   await expect(panel.locator("#cq-total b")).toHaveText(String(esperado.length));
-  await expect(page).toHaveURL(/t=mia&a=central&e=liberado/);
+  await expect(page).toHaveURL(/cq=mia&cqa=central&cqe=liberado/);
 });
 
 test("Consulta: la liga abre la misma consulta; liberados con condición cuentan como Liberado y tienen su botón; Excel", async ({ page }) => {
-  await page.goto("/cartera-mixtos/#consulta&t=misse&a=central&e=liberado&c=1");
+  await page.goto("/cartera-mixtos/?cq=misse&cqa=central&cqe=liberado&cqc=1");
   await cargado(page);
   const panel = page.locator("#consulta.is-open");
   await expect(panel).toBeVisible();
@@ -48,5 +48,5 @@ test("Consulta: la liga abre la misma consulta; liberados con condición cuentan
   expect(descarga.suggestedFilename()).toMatch(/^Consulta_Tramites_Mixtos_\d{4}-\d{2}-\d{2}\.xlsx$/);
   // Al cerrar, la dirección deja de tener la consulta.
   await panel.locator(".detail__close").click();
-  await expect(page).not.toHaveURL(/#consulta/);
+  await expect(page).not.toHaveURL(/cq=/);
 });
