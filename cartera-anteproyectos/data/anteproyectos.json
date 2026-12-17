@@ -2039,120 +2039,127 @@
       "calendario": [
         {
           "n": 1,
-          "hito": "Solicitud de propuesta",
-          "fecha": "2026-12-21",
-          "periodo": "Diciembre 2026",
-          "tipo": "clave"
-        },
-        {
-          "n": 2,
-          "hito": "Suscripción de NDA y manifestación",
-          "fecha": "2026-12-22",
-          "periodo": "Diciembre 2026",
-          "tipo": ""
-        },
-        {
-          "n": 3,
-          "hito": "Visita a sitio",
-          "fecha": "2026-12-23",
-          "periodo": "Diciembre 2026",
-          "tipo": ""
-        },
-        {
-          "n": 4,
-          "hito": "Inicio de sesión de aclaraciones",
-          "fecha": "2027-01-04",
-          "periodo": "Enero 2027",
-          "tipo": ""
-        },
-        {
-          "n": 5,
-          "hito": "Cierre de sesión de aclaraciones",
+          "hito": "Diálogos con posibles interesados",
           "fecha": "2027-01-06",
           "periodo": "Enero 2027",
           "tipo": ""
         },
         {
-          "n": 6,
-          "hito": "Publicación de respuestas",
+          "n": 2,
+          "hito": "Publicación de bases",
           "fecha": "2027-01-11",
+          "periodo": "Enero 2027",
+          "tipo": "clave"
+        },
+        {
+          "n": 3,
+          "hito": "Suscripción del NDA y manifestación de interés",
+          "fecha": "2027-01-13",
+          "periodo": "Enero 2027",
+          "tipo": ""
+        },
+        {
+          "n": 4,
+          "hito": "Visita a sitio",
+          "fecha": "2027-01-14",
+          "periodo": "Enero 2027",
+          "tipo": ""
+        },
+        {
+          "n": 5,
+          "hito": "Inicio de sesión de aclaraciones",
+          "fecha": "2027-01-18",
+          "periodo": "Enero 2027",
+          "tipo": ""
+        },
+        {
+          "n": 6,
+          "hito": "Cierre de la sesión de aclaraciones",
+          "fecha": "2027-01-29",
           "periodo": "Enero 2027",
           "tipo": ""
         },
         {
           "n": 7,
-          "hito": "Recepción de propuestas",
-          "fecha": "2027-05-03",
-          "periodo": "Mayo 2027",
+          "hito": "Publicación de respuestas",
+          "fecha": "2027-02-12",
+          "periodo": "Febrero 2027",
           "tipo": ""
         },
         {
           "n": 8,
-          "hito": "Verificación de capacidad",
-          "fecha": "2027-05-10",
+          "hito": "Precalificación",
+          "fecha": "2027-05-14",
           "periodo": "Mayo 2027",
           "tipo": ""
         },
         {
           "n": 9,
-          "hito": "Apertura de propuestas",
-          "fecha": "2027-05-10",
+          "hito": "Garantía de seriedad",
+          "fecha": "2027-05-21",
           "periodo": "Mayo 2027",
           "tipo": ""
         },
         {
           "n": 10,
-          "hito": "Valoración de propuestas",
+          "hito": "Recepción de propuestas",
           "fecha": "2027-05-24",
           "periodo": "Mayo 2027",
           "tipo": ""
         },
         {
           "n": 11,
-          "hito": "Solicitud de propuesta subsecuente",
-          "fecha": "2027-05-24",
+          "hito": "Apertura de propuestas",
+          "fecha": "2027-05-25",
           "periodo": "Mayo 2027",
           "tipo": ""
         },
         {
           "n": 12,
-          "hito": "Valoración de propuestas subsecuentes",
-          "fecha": "2027-05-31",
-          "periodo": "Mayo 2027",
+          "hito": "Valoración de propuestas",
+          "fecha": "2027-06-14",
+          "periodo": "Junio 2027",
           "tipo": ""
         },
         {
           "n": 13,
-          "hito": "Fallo",
-          "fecha": "2027-06-01",
+          "hito": "Solicitud de propuesta subsecuente",
+          "fecha": "2027-06-15",
           "periodo": "Junio 2027",
           "tipo": ""
         },
         {
           "n": 14,
-          "hito": "Garantía de seriedad",
-          "fecha": "2027-06-22",
+          "hito": "Valoración de propuestas subsecuentes",
+          "fecha": "2027-06-25",
           "periodo": "Junio 2027",
-          "tipo": "clave"
+          "tipo": ""
         },
         {
           "n": 15,
-          "hito": "Firma del contrato",
-          "fecha": "2027-06-25",
+          "hito": "Fallo",
+          "fecha": "2027-06-28",
           "periodo": "Junio 2027",
           "tipo": "clave"
         },
         {
           "n": 16,
+          "hito": "Firma del contrato",
+          "fecha": "2027-07-30",
+          "periodo": "Julio 2027",
+          "tipo": "clave"
+        },
+        {
+          "n": 17,
           "hito": "Inicio de la obra",
-          "fecha": "2027-07-01",
+          "fecha": "2027-08-02",
           "periodo": "Inicio y fin de la obra",
           "tipo": "obra"
         },
         {
-          "n": 17,
+          "n": 18,
           "hito": "Término de la obra",
-          "fecha": "2030-04-30",
+          "fecha": "2030-06-01",
           "periodo": "Inicio y fin de la obra",
           "tipo": "obra"
         }
@@ -2636,120 +2643,127 @@
       "calendario": [
         {
           "n": 1,
-          "hito": "Solicitud de propuesta",
-          "fecha": "2026-12-21",
-          "periodo": "Diciembre 2026",
-          "tipo": "clave"
-        },
-        {
-          "n": 2,
-          "hito": "Suscripción de NDA y manifestación",
-          "fecha": "2026-12-22",
-          "periodo": "Diciembre 2026",
-          "tipo": ""
-        },
-        {
-          "n": 3,
-          "hito": "Visita a sitio",
-          "fecha": "2026-12-23",
-          "periodo": "Diciembre 2026",
-          "tipo": ""
-        },
-        {
-          "n": 4,
-          "hito": "Inicio de sesión de aclaraciones",
-          "fecha": "2027-01-04",
-          "periodo": "Enero 2027",
-          "tipo": ""
-        },
-        {
-          "n": 5,
-          "hito": "Cierre de sesión de aclaraciones",
+          "hito": "Diálogos con posibles interesados",
           "fecha": "2027-01-06",
           "periodo": "Enero 2027",
           "tipo": ""
         },
         {
-          "n": 6,
-          "hito": "Publicación de respuestas",
+          "n": 2,
+          "hito": "Publicación de bases",
           "fecha": "2027-01-11",
+          "periodo": "Enero 2027",
+          "tipo": "clave"
+        },
+        {
+          "n": 3,
+          "hito": "Suscripción del NDA y manifestación de interés",
+          "fecha": "2027-01-13",
+          "periodo": "Enero 2027",
+          "tipo": ""
+        },
+        {
+          "n": 4,
+          "hito": "Visita a sitio",
+          "fecha": "2027-01-14",
+          "periodo": "Enero 2027",
+          "tipo": ""
+        },
+        {
+          "n": 5,
+          "hito": "Inicio de sesión de aclaraciones",
+          "fecha": "2027-01-18",
+          "periodo": "Enero 2027",
+          "tipo": ""
+        },
+        {
+          "n": 6,
+          "hito": "Cierre de la sesión de aclaraciones",
+          "fecha": "2027-01-29",
           "periodo": "Enero 2027",
           "tipo": ""
         },
         {
           "n": 7,
-          "hito": "Recepción de propuestas",
-          "fecha": "2027-05-03",
-          "periodo": "Mayo 2027",
+          "hito": "Publicación de respuestas",
+          "fecha": "2027-02-12",
+          "periodo": "Febrero 2027",
           "tipo": ""
         },
         {
           "n": 8,
-          "hito": "Verificación de capacidad",
-          "fecha": "2027-05-10",
+          "hito": "Precalificación",
+          "fecha": "2027-05-14",
           "periodo": "Mayo 2027",
           "tipo": ""
         },
         {
           "n": 9,
-          "hito": "Apertura de propuestas",
-          "fecha": "2027-05-10",
+          "hito": "Garantía de seriedad",
+          "fecha": "2027-05-21",
           "periodo": "Mayo 2027",
           "tipo": ""
         },
         {
           "n": 10,
-          "hito": "Valoración de propuestas",
+          "hito": "Recepción de propuestas",
           "fecha": "2027-05-24",
           "periodo": "Mayo 2027",
           "tipo": ""
         },
         {
           "n": 11,
-          "hito": "Solicitud de propuesta subsecuente",
-          "fecha": "2027-05-24",
+          "hito": "Apertura de propuestas",
+          "fecha": "2027-05-25",
           "periodo": "Mayo 2027",
           "tipo": ""
         },
         {
           "n": 12,
-          "hito": "Valoración de propuestas subsecuentes",
-          "fecha": "2027-05-31",
-          "periodo": "Mayo 2027",
+          "hito": "Valoración de propuestas",
+          "fecha": "2027-06-14",
+          "periodo": "Junio 2027",
           "tipo": ""
         },
         {
           "n": 13,
-          "hito": "Fallo",
-          "fecha": "2027-06-01",
+          "hito": "Solicitud de propuesta subsecuente",
+          "fecha": "2027-06-15",
           "periodo": "Junio 2027",
           "tipo": ""
         },
         {
           "n": 14,
-          "hito": "Garantía de seriedad",
-          "fecha": "2027-06-22",
+          "hito": "Valoración de propuestas subsecuentes",
+          "fecha": "2027-06-25",
           "periodo": "Junio 2027",
-          "tipo": "clave"
+          "tipo": ""
         },
         {
           "n": 15,
-          "hito": "Firma del contrato",
-          "fecha": "2027-06-25",
+          "hito": "Fallo",
+          "fecha": "2027-06-28",
           "periodo": "Junio 2027",
           "tipo": "clave"
         },
         {
           "n": 16,
+          "hito": "Firma del contrato",
+          "fecha": "2027-07-30",
+          "periodo": "Julio 2027",
+          "tipo": "clave"
+        },
+        {
+          "n": 17,
           "hito": "Inicio de la obra",
-          "fecha": "2027-07-01",
+          "fecha": "2027-08-02",
           "periodo": "Inicio y fin de la obra",
           "tipo": "obra"
         },
         {
-          "n": 17,
+          "n": 18,
           "hito": "Término de la obra",
-          "fecha": "2030-04-30",
+          "fecha": "2030-06-01",
           "periodo": "Inicio y fin de la obra",
           "tipo": "obra"
         }
