@@ -481,15 +481,15 @@
    * trae el botón "Descargar PDF" (en celular, el menú de compartir). Sin
    * visor, se descarga directo.
    */
-  async function mostrar(file) {
+  async function mostrar(file, { titulo = "Estado de trámites y permisos", sub = "Proyectos Mixtos, primera ronda" } = {}) {
     if (urlAnterior) URL.revokeObjectURL(urlAnterior);
     const url = (urlAnterior = URL.createObjectURL(file));
     if (global.MixtosVisor) {
       return global.MixtosVisor.abrir({
         datos: await file.arrayBuffer(),
         url,
-        titulo: "Estado de trámites y permisos",
-        sub: "Proyectos Mixtos, primera ronda",
+        titulo,
+        sub,
         nombre: file.name,
         unidad: ["página", "páginas"],
         cargando: "Preparando el reporte…",
@@ -530,7 +530,7 @@
     });
   }
 
-  const api = { init, filas, crearPdf, capacidad, municipioEstado, fechaCorta, fechaEncabezado, REV, TRAMITES };
+  const api = { init, filas, crearPdf, capacidad, municipioEstado, fechaCorta, fechaEncabezado, REV, TRAMITES, cargarJsPdf, cargarLogo, dibujante, rgb, mostrar };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else global.AppReporte = api;
 })(typeof window !== "undefined" ? window : globalThis);

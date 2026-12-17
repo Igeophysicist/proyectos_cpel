@@ -251,6 +251,8 @@
 
       // Botón "Reporte" (solo Mixtos I carga reporte.js).
       if (window.AppReporte) window.AppReporte.init({ proyectos: () => allProjects, fecha: dataDate });
+      // Consulta de trámites (solo Mixtos I la carga).
+      if (window.AppConsulta) window.AppConsulta.init({ proyectos: () => allProjects, fecha: dataDate });
 
       const view = applyUrlState();
       render();

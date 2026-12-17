@@ -20,6 +20,15 @@ test.describe("acceso con contraseña", () => {
     }
   });
 
+  test("la liga de una consulta de trámites abre esa consulta después de la contraseña", async ({ page }) => {
+    await page.goto("/cartera-mixtos/?cq=misse&cqa=central&cqe=liberado&cqc=1");
+    await page.fill("#password", PASSWORD);
+    await page.click("button[type=submit]");
+    await expect(page.locator("#consulta.is-open")).toBeVisible({ timeout: 20_000 });
+    await expect(page.locator("#cq-desc")).toContainText("MISSE");
+    await expect(page.locator("#cq-desc")).toContainText("solo con condición");
+  });
+
   test("contraseña equivocada muestra error", async ({ page }) => {
     await page.goto("/");
     await page.fill("#password", "no es la contraseña");

@@ -63,7 +63,11 @@
     // El orden de entrada (Global, ver orden.js) no se escribe en el enlace.
     const porDefecto = (global.AppOrden && global.AppOrden.POR_DEFECTO) || "global";
     if (orden && orden !== porDefecto) params.set("orden", orden);
-    const query = params.toString();
+    // La consulta de trámites (consulta.js) guarda lo suyo en cq…: se conserva.
+    new URLSearchParams(global.location.search).forEach((v, k) => {
+      if (/^cq[a-z]?$/.test(k)) params.set(k, v);
+    });
+    const query = params.toString().replace(/%2C/g, ",");
     const url = global.location.pathname + (query ? "?" + query : "") + global.location.hash;
     global.history.replaceState(null, "", url);
   }

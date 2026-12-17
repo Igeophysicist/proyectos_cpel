@@ -55,6 +55,11 @@
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg>
       <span>Reporte</span>
     </button>
+    <!-- Consulta de trámites: filtros por trámite y estatus, exporta a PDF o Excel (ver consulta.js) -->
+    <button class="topbar__repbtn topbar__consbtn" id="consulta-btn" disabled aria-label="Consulta de trámites" title="Consulta de trámites">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1 1 2-2M3.5 12l1 1 2-2M3.5 18l1 1 2-2"/></svg>
+      <span>Consulta</span>
+    </button>
     <button class="topbar__filterbtn" id="filter-btn">
       Filtros <span class="count" id="filter-count" style="display:none;">0</span>
     </button>
@@ -237,6 +242,51 @@
     </div>
   </div>
 
+  <!-- Panel: Consulta de trámites (ver consulta.js) -->
+  <div class="detail detail--consulta" id="consulta" aria-hidden="true">
+    <div class="detail__scrim" data-close-consulta></div>
+    <div class="detail__panel" role="dialog" aria-modal="true" aria-labelledby="consulta-title">
+      <div class="detail__head">
+        <button class="detail__close" data-close-consulta aria-label="Cerrar">&times;</button>
+        <div class="detail__title" id="consulta-title">Consulta de trámites</div>
+        <div class="detail__sub">Filtra por trámite y estatus; exporta a PDF o Excel</div>
+      </div>
+      <div class="detail__body cq">
+        <section class="cq-filtros" aria-label="Filtros de la consulta">
+          <div class="cq-campo"><div class="cq-et">Trámite</div><div class="cq-chips" id="cq-tramites"></div></div>
+          <div class="cq-campo"><div class="cq-et">Aplica a</div><div class="cq-chips" id="cq-lados"></div></div>
+          <div class="cq-chips cq-modo" id="cq-modo" hidden></div>
+          <div class="cq-campo"><div class="cq-et">Estatus</div><div class="cq-chips" id="cq-estados"></div><div class="cq-chips cq-cond" id="cq-cond"></div></div>
+          <details class="cq-mas">
+            <summary>Más filtros: grupo, prioridad y socio</summary>
+            <div class="cq-campo"><div class="cq-et">Grupo</div><div class="cq-chips" id="cq-grupos"></div></div>
+            <div class="cq-campo"><div class="cq-et">Prioridad</div><div class="cq-chips" id="cq-prioridad"></div></div>
+            <div class="cq-campo"><div class="cq-et">Socio</div><select class="cq-select" id="cq-socio" aria-label="Socio"></select></div>
+          </details>
+          <button type="button" class="cq-limpiar" data-cq-limpiar>Limpiar filtros</button>
+        </section>
+        <section class="cq-resultado" id="cq-resultado" aria-live="polite">
+          <div class="cq-res__head">
+            <div>
+              <div class="cq-total" id="cq-total"></div>
+              <div class="cq-desc" id="cq-desc"></div>
+            </div>
+            <div class="cq-acciones">
+              <button type="button" class="cq-btn" data-cq-exportar="pdf">PDF</button>
+              <button type="button" class="cq-btn" data-cq-exportar="excel">Excel</button>
+              <button type="button" class="cq-btn cq-btn--liga" data-cq-copiar>Copiar liga</button>
+            </div>
+          </div>
+          <ol class="cq-lista" id="cq-lista"></ol>
+        </section>
+        <section class="cq-resumen" aria-label="Proyectos por trámite y estatus">
+          <h3 class="cq-h">Proyectos por trámite y estatus</h3>
+          <div class="cq-matriz" id="cq-matriz"></div>
+        </section>
+      </div>
+    </div>
+  </div>
+
   <!-- Panel: Evolución por corte de un proyecto (ver evolucion.js) -->
   <div class="detail detail--evolucion" id="evolucion" aria-hidden="true">
     <div class="detail__scrim" data-close-evolucion></div>
@@ -274,6 +324,7 @@
   <script src="assets/js/filters.js"></script>
   <script src="assets/js/kpis.js"></script>
   <script src="assets/js/reporte.js"></script>
+  <script src="assets/js/consulta.js"></script>
   <script src="assets/js/ui.js"></script>
   <script src="assets/js/orden.js"></script>
   <script src="assets/js/url-state.js"></script>
