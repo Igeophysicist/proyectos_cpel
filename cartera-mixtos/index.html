@@ -98,7 +98,48 @@
           </div>
         </section>
 
-        
+        <section class="section">
+          <div class="section__head">
+            <h2 class="section__title">Capacidad por proyecto</h2>
+            <span class="section__hint" id="chart-mw-total"></span>
+          </div>
+          <p class="chart-nota">MW de cada proyecto (color de su grupo de atención) y, en tono claro, su almacenamiento (BESS). Toca una barra para abrir la ficha.</p>
+          <div class="chart-wrap chart-wrap--mw"><canvas id="chart-mw"></canvas></div>
+        </section>
+
+        <section class="section">
+          <div class="section__head">
+            <h2 class="section__title">MW que entran en operación por año</h2>
+          </div>
+          <p class="chart-nota">Por año de fin de construcción (COD); la línea suma los MW acumulados.</p>
+          <div class="chart-wrap"><canvas id="chart-cod"></canvas></div>
+          <p class="chart-nota chart-nota--pie" id="chart-cod-nota"></p>
+        </section>
+
+        <section class="section">
+          <div class="section__head">
+            <h2 class="section__title">Estatus de trámites (central)</h2>
+          </div>
+          <p class="chart-nota">Proyectos por estatus en cada trámite de la central. Toca un tramo para ver esos proyectos en la Consulta.</p>
+          <div class="chart-wrap chart-wrap--tramites"><canvas id="chart-tramites"></canvas></div>
+        </section>
+
+        <section class="section">
+          <div class="section__head">
+            <h2 class="section__title">Evolución semanal</h2>
+          </div>
+          <div class="chart-pair chart-pair--evol">
+            <div class="chart-pair__item">
+              <h3 class="chart-pair__title">Avance promedio</h3>
+              <div class="chart-wrap"><canvas id="chart-evol-avance"></canvas></div>
+            </div>
+            <div class="chart-pair__item">
+              <h3 class="chart-pair__title">Proyectos por grupo</h3>
+              <div class="chart-wrap"><canvas id="chart-evol-grupos"></canvas></div>
+            </div>
+          </div>
+        </section>
+
         <div class="kpis" id="kpis"></div>
       
         

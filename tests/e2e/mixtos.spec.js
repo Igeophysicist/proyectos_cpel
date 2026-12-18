@@ -413,6 +413,8 @@ test("Trámites finalizados: logos de CFE, CPEL, socio (si hay archivo) y DIPI",
   await page.goto("/cartera-mixtos/");
   await cargado(page);
   const logos = page.locator("#project-list .pcard--fin", { hasText: fin.nombre }).locator(".pcard__logos");
+  // Los logos cargan al acercarse a la vista (loading="lazy"); en computadora el Resumen va arriba.
+  await logos.scrollIntoViewIfNeeded();
   await expect(logos.locator('img[alt="CFE"]')).toBeVisible();
   await expect(logos.locator('img[alt="CPEL"]')).toBeVisible();
   await expect(logos.locator(".pcard__logo--dipi")).toBeVisible();
@@ -426,7 +428,8 @@ test("Trámites finalizados: logos de CFE, CPEL, socio (si hay archivo) y DIPI",
   await otra.goto("/cartera-mixtos/");
   await cargado(otra);
   const logos2 = otra.locator("#project-list .pcard--fin", { hasText: fin.nombre }).locator(".pcard__logos");
-  await logos2.scrollIntoViewIfNeeded();
+  // (el logo carga al acercarse a la vista: se desplaza hasta él)
+  await logos2.locator(".pcard__logo--dipi").scrollIntoViewIfNeeded();
   await expect(logos2.locator(".pcard__logo--socio")).toHaveCount(0);
   await expect(logos2.locator(".pcard__logo--dipi")).toBeVisible();
   await contexto.close();
@@ -443,4 +446,21 @@ test("celular: tocar la lupa abre el buscador aunque el recuadro sea angosto", a
     // Al escribir, el buscador ocupa casi toda la barra (al terminar la animación de apertura).
     await expect.poll(async () => (await page.locator(".topbar__search").boundingBox()).width).toBeGreaterThan(ancho * 0.8);
   }
+});
+
+test("Resumen: gráficas de MW por proyecto, MW por año de COD, estatus de trámites y evolución semanal", async ({ page }) => {
+  await page.goto("/cartera-mixtos/?tab=resumen");
+  await cargado(page);
+  const { mixtos } = datos();
+  for (const id of ["chart-mw", "chart-cod", "chart-tramites", "chart-evol-avance", "chart-evol-grupos"]) {
+    await expect(page.locator(`#${id}`)).toHaveAttribute("aria-label", /\S/);
+  }
+  // Una barra por proyecto con capacidad, y el total en MW.
+  await expect(page.locator("#chart-mw")).toHaveAttribute("aria-label", new RegExp(`${mixtos.length} |SAN SIM`));
+  await expect(page.locator("#chart-mw-total")).toContainText(`en ${mixtos.length} proyectos`);
+  // Con un filtro de grupo, las gráficas se redibujan con menos proyectos.
+  await page.goto("/cartera-mixtos/?tab=resumen&grupo=A");
+  await cargado(page);
+  const enA = mixtos.filter((r) => parseFloat(r.Parque) >= 85).length;
+  await expect(page.locator("#chart-mw-total")).toContainText(`en ${enA} proyecto`);
 });

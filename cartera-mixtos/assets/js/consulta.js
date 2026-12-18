@@ -599,5 +599,12 @@
     if (leerUrl()) abrir();
   }
 
-  global.AppConsulta = { init, categoria, cumple, matriz, ESTADOS, resumenFiltros, leerUrl, CLAVES };
+  /** Abre la consulta con un filtro dado (p. ej., desde la gráfica de estatus del Resumen). */
+  function abrirCon(parcial) {
+    q = { ...POR_DEFECTO, ...parcial };
+    escribirUrl(q);
+    abrir();
+  }
+
+  global.AppConsulta = { init, abrirCon, categoria, cumple, matriz, ESTADOS, resumenFiltros, leerUrl, CLAVES };
 })(window);
