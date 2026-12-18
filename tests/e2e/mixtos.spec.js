@@ -337,8 +337,10 @@ test("celular: buscador con \"Buscar\", botón Mapa en la ficha y leyenda de la 
   await expect(page.locator("#detail [data-view-on-map]")).toHaveText("Mapa");
   await page.keyboard.press("Escape");
   await page.click(".tabbar__btn[data-tab=resumen]");
-  const items = page.locator(".dona-leyenda__item");
+  const items = page.locator(".chart-wrap:has(#chart-grupo) + .dona-leyenda .dona-leyenda__item");
   await expect(items).toHaveCount(3);
+  // Ninguna gráfica ensancha la página (sin desplazamiento horizontal).
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   const tops = await items.evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)));
   expect(new Set(tops).size).toBe(1);
 });
@@ -413,6 +415,8 @@ test("Trámites finalizados: logos de CFE, CPEL, socio (si hay archivo) y DIPI",
   await page.goto("/cartera-mixtos/");
   await cargado(page);
   const logos = page.locator("#project-list .pcard--fin", { hasText: fin.nombre }).locator(".pcard__logos");
+  // Los logos cargan al acercarse a la vista (loading="lazy"); en computadora el Resumen va arriba.
+  await logos.scrollIntoViewIfNeeded();
   await expect(logos.locator('img[alt="CFE"]')).toBeVisible();
   await expect(logos.locator('img[alt="CPEL"]')).toBeVisible();
   await expect(logos.locator(".pcard__logo--dipi")).toBeVisible();
@@ -426,7 +430,8 @@ test("Trámites finalizados: logos de CFE, CPEL, socio (si hay archivo) y DIPI",
   await otra.goto("/cartera-mixtos/");
   await cargado(otra);
   const logos2 = otra.locator("#project-list .pcard--fin", { hasText: fin.nombre }).locator(".pcard__logos");
-  await logos2.scrollIntoViewIfNeeded();
+  // (el logo carga al acercarse a la vista: se desplaza hasta él)
+  await logos2.locator(".pcard__logo--dipi").scrollIntoViewIfNeeded();
   await expect(logos2.locator(".pcard__logo--socio")).toHaveCount(0);
   await expect(logos2.locator(".pcard__logo--dipi")).toBeVisible();
   await contexto.close();
@@ -443,4 +448,38 @@ test("celular: tocar la lupa abre el buscador aunque el recuadro sea angosto", a
     // Al escribir, el buscador ocupa casi toda la barra (al terminar la animación de apertura).
     await expect.poll(async () => (await page.locator(".topbar__search").boundingBox()).width).toBeGreaterThan(ancho * 0.8);
   }
+});
+
+test("Resumen: MW por grupo y por tecnología, estatus de trámites y evolución semanal", async ({ page }) => {
+  await page.goto("/cartera-mixtos/?tab=resumen");
+  await cargado(page);
+  const { mixtos } = datos();
+  for (const id of ["chart-mw-grupo", "chart-mw-tecnologia", "chart-tramites", "chart-evol-avance", "chart-evol-grupos"]) {
+    await expect(page.locator(`#${id}`)).toHaveAttribute("aria-label", /\S/);
+  }
+  await expect(page.locator("#chart-mw-grupo")).toHaveAttribute("aria-label", /Grupo A, [\d,]+ MW/);
+  const ronda2 = (r) => /\(\s*2\s*DA\.?\s+RONDA\s*\)/i.test(r.nombre); // no cuentan
+  await expect(page.locator("#chart-mw-total")).toContainText(`en ${mixtos.filter((r) => !ronda2(r)).length} proyectos`);
+  // Con un filtro de grupo, se redibujan con menos proyectos.
+  await page.goto("/cartera-mixtos/?tab=resumen&grupo=A");
+  await cargado(page);
+  const enA = mixtos.filter((r) => parseFloat(r.Parque) >= 85 && !ronda2(r)).length;
+  await expect(page.locator("#chart-mw-total")).toContainText(`en ${enA} proyecto`);
+});
+
+test("2da ronda: sus tarjetas se ven, pero no cuentan en indicadores, gráficas ni Consulta", async ({ page }) => {
+  await page.goto("/cartera-mixtos/");
+  await cargado(page);
+  const { mixtos } = datos();
+  const ronda2 = mixtos.filter((r) => /\(\s*2\s*DA\.?\s+RONDA\s*\)/i.test(r.nombre));
+  const cuentan = mixtos.length - ronda2.length;
+  expect(ronda2.length).toBeGreaterThan(0);
+  // Se ven en la lista…
+  await expect(page.locator("#project-list .pcard")).toHaveCount(mixtos.length);
+  await expect(page.locator("#list-count")).toHaveText(`${cuentan} proyectos + ${ronda2.length} de 2da ronda (no cuentan)`);
+  // …pero no cuentan.
+  await expect(page.locator(".kpi").first().locator(".kpi__value")).toHaveText(String(cuentan));
+  await expect(page.locator("#chart-mw-total")).toContainText(`en ${cuentan} proyectos`);
+  await page.locator("#consulta-btn").click();
+  await expect(page.locator("#cq-total")).toContainText(`de ${cuentan} proyectos`);
 });

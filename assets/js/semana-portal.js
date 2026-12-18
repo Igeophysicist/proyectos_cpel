@@ -142,7 +142,12 @@
 
   async function mixtos() {
     const { registros } = await getJson(MIXTOS + "data/actualizaciones.json");
-    const r = resumenMixtos(registros, hoyLocal());
+    // Los proyectos de 2da ronda no cuentan en Mixtos (ver cartera-mixtos/assets/js/kpis.js).
+    const esRonda2 = (c) => /\(\s*2\s*DA\.?\s+RONDA\s*\)/i.test(c.nombre);
+    const sinRonda2 = registros
+      .filter((r) => !r.cambios.length || r.cambios.some((c) => !esRonda2(c))) // una subida que solo cambió 2da ronda no se lista
+      .map((r) => ({ ...r, cambios: r.cambios.filter((c) => !esRonda2(c)) }));
+    const r = resumenMixtos(sinRonda2, hoyLocal());
     return r && htmlMixtos(r);
   }
 

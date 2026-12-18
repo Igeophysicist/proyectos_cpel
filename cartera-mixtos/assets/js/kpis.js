@@ -23,7 +23,14 @@
     };
   }
 
-  const api = { esSegundaRonda, totales };
+  /**
+   * Proyectos que cuentan en indicadores, gráficas y Consulta (el Reporte PDF sí los lleva): todos
+   * menos los de 2da ronda, que se siguen viendo (tarjeta, ficha y mapa) pero
+   * no suman en ningún conteo.
+   */
+  const cuentan = (projects) => projects.filter((p) => !esSegundaRonda(p.nombre));
+
+  const api = { esSegundaRonda, totales, cuentan };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else global.AppKpis = api;
 })(typeof window !== "undefined" ? window : globalThis);
