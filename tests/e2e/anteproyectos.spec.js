@@ -225,3 +225,27 @@ test("Calendario SDEP: solo en los proyectos con calendario; hitos, periodos y m
   await expect(cuerpo.locator(".tl__hoy, .tl__hito--hoy")).toHaveCount(1);
   await expect(cuerpo).toContainText("SDEP");
 });
+
+test("pantalla previa: resumen con potencia (híbridos solo CSP), niveles, real vs. programado y etapas", async ({ page }) => {
+  const { proyectos } = datos();
+  await page.goto("/cartera-anteproyectos/");
+  const r = page.locator("#vistaResumen .rs");
+  await expect(r.locator(".rs-kpi").first()).toContainText(String(proyectos.length));
+  // la potencia de los híbridos es la de la CSP
+  const csp = await page.evaluate(async () => {
+    const d = await (await fetch("data/anteproyectos.json")).json();
+    return d.proyectos.filter((p) => /h[íi]brido/i.test(p.nombre)).map((p) => window.CarteraResumen.potenciaAnte(p));
+  });
+  expect(csp.sort((a, b) => a - b)).toEqual([50, 100]);
+  // una fila de nivel por cada nivel y la suma de proyectos por nivel = total
+  await expect(r.locator(".rs-niveles__lista li")).toHaveCount(5);
+  const suma = await r.locator(".rs-niveles__barra span").evaluateAll((els) => els.reduce((s, e) => s + Number(e.textContent), 0));
+  expect(suma).toBe(proyectos.length);
+  await expect(r.locator(".rs-rvp__fila")).toHaveCount(proyectos.length);
+  await expect(r.locator(".rs-tl__fila")).toHaveCount(proyectos.length);
+  await expect(r.locator(".rs-tl__tramo.nivel-1").first()).toBeAttached();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await r.locator(".rs-niveles__proy a").first().click();
+  await expect(page.locator("#vista")).toBeHidden();
+  await listo(page);
+});

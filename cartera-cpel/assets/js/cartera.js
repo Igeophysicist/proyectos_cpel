@@ -327,7 +327,13 @@
       poblarSelector();
       await Promise.all([kmlListo, hitosListos]);
       // Pantalla previa para elegir el proyecto, o la ficha si la dirección trae ?proyecto= (vista.js).
-      window.CarteraVista.instalar({ titulo: "Cartera CPEL", proyectos: () => proyectos, abrir: seleccionar, cerrar: cerrarTodas }).iniciar();
+      window.CarteraVista.instalar({
+        titulo: "Cartera CPEL",
+        proyectos: () => proyectos,
+        abrir: seleccionar,
+        cerrar: cerrarTodas,
+        resumen: () => window.CarteraResumen.cpel(proyectos, hitos),
+      }).iniciar();
     } catch (err) {
       console.error(err);
       // Copia vieja de la página con scripts nuevos (app instalada): recarga una vez.

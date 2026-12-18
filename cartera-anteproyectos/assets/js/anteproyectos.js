@@ -460,7 +460,13 @@
       $("projectSelect").innerHTML = proyectos.map((p, i) => `<option value="${i}">${esc(p.nombre)}</option>`).join("");
       await kmlListo;
       // Pantalla previa para elegir el proyecto, o la ficha si la dirección trae ?proyecto= (vista.js).
-      window.CarteraVista.instalar({ titulo: "Cartera Anteproyectos", proyectos: () => proyectos, abrir: seleccionar, cerrar: cerrarTodas }).iniciar();
+      window.CarteraVista.instalar({
+        titulo: "Cartera Anteproyectos",
+        proyectos: () => proyectos,
+        abrir: seleccionar,
+        cerrar: cerrarTodas,
+        resumen: () => window.CarteraResumen.anteproyectos(proyectos),
+      }).iniciar();
     } catch (err) {
       console.error(err);
       if (window.PWA && window.PWA.recargarSiHayRed()) return;
