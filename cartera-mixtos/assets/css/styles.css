@@ -803,6 +803,5 @@ html.dialogo-abierto{overflow:hidden;}
 .chart-nota{font-size:12px; color:var(--ink-500); margin:0 0 var(--space-2);}
 .chart-nota--pie{margin:var(--space-2) 0 0;}
 .chart-nota:empty{display:none;}
-.chart-wrap--mw{height:auto; min-height:120px;}
 .chart-wrap--tramites{height:300px;}
 @media (max-width:599px){ .chart-pair--evol{grid-template-columns:1fr;} .chart-pair--evol .chart-pair__item + .chart-pair__item{border-left:0; padding-left:0; border-top:1px solid var(--border); padding-top:var(--space-3);} }

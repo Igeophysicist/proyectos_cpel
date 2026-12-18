@@ -448,17 +448,16 @@ test("celular: tocar la lupa abre el buscador aunque el recuadro sea angosto", a
   }
 });
 
-test("Resumen: gráficas de MW por proyecto, MW por año de COD, estatus de trámites y evolución semanal", async ({ page }) => {
+test("Resumen: MW por grupo y por tecnología, estatus de trámites y evolución semanal", async ({ page }) => {
   await page.goto("/cartera-mixtos/?tab=resumen");
   await cargado(page);
   const { mixtos } = datos();
-  for (const id of ["chart-mw", "chart-cod", "chart-tramites", "chart-evol-avance", "chart-evol-grupos"]) {
+  for (const id of ["chart-mw-grupo", "chart-mw-tecnologia", "chart-tramites", "chart-evol-avance", "chart-evol-grupos"]) {
     await expect(page.locator(`#${id}`)).toHaveAttribute("aria-label", /\S/);
   }
-  // Una barra por proyecto con capacidad, y el total en MW.
-  await expect(page.locator("#chart-mw")).toHaveAttribute("aria-label", new RegExp(`${mixtos.length} |SAN SIM`));
+  await expect(page.locator("#chart-mw-grupo")).toHaveAttribute("aria-label", /Grupo A, [\d,]+ MW/);
   await expect(page.locator("#chart-mw-total")).toContainText(`en ${mixtos.length} proyectos`);
-  // Con un filtro de grupo, las gráficas se redibujan con menos proyectos.
+  // Con un filtro de grupo, se redibujan con menos proyectos.
   await page.goto("/cartera-mixtos/?tab=resumen&grupo=A");
   await cargado(page);
   const enA = mixtos.filter((r) => parseFloat(r.Parque) >= 85).length;

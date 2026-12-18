@@ -174,150 +174,91 @@
     return top.length;
   }
 
-  // ------------------------------------------------ MW por proyecto
-  /** Nombre corto para el eje: el de "name_BD" del Excel (p. ej. "Concepción Mendizábal M. - Fase I"). */
-  const nombreCorto = (p) => {
-    const t = String((p.raw && p.raw.name_BD) || p.nombre)
-      .replace(/\s*\(\*+\)\s*$/, "")
-      .replace(/^Energías Renovables /i, "E. R. ")
-      .replace(/^Concepción Mendizábal M\./i, "C. Mendizábal")
-      .replace(/^(Planta Solar|Energía Limpia el) /i, "")
-      .trim();
-    const max = global.innerWidth < 600 ? 24 : 34; // en celular el eje es angosto
-    return t.length > max ? t.slice(0, max - 1) + "…" : t;
-  };
-  const bessMw = (p) => {
-    const n = parseFloat(String(p.bessMw || p.bess || "").replace(",", ""));
-    return Number.isFinite(n) ? n : 0;
-  };
-  const mw = (n) => `${Number(n.toFixed(1)).toLocaleString("es-MX")} MW`;
-  /** Tono claro de un color (para el BESS). */
-  const claro = (hex) => hex + "66";
+  // ------------------------------------------------ MW (ruedas)
+  const mw = (n) => `${Math.round(n).toLocaleString("es-MX")} MW`;
+  const COLORES_TEC = ["#2e534f", "#b6893a", "#6f9fd8", "#9b6bb5", "#d96b6b", "#7fae4f"];
 
-  function renderMwChart(canvasId, projects, onSelect) {
+  /** Rueda de MW con leyenda propia en una fila ("■ A · 3,120 MW"). */
+  function ruedaMw(canvasId, titulo, partes) {
     const ctx = document.getElementById(canvasId);
     if (!ctx) return;
     destroy(canvasId);
-    const lista = projects.filter((p) => Number.isFinite(p.capacidadNum)).sort((a, b) => b.capacidadNum - a.capacidadNum);
-    ctx.parentElement.style.height = `${Math.max(120, lista.length * 22 + 40)}px`;
-    const color = (p) => (GRUPO_INFO[p.grupo] || {}).color || "#2e534f";
-    const total = lista.reduce((s, p) => s + p.capacidadNum, 0);
-    const totalBess = lista.reduce((s, p) => s + bessMw(p), 0);
-    describir(ctx, "Capacidad por proyecto", lista.map((p) => `${p.nombre}, ${mw(p.capacidadNum)}${bessMw(p) ? ` más ${mw(bessMw(p))} de almacenamiento` : ""}`));
-    const resumen = document.getElementById(canvasId + "-total");
-    const ronda2 = lista.filter((p) => p.prioridad === "2RDA");
-    if (resumen)
-      resumen.textContent = `${mw(total)} en ${proyectos(lista.length)} · ${mw(totalBess)} de almacenamiento (BESS)${
-        ronda2.length ? ` · incluye ${mw(ronda2.reduce((s, p) => s + p.capacidadNum, 0))} de 2da ronda` : ""
-      }`;
+    const total = partes.reduce((s, x) => s + x.mw, 0);
+    describir(ctx, titulo, partes.map((x) => `${x.nombre}, ${mw(x.mw)} (${proyectos(x.n)})`));
     instances[canvasId] = new Chart(ctx, {
-      type: "bar",
+      type: "doughnut",
       data: {
-        labels: lista.map(nombreCorto),
-        datasets: [
-          { label: "Capacidad", data: lista.map((p) => p.capacidadNum), backgroundColor: lista.map(color), borderRadius: 3, stack: "mw", barThickness: 14 },
-          { label: "Almacenamiento (BESS)", data: lista.map(bessMw), backgroundColor: lista.map((p) => claro(color(p))), borderRadius: 3, stack: "mw", barThickness: 14 },
-        ],
+        labels: partes.map((x) => x.nombre),
+        datasets: [{ data: partes.map((x) => x.mw), backgroundColor: partes.map((x) => x.color), borderWidth: 0 }],
       },
       options: {
-        indexAxis: "y",
         maintainAspectRatio: false,
-        layout: { padding: { right: 64 } },
-        onClick: (e, els) => {
-          if (els.length && onSelect) onSelect(lista[els[0].index].id);
-        },
-        onHover: (e, els) => (e.native.target.style.cursor = els.length ? "pointer" : "default"),
+        cutout: "62%",
         plugins: {
           legend: { display: false },
-          tooltip: {
-            callbacks: {
-              title: (items) => lista[items[0].dataIndex].nombre,
-              label: (item) => `${item.dataset.label}: ${mw(item.raw)}`,
-              footer: (items) => `Grupo ${lista[items[0].dataIndex].grupo || "—"}`,
-            },
-          },
+          tooltip: { callbacks: { label: (item) => `${mw(item.raw)} · ${proyectos(partes[item.dataIndex].n)}` } },
           datalabels: {
-            display: (c) => c.datasetIndex === 1,
-            anchor: "end",
-            align: "end",
-            clamp: true,
-            color: "#3d4a47",
-            font: { weight: "700", size: 10.5 },
-            formatter: (v, c) => {
-              const p = lista[c.dataIndex];
-              return `${Number(p.capacidadNum.toFixed(1))}${v ? ` + ${Number(v.toFixed(1))}` : ""}`;
-            },
+            color: "#ffffff",
+            font: { weight: "700", size: 11 },
+            // Porcentaje del total dentro del segmento (si cabe).
+            formatter: (v) => (total && v / total >= 0.07 ? `${Math.round((v / total) * 100)}%` : ""),
           },
-        },
-        scales: {
-          x: { stacked: true, beginAtZero: true, grid: { color: "#eef1f0" }, ticks: { callback: (v) => `${v}` }, title: { display: true, text: "MW", color: "#6b7a77", font: { size: 11 } } },
-          y: { stacked: true, grid: { display: false }, ticks: { autoSkip: false, font: { size: 10.5 } } },
         },
       },
+      plugins: [
+        {
+          id: "totalCentro",
+          afterDraw(chart) {
+            const { ctx: c, chartArea: a } = chart;
+            c.save();
+            c.textAlign = "center";
+            c.fillStyle = "#1d2a27";
+            c.font = "800 15px Inter, system-ui, sans-serif";
+            c.fillText(Math.round(total).toLocaleString("es-MX"), (a.left + a.right) / 2, (a.top + a.bottom) / 2 + 2);
+            c.fillStyle = "#6b7a77";
+            c.font = "600 10.5px Inter, system-ui, sans-serif";
+            c.fillText("MW", (a.left + a.right) / 2, (a.top + a.bottom) / 2 + 16);
+            c.restore();
+          },
+        },
+      ],
     });
+    const wrap = ctx.parentElement;
+    let el = wrap.nextElementSibling;
+    if (!el || !el.classList.contains("dona-leyenda")) {
+      el = document.createElement("div");
+      el.className = "dona-leyenda";
+      el.setAttribute("aria-hidden", "true");
+      wrap.after(el);
+    }
+    el.innerHTML = partes.map((x) => `<span class="dona-leyenda__item"><i style="background:${x.color}"></i>${esc(x.corto || x.nombre)} · ${mw(x.mw)}</span>`).join("");
   }
 
-  // ------------------------------------ MW que entran en operación por año
-  function renderCodChart(canvasId, projects) {
-    const ctx = document.getElementById(canvasId);
-    if (!ctx) return;
-    destroy(canvasId);
-    const porAnio = new Map();
-    let sinFecha = 0;
-    projects.forEach((p) => {
-      if (!Number.isFinite(p.capacidadNum)) return;
-      if (!p.codAnio) return void sinFecha++;
-      const x = porAnio.get(p.codAnio) || { mw: 0, n: 0, nombres: [] };
+  function renderMwCharts(grupoId, tecId, projects) {
+    const con = projects.filter((p) => Number.isFinite(p.capacidadNum));
+    const porGrupo = ["A", "B", "C"].map((g) => {
+      const l = con.filter((p) => p.grupo === g);
+      return { nombre: `Grupo ${g}`, corto: g, color: GRUPO_INFO[g].color, mw: l.reduce((s, p) => s + p.capacidadNum, 0), n: l.length };
+    });
+    const tecs = new Map();
+    con.forEach((p) => {
+      const k = p.tecnologia || "Sin dato";
+      const x = tecs.get(k) || { mw: 0, n: 0 };
       x.mw += p.capacidadNum;
       x.n++;
-      x.nombres.push(p.nombre);
-      porAnio.set(p.codAnio, x);
+      tecs.set(k, x);
     });
-    const anios = Array.from(porAnio.keys()).sort();
-    let acum = 0;
-    const acumulado = anios.map((a) => (acum += porAnio.get(a).mw));
-    describir(ctx, "Capacidad que entra en operación por año (fin de construcción)", anios.map((a, i) => `${a}: ${mw(porAnio.get(a).mw)} de ${proyectos(porAnio.get(a).n)}, ${mw(acumulado[i])} acumulados`));
-    const nota = document.getElementById(canvasId + "-nota");
-    if (nota) nota.textContent = sinFecha ? `${proyectos(sinFecha)} sin fecha de fin de construcción no se cuentan.` : "";
-    instances[canvasId] = new Chart(ctx, {
-      data: {
-        labels: anios,
-        datasets: [
-          { type: "bar", label: "MW del año", data: anios.map((a) => porAnio.get(a).mw), backgroundColor: "#2e534f", borderRadius: 4, maxBarThickness: 48, order: 2 },
-          {
-            type: "line", label: "MW acumulados", data: acumulado, borderColor: "#b6893a", backgroundColor: "#b6893a",
-            pointRadius: 4, tension: 0.25, order: 1,
-            // Sin etiqueta en el primer año: coincide con la de la barra.
-            datalabels: { display: (c) => c.dataIndex > 0, align: "top", color: "#6b5119", formatter: (v) => Math.round(v).toLocaleString("es-MX") },
-          },
-        ],
-      },
-      options: {
-        maintainAspectRatio: false,
-        layout: { padding: { top: 22 } },
-        plugins: {
-          legend: { display: true, position: "bottom", labels: { boxWidth: 12, font: { size: 11 } } },
-          tooltip: {
-            callbacks: {
-              label: (item) => `${item.dataset.label}: ${mw(item.raw)}`,
-              footer: (items) => (items[0].datasetIndex === 0 ? proyectos(porAnio.get(anios[items[0].dataIndex]).n) : ""),
-            },
-          },
-          datalabels: {
-            anchor: "end",
-            align: "end",
-            clamp: true,
-            color: "#3d4a47",
-            font: { weight: "700", size: 11 },
-            formatter: (v) => Math.round(v).toLocaleString("es-MX"),
-          },
-        },
-        scales: {
-          x: { grid: { display: false } },
-          y: { beginAtZero: true, grid: { color: "#eef1f0" }, title: { display: true, text: "MW", color: "#6b7a77", font: { size: 11 } } },
-        },
-      },
-    });
+    const porTec = Array.from(tecs.entries())
+      .sort((a, b) => b[1].mw - a[1].mw)
+      .map(([k, x], i) => ({ nombre: k, corto: corto(k), color: COLORES_TEC[i % COLORES_TEC.length], ...x }));
+    ruedaMw(grupoId, "Capacidad (MW) por grupo de atención", porGrupo.filter((x) => x.n));
+    ruedaMw(tecId, "Capacidad (MW) por tecnología", porTec);
+    const hint = document.getElementById("chart-mw-total");
+    if (hint) {
+      const total = con.reduce((s, p) => s + p.capacidadNum, 0);
+      const r2 = con.filter((p) => p.prioridad === "2RDA");
+      hint.textContent = `${mw(total)} en ${proyectos(con.length)}${r2.length ? ` · incluye ${mw(r2.reduce((s, p) => s + p.capacidadNum, 0))} de 2da ronda` : ""}`;
+    }
   }
 
   // ------------------------------------------------ estatus de trámites
@@ -457,5 +398,5 @@
     });
   }
 
-  global.AppCharts = { renderGrupoChart, renderTecnologiaChart, renderRanking, renderMwChart, renderCodChart, renderTramitesChart, renderEvolucionCharts, serieEvolucion };
+  global.AppCharts = { renderGrupoChart, renderTecnologiaChart, renderRanking, renderMwCharts, renderTramitesChart, renderEvolucionCharts, serieEvolucion };
 })(window);

@@ -100,20 +100,19 @@
 
         <section class="section">
           <div class="section__head">
-            <h2 class="section__title">Capacidad por proyecto</h2>
+            <h2 class="section__title">Capacidad (MW)</h2>
             <span class="section__hint" id="chart-mw-total"></span>
           </div>
-          <p class="chart-nota">MW de cada proyecto (color de su grupo de atención) y, en tono claro, su almacenamiento (BESS). Toca una barra para abrir la ficha.</p>
-          <div class="chart-wrap chart-wrap--mw"><canvas id="chart-mw"></canvas></div>
-        </section>
-
-        <section class="section">
-          <div class="section__head">
-            <h2 class="section__title">MW que entran en operación por año</h2>
+          <div class="chart-pair">
+            <div class="chart-pair__item">
+              <h3 class="chart-pair__title">Por grupo de atención</h3>
+              <div class="chart-wrap chart-wrap--dona"><canvas id="chart-mw-grupo"></canvas></div>
+            </div>
+            <div class="chart-pair__item">
+              <h3 class="chart-pair__title">Por tecnología</h3>
+              <div class="chart-wrap chart-wrap--dona"><canvas id="chart-mw-tecnologia"></canvas></div>
+            </div>
           </div>
-          <p class="chart-nota">Por año de fin de construcción (COD); la línea suma los MW acumulados.</p>
-          <div class="chart-wrap"><canvas id="chart-cod"></canvas></div>
-          <p class="chart-nota chart-nota--pie" id="chart-cod-nota"></p>
         </section>
 
         <section class="section">

@@ -50,8 +50,7 @@
     window.AppCharts.renderGrupoChart("chart-grupo", filtered);
     window.AppCharts.renderTecnologiaChart("chart-tecnologia", filtered);
     const prioritarios = window.AppCharts.renderRanking("ranking", filtered, openDetail);
-    window.AppCharts.renderMwChart("chart-mw", filtered, openDetail);
-    window.AppCharts.renderCodChart("chart-cod", filtered);
+    window.AppCharts.renderMwCharts("chart-mw-grupo", "chart-mw-tecnologia", filtered);
     window.AppCharts.renderTramitesChart("chart-tramites", filtered);
     window.AppCharts.renderEvolucionCharts("chart-evol-avance", "chart-evol-grupos", filtered);
     els.rankingHint.textContent = `${prioritarios} proyecto${prioritarios === 1 ? "" : "s"}`;
