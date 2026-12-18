@@ -1,6 +1,6 @@
 {
   "fuente": "datos_anteproyectos.xlsx",
-  "excelModificado": "2026-12-11T21:04:35.000Z",
+  "excelModificado": "2026-12-18T20:11:56.000Z",
   "proyectos": [
     {
       "no": "1",
@@ -2766,6 +2766,232 @@
           "fecha": "2030-06-01",
           "periodo": "Inicio y fin de la obra",
           "tipo": "obra"
+        }
+      ]
+    },
+    {
+      "no": "8",
+      "nombre": "Ingeniería básica de la Obra de Toma de la CCC Poza Rica",
+      "tecnologia": "Obra de toma (Servicio de ingeniería)",
+      "tipo": "OT",
+      "ubicacion": "Tihuatlán, Veracruz",
+      "nivel": "Factibilidad",
+      "nivelNum": 3,
+      "imagen": "data/IMAGENES/POZA_RICA.jpg",
+      "descripcion": "Servicio de ingeniería para la elaboración técnica de la solución que permita el funcionamiento eficiente de la obra de toma de la CCC Poza Rica, que consiste en la propuesta técnica, el desarrollo de los estudios, la gestión de permisos y la elaboración del proyecto ejecutivo para la modificación de las instalaciones existentes.\n\nLa propuesta de solución que se está evaluando consiste en construir un nuevo canal, adyacente al existente, con una profundidad de desplante menor, y con un nuevo cuarto de bombas, en el cual se instalarán dos bombas con una capacidad de 400 m³/h cada una. Las principales obras del proyecto son:\n\n1. Canal de llamada\n2. Canal de conducción\n3. Tanque sedimentador\n4. Estructura de control\n5. Cuarto de bombas\n6. Interconexión de tubería de conducción\n\nResultados esperados:\n\n• Garantizar el nivel de sumergencia para evitar la cavitación de la bomba durante su operación.\n• Asegurar la operación de la CCC Poza Rica durante los periodos de sequías.\n• Realizar el diseño hidráulico, estructural y electromecánico.\n• Desarrollar las especificaciones civiles, eléctricas y mecánicas.\n• Elaborar el catálogo de conceptos, volúmenes de obra y presupuesto general de obra.\n• Obtener los estudios técnicos y ambientales requeridos para el proyecto.\n• Asesoría y acompañamiento en las gestiones con la autoridad local y en los permisos sociales, ambientales y técnicos.",
+      "rta": null,
+      "ficha": [
+        {
+          "campo": "Tipo de unidad",
+          "valor": "Bomba centrífuga"
+        },
+        {
+          "campo": "Capacidad de la unidad [m³/h]",
+          "valor": "400"
+        },
+        {
+          "campo": "Número de impulsores",
+          "valor": "1"
+        },
+        {
+          "campo": "Número de unidades",
+          "valor": "2"
+        },
+        {
+          "campo": "Tipo cuarto de bombas",
+          "valor": "Superficial"
+        },
+        {
+          "campo": "Canal de conducción (b x h)",
+          "valor": "2.2 m x 1.4 m"
+        },
+        {
+          "campo": "Gasto de diseño [m³/h]",
+          "valor": "400"
+        },
+        {
+          "campo": "Velocidad de sedimentación [m/s]",
+          "valor": "0.00148"
+        },
+        {
+          "campo": "Velocidad media en el canal de conducción [m/s]",
+          "valor": "0.036"
+        },
+        {
+          "campo": "Pendiente del canal de conducción",
+          "valor": "0.0039"
+        },
+        {
+          "campo": "Volumen concesionado anual [hm³]",
+          "valor": "2.65"
+        },
+        {
+          "campo": "Recurso hídrico",
+          "valor": "Escurrimientos del río Cazones"
+        },
+        {
+          "campo": "Solicitante",
+          "valor": "Coordinación Regional de Producción Sureste (CRPS), a través de la Subgerencia de Producción Termoeléctrica Sureste (SPTS)"
+        },
+        {
+          "campo": "Mecanismo del servicio",
+          "valor": "Minuta CPEL-SPTS-001-2026 C.C.C. Poza Rica"
+        },
+        {
+          "campo": "Monto total [MXN]",
+          "valor": "$7,730,717.02"
+        },
+        {
+          "campo": "Monto 2026 [MXN]",
+          "valor": "$4,706,367.96"
+        },
+        {
+          "campo": "Monto 2027 [MXN]",
+          "valor": "$3,024,349.06"
+        }
+      ],
+      "avance": {
+        "general": {
+          "clave": "general",
+          "titulo": "General",
+          "real": null,
+          "prog": null,
+          "nota": "• Iniciaron los trabajos a partir del 07-sep-2026.\n• La UPyCA confirmó que Finanzas ya trasladó el recurso presupuestal a la CPEL por el monto de $4,706,367.96 correspondiente al año 2026.\n• Se continúa con la revisión del esquema de obras propuesto como solución para la problemática de los niveles del agua en el cárcamo de bombeo de la obra de toma.\n• Se inició con el cálculo de pérdidas de la tubería de alimentación de agua existente.\n• Se continúa con el procesamiento de la información de campo del levantamiento batimétrico del cauce."
+        },
+        "grupos": [
+          {
+            "clave": "1",
+            "titulo": "Ingeniería de detalle",
+            "real": null,
+            "prog": null,
+            "items": [
+              {
+                "clave": "1.1",
+                "titulo": "Recorrido y trabajos de campo",
+                "real": 89,
+                "prog": 89
+              },
+              {
+                "clave": "1.2",
+                "titulo": "Análisis hidráulico del cauce",
+                "real": null,
+                "prog": 100,
+                "nota": "Se está procesando la información obtenida del levantamiento batimétrico del cauce del río."
+              },
+              {
+                "clave": "1.3",
+                "titulo": "Estudio hidrológico",
+                "real": 3,
+                "prog": 55
+              },
+              {
+                "clave": "1.4",
+                "titulo": "Diseño hidráulico",
+                "real": 10,
+                "prog": 44,
+                "nota": "Se continúa con la revisión del esquema de obras propuesto."
+              },
+              {
+                "clave": "1.5",
+                "titulo": "Diseño estructural",
+                "real": null,
+                "prog": 0
+              },
+              {
+                "clave": "1.6",
+                "titulo": "Diseño electromecánico",
+                "real": null,
+                "prog": null
+              }
+            ]
+          },
+          {
+            "clave": "2",
+            "titulo": "Análisis de constructibilidad y documentos técnicos para el concurso",
+            "real": null,
+            "prog": null,
+            "items": [
+              {
+                "clave": "2.1",
+                "titulo": "Especificaciones civiles, eléctricas y mecánicas",
+                "real": null,
+                "prog": null
+              },
+              {
+                "clave": "2.2",
+                "titulo": "Catálogo de conceptos y volúmenes de obra",
+                "real": null,
+                "prog": null
+              },
+              {
+                "clave": "2.3",
+                "titulo": "Presupuesto general de obra",
+                "real": null,
+                "prog": null
+              },
+              {
+                "clave": "2.4",
+                "titulo": "Programa general de obra con ruta crítica",
+                "real": null,
+                "prog": null
+              }
+            ]
+          },
+          {
+            "clave": "3",
+            "titulo": "Gestiones y trámites",
+            "real": null,
+            "prog": null,
+            "items": [
+              {
+                "clave": "3.1",
+                "titulo": "Gestiones ante el INAH",
+                "real": null,
+                "prog": null
+              },
+              {
+                "clave": "3.2",
+                "titulo": "Manifestación de impacto ambiental",
+                "real": 13,
+                "prog": null,
+                "nota": "Se concluyeron los muestreos de vegetación, fauna acuática y terrestre para la época de lluvias."
+              },
+              {
+                "clave": "3.3",
+                "titulo": "Gestiones con la autoridad local",
+                "real": 50,
+                "prog": null,
+                "nota": "Se realizaron las gestiones con propietarios, autoridad local y municipal para el inicio de los trabajos de campo."
+              },
+              {
+                "clave": "3.4",
+                "titulo": "Gestiones ante la CONAGUA",
+                "real": null,
+                "prog": null
+              }
+            ]
+          }
+        ],
+        "programadoPendiente": false
+      },
+      "plazos": [
+        {
+          "etapa": "Ingeniería de detalle",
+          "total": "9.5 meses",
+          "inicio": "2026-09",
+          "fin": "2027-06"
+        },
+        {
+          "etapa": "Análisis de constructibilidad y documentos técnicos para el concurso",
+          "total": "5 meses",
+          "inicio": "2027-02",
+          "fin": "2027-07"
+        },
+        {
+          "etapa": "Gestiones y trámites",
+          "total": "10 meses",
+          "inicio": "2026-12",
+          "fin": "2027-09"
         }
       ]
     }

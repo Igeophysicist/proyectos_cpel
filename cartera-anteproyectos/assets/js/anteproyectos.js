@@ -60,7 +60,13 @@
     const { general, programadoPendiente } = avance;
     return `
       ${A.generalHtml(general.real, general.prog, { pendiente: programadoPendiente })}
-      ${programadoPendiente ? `<p class="av-pendiente">Programado: pendiente de captura.</p>` : ""}
+      ${
+        general.real === null && general.prog === null
+          ? `<p class="av-pendiente">Avance general: pendiente de las ponderaciones.</p>`
+          : programadoPendiente
+            ? `<p class="av-pendiente">Programado: pendiente de captura.</p>`
+            : ""
+      }
       ${general.nota ? `<p class="nota-ayuda">Toca la tarjeta para ver las notas.</p><div class="print-only av-nota-pdf">${textoHtml(general.nota)}</div>` : ""}`;
   }
 
