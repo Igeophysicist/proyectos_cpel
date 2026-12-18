@@ -431,3 +431,16 @@ test("Trámites finalizados: logos de CFE, CPEL, socio (si hay archivo) y DIPI",
   await expect(logos2.locator(".pcard__logo--dipi")).toBeVisible();
   await contexto.close();
 });
+
+test("celular: tocar la lupa abre el buscador aunque el recuadro sea angosto", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "solo en celular");
+  for (const ancho of [360, 412]) {
+    await page.setViewportSize({ width: ancho, height: 800 });
+    await page.goto("/cartera-mixtos/");
+    await cargado(page);
+    await page.locator(".topbar__search svg").tap();
+    await expect(page.locator("#search-input")).toBeFocused();
+    // Al escribir, el buscador ocupa casi toda la barra (al terminar la animación de apertura).
+    await expect.poll(async () => (await page.locator(".topbar__search").boundingBox()).width).toBeGreaterThan(ancho * 0.8);
+  }
+});
