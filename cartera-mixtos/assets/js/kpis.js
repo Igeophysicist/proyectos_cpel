@@ -24,7 +24,7 @@
   }
 
   /**
-   * Proyectos que cuentan en indicadores, gráficas, Consulta y Reporte: todos
+   * Proyectos que cuentan en indicadores, gráficas y Consulta (el Reporte PDF sí los lleva): todos
    * menos los de 2da ronda, que se siguen viendo (tarjeta, ficha y mapa) pero
    * no suman en ningún conteo.
    */

@@ -255,9 +255,9 @@
       document.getElementById("ranking").closest(".section").hidden = !projects.some((p) => p.prioritario);
 
       // Botón "Reporte" (solo Mixtos I carga reporte.js).
-      // Reporte y Consulta: sin los proyectos de 2da ronda.
+      // El Reporte PDF sí lleva los de 2da ronda (es el formato del Excel); la Consulta no.
       const cuentan = () => window.AppKpis.cuentan(allProjects);
-      if (window.AppReporte) window.AppReporte.init({ proyectos: cuentan, fecha: dataDate });
+      if (window.AppReporte) window.AppReporte.init({ proyectos: () => allProjects, fecha: dataDate });
       // Consulta de trámites (solo Mixtos I la carga).
       if (window.AppConsulta) window.AppConsulta.init({ proyectos: cuentan, fecha: dataDate });
 

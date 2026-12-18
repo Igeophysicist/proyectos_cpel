@@ -467,7 +467,7 @@ test("Resumen: MW por grupo y por tecnología, estatus de trámites y evolución
   await expect(page.locator("#chart-mw-total")).toContainText(`en ${enA} proyecto`);
 });
 
-test("2da ronda: sus tarjetas se ven, pero no cuentan en indicadores, gráficas, Consulta ni Reporte", async ({ page }) => {
+test("2da ronda: sus tarjetas se ven, pero no cuentan en indicadores, gráficas ni Consulta", async ({ page }) => {
   await page.goto("/cartera-mixtos/");
   await cargado(page);
   const { mixtos } = datos();

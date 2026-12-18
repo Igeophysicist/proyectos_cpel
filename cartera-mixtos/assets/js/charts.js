@@ -200,8 +200,8 @@
           datalabels: {
             color: "#ffffff",
             font: { weight: "700", size: 11 },
-            // Porcentaje del total dentro del segmento (si cabe).
-            formatter: (v) => (total && v / total >= 0.07 ? `${Math.round((v / total) * 100)}%` : ""),
+            // MW dentro del segmento (si cabe); el porcentaje va en la leyenda.
+            formatter: (v) => (total && v / total >= 0.07 ? Math.round(v).toLocaleString("es-MX") : ""),
           },
         },
       },
@@ -231,7 +231,8 @@
       el.setAttribute("aria-hidden", "true");
       wrap.after(el);
     }
-    el.innerHTML = partes.map((x) => `<span class="dona-leyenda__item"><i style="background:${x.color}"></i>${esc(x.corto || x.nombre)} · ${mw(x.mw)}</span>`).join("");
+    const pct = (v) => (total ? `${Math.round((v / total) * 100)}%` : "—");
+    el.innerHTML = partes.map((x) => `<span class="dona-leyenda__item"><i style="background:${x.color}"></i>${esc(x.corto || x.nombre)} · ${pct(x.mw)}</span>`).join("");
   }
 
   function renderMwCharts(grupoId, tecId, projects) {
