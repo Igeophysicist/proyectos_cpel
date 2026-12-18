@@ -242,7 +242,9 @@ test("pantalla previa: resumen con potencia (híbridos solo CSP), niveles, real 
   const suma = await r.locator(".rs-niveles__nombre b").evaluateAll((els) => els.reduce((s, e) => s + Number(e.textContent), 0));
   expect(suma).toBe(proyectos.length);
   await expect(r.locator(".rs-dona .rs-anillo__centro b")).toHaveText(String(proyectos.length));
-  await expect(r.locator(".rs-circulo")).toHaveCount(proyectos.length);
+  // un círculo por proyecto con avance general (sin ponderaciones no tiene)
+  const conAvance = proyectos.filter((p) => p.avance && p.avance.general && p.avance.general.real !== null && p.avance.general.prog !== null);
+  await expect(r.locator(".rs-circulo")).toHaveCount(conAvance.length);
   await expect(r.locator(".rs-tl__fila")).toHaveCount(proyectos.length);
   await expect(r.locator(".rs-tl__tramo.nivel-1").first()).toBeAttached();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
