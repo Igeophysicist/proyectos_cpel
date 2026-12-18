@@ -440,8 +440,7 @@ test("celular: tocar la lupa abre el buscador aunque el recuadro sea angosto", a
     await cargado(page);
     await page.locator(".topbar__search svg").tap();
     await expect(page.locator("#search-input")).toBeFocused();
-    // Al escribir, el buscador ocupa casi toda la barra.
-    const caja = await page.locator(".topbar__search").boundingBox();
-    expect(caja.width).toBeGreaterThan(ancho * 0.8);
+    // Al escribir, el buscador ocupa casi toda la barra (al terminar la animación de apertura).
+    await expect.poll(async () => (await page.locator(".topbar__search").boundingBox()).width).toBeGreaterThan(ancho * 0.8);
   }
 });
