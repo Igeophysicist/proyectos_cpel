@@ -25,7 +25,7 @@
   const COLORES = { solar: "#c9932e", eolica: "#2f7fa8", hidro: "#1f6f8b", otra: "#5f6966" };
   const NOMBRE_TIPO = { solar: "Solar", eolica: "Eólica", hidro: "Hidráulica", otra: "Otra" };
 
-  function instalar({ titulo, proyectos, abrir, cerrar = () => {} }) {
+  function instalar({ titulo, proyectos, abrir, cerrar = () => {}, resumen = null }) {
     const enVista = () => document.body.classList.contains("modo-vista");
     const proyectoEnUrl = () => new URLSearchParams(global.location.search).get("proyecto");
     const indiceDesdeUrl = () => {
@@ -68,6 +68,8 @@
       const fecha = $("dataDate") ? $("dataDate").textContent : "";
       $("vistaSub").textContent = [`${n} proyecto${n === 1 ? "" : "s"}`, fecha].filter(Boolean).join(" · ");
       tarjetas();
+      // Resumen de la cartera (resumen.js), debajo de las tarjetas.
+      if (resumen && $("vistaResumen")) $("vistaResumen").innerHTML = resumen();
       // El mapa necesita el contenedor ya visible para medirse.
       requestAnimationFrame(mapa);
       $("backLink").href = "../index.html";
@@ -94,7 +96,8 @@
       abrirFicha(i);
     }
 
-    $("vistaGrid").addEventListener("click", (e) => {
+    // Tarjetas y enlaces del resumen: abren la ficha sin recargar.
+    $("vista").addEventListener("click", (e) => {
       const tarjeta = e.target.closest("a[data-i]");
       if (!tarjeta || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
       e.preventDefault();

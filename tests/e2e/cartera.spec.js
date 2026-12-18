@@ -371,3 +371,26 @@ test("Plazos: los hitos del cronograma con su estado según la fecha de hoy", as
   await expect(ventana.locator(".tl__hito--hoy").first()).toContainText("Inicio de pruebas");
   await expect(ventana.locator(".tl__hoy")).toHaveCount(0);
 });
+
+test("pantalla previa: resumen con indicadores, real vs. programado, línea de tiempo e hitos; cada nombre abre su ficha", async ({ page }) => {
+  const { cartera } = datos();
+  await page.goto("/cartera-cpel/");
+  const r = page.locator("#vistaResumen .rs");
+  await expect(r.locator(".rs-kpi")).toHaveCount(4);
+  await expect(r.locator(".rs-kpi").first()).toContainText(String(cartera.length));
+  const mw = cartera.reduce((s, p) => s + (Number(p.ft_potencia) || Number(p.ht_potencia) || 0), 0);
+  await expect(r.locator(".rs-kpi").nth(1)).toContainText(`${Number(mw.toFixed(1)).toLocaleString("es-MX")} MW`);
+  // real vs. programado: un círculo por proyecto (y otro por proyecto con hitos)
+  await expect(r.locator(".rs-circulos").first().locator(".rs-circulo")).toHaveCount(cartera.length);
+  await expect(r.locator(".rs-tl__fila")).toHaveCount(cartera.length);
+  await expect(r.locator(".rs-tl__hoy").first()).toBeAttached();
+  await expect(r.locator(".rs-circulos").nth(1).locator(".rs-circulo").first()).toContainText("pagados");
+  // sin desplazamiento horizontal
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  // el nombre en el resumen abre la ficha sin recargar
+  const enlace = r.locator(".rs-tl__nombre a").first();
+  const nombre = (await enlace.textContent()).trim();
+  await enlace.click();
+  await expect(page.locator("#vista")).toBeHidden();
+  await expect(page.locator("#projectName")).toHaveText(nombre);
+});
