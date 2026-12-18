@@ -1895,6 +1895,132 @@
           }
         }
       ]
+    },
+    {
+      "excel": "2026-12-18T00:12:28.000Z",
+      "fecha": "2026-12-17",
+      "cambios": [
+        {
+          "slug": "fresnillo-pv-atocha",
+          "nombre": "FRESNILLO (PV ATOCHA)",
+          "antes": {
+            "parque": 61,
+            "grupo": "C"
+          },
+          "ahora": {
+            "parque": 63.5,
+            "grupo": "C"
+          }
+        },
+        {
+          "slug": "parque-fv-energias-renovables-saas-peto",
+          "nombre": "PARQUE FV ENERGÍAS RENOVABLES SAAS (PETO)",
+          "antes": {
+            "parque": 80,
+            "grupo": "B"
+          },
+          "ahora": {
+            "parque": 85,
+            "grupo": "A"
+          }
+        },
+        {
+          "slug": "el-palmar",
+          "nombre": "EL PALMAR",
+          "antes": {
+            "parque": 57.5,
+            "grupo": "C"
+          },
+          "ahora": {
+            "parque": 62,
+            "grupo": "C"
+          }
+        },
+        {
+          "slug": "la-pasion",
+          "nombre": "LA PASIÓN",
+          "antes": {
+            "parque": 55,
+            "grupo": "C"
+          },
+          "ahora": {
+            "parque": 57,
+            "grupo": "C"
+          }
+        },
+        {
+          "slug": "tikinmul",
+          "nombre": "TIKINMUL",
+          "antes": {
+            "parque": 47,
+            "grupo": "C"
+          },
+          "ahora": {
+            "parque": 49.5,
+            "grupo": "C"
+          }
+        },
+        {
+          "slug": "solitario",
+          "nombre": "SOLITARIO",
+          "antes": {
+            "parque": 77.5,
+            "grupo": "B"
+          },
+          "ahora": {
+            "parque": 78.5,
+            "grupo": "B"
+          }
+        },
+        {
+          "slug": "alvaro-obregon",
+          "nombre": "ÁLVARO OBREGÓN",
+          "antes": {
+            "parque": 92.5,
+            "grupo": "A"
+          },
+          "ahora": {
+            "parque": 93.5,
+            "grupo": "A"
+          }
+        },
+        {
+          "slug": "central-fotovoltaica-quasara",
+          "nombre": "CENTRAL FOTOVOLTAICA QUASARA",
+          "antes": {
+            "parque": 66.5,
+            "grupo": "C"
+          },
+          "ahora": {
+            "parque": 70,
+            "grupo": "C"
+          }
+        },
+        {
+          "slug": "el-guajillo",
+          "nombre": "EL GUAJILLO",
+          "antes": {
+            "parque": 45,
+            "grupo": "C"
+          },
+          "ahora": {
+            "parque": 55,
+            "grupo": "C"
+          }
+        },
+        {
+          "slug": "santa-gertrudis",
+          "nombre": "SANTA GERTRUDIS",
+          "antes": {
+            "parque": 59.5,
+            "grupo": "C"
+          },
+          "ahora": {
+            "parque": 62.5,
+            "grupo": "C"
+          }
+        }
+      ]
     }
   ]
 }
