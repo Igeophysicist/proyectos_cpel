@@ -43,10 +43,11 @@
         <div class="topbar__subtitle" id="data-date">Seguimiento</div>
       </div>
     </div>
-    <div class="topbar__search">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M21 21l-4.3-4.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <!-- <label>: tocar la lupa también abre el buscador (en celular el recuadro es angosto y al escribir se expande) -->
+    <label class="topbar__search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M21 21l-4.3-4.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
       <input type="search" id="search-input" placeholder="Buscar proyecto, socio o ubicación" aria-label="Buscar proyecto, socio o ubicación">
-    </div>
+    </label>
     <button class="topbar__filterbtn" id="filter-btn">
       Filtros <span class="count" id="filter-count" style="display:none;">0</span>
     </button>

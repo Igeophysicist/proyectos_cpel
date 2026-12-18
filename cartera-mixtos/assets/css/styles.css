@@ -54,6 +54,16 @@ a{color:inherit;}
 .topbar__search svg{flex:none; opacity:.8;}
 /* El campo no dibuja su propio contorno: se marca el recuadro completo. */
 .topbar__search:focus-within{outline:2px solid var(--gold-500); outline-offset:2px;}
+.topbar__search{cursor:text; min-width:40px;}
+/* Celular: el recuadro puede quedar del tamaño de la lupa; al tocarlo se
+   extiende sobre toda la barra para escribir cómodo y vuelve al salir. */
+@media (max-width:599px){
+  .topbar__search:focus-within{
+    position:absolute; left:var(--space-4); right:var(--space-4); top:50%; transform:translateY(-50%);
+    z-index:2; background:var(--teal-800); box-shadow:0 0 0 6px var(--teal-800);
+  }
+  .topbar__search:focus-within input{background:rgba(255,255,255,.08);}
+}
 .topbar__filterbtn{
   flex:none; height:36px; padding:0 var(--space-3);
   background:var(--gold-700); color:#fff; border:0; border-radius:var(--radius-m);
