@@ -380,10 +380,11 @@ test("pantalla previa: resumen con indicadores, real vs. programado, línea de t
   await expect(r.locator(".rs-kpi").first()).toContainText(String(cartera.length));
   const mw = cartera.reduce((s, p) => s + (Number(p.ft_potencia) || Number(p.ht_potencia) || 0), 0);
   await expect(r.locator(".rs-kpi").nth(1)).toContainText(`${Number(mw.toFixed(1)).toLocaleString("es-MX")} MW`);
-  await expect(r.locator(".rs-rvp__fila")).toHaveCount(cartera.length);
+  // real vs. programado: un círculo por proyecto (y otro por proyecto con hitos)
+  await expect(r.locator(".rs-circulos").first().locator(".rs-circulo")).toHaveCount(cartera.length);
   await expect(r.locator(".rs-tl__fila")).toHaveCount(cartera.length);
   await expect(r.locator(".rs-tl__hoy").first()).toBeAttached();
-  await expect(r.locator(".rs-hitos__fila").first()).toBeVisible();
+  await expect(r.locator(".rs-circulos").nth(1).locator(".rs-circulo").first()).toContainText("pagados");
   // sin desplazamiento horizontal
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   // el nombre en el resumen abre la ficha sin recargar

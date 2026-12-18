@@ -28,29 +28,45 @@
     new Intl.DateTimeFormat("en-CA", { timeZone: "America/Mexico_City", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
 
   // ------------------------------------------------------------ piezas
+  /**
+   * Anillos SVG concéntricos. anillos: [{ pct, clase }] de afuera hacia
+   * adentro (0–100); centro: texto grande y pie: texto chico.
+   */
+  function anillos(lista, centro, pie = "") {
+    const G = 7; // grosor
+    const arcos = lista
+      .map((a, k) => {
+        const r = 45 - k * (G + 2);
+        const c = 2 * Math.PI * r;
+        const v = Math.max(0, Math.min(100, a.pct || 0));
+        return `<circle class="rs-anillo__fondo" r="${r}" cx="50" cy="50"/>
+          <circle class="rs-anillo__arco ${a.clase}" r="${r}" cx="50" cy="50" stroke-dasharray="${((v / 100) * c).toFixed(2)} ${c.toFixed(2)}"/>`;
+      })
+      .join("");
+    return `<span class="rs-anillo"><svg viewBox="0 0 100 100" aria-hidden="true">${arcos}</svg><span class="rs-anillo__centro"><b>${centro}</b>${pie ? `<small>${pie}</small>` : ""}</span></span>`;
+  }
+
   function kpis(items) {
     return `<div class="rs-kpis">${items
       .map((k) => `<div class="rs-kpi"><div class="rs-kpi__label">${esc(k.label)}</div><div class="rs-kpi__valor">${k.valor}</div>${k.meta ? `<div class="rs-kpi__meta">${k.meta}</div>` : ""}</div>`)
       .join("")}</div>`;
   }
 
-  /** Barras real vs. programado por proyecto, de mayor a menor atraso. */
+  /** Anillos real (adentro) vs. programado (afuera) por proyecto, de mayor a menor atraso. */
   function realVsProg(filas) {
     const orden = filas.filter((f) => f.real !== null && f.prog !== null).sort((a, b) => a.real - a.prog - (b.real - b.prog));
     if (!orden.length) return `<p class="rs-vacio">Sin avances capturados.</p>`;
     return `
-      <div class="rs-leyenda"><span><i class="rs-c-prog"></i>Programado</span><span><i class="rs-c-real"></i>Real</span></div>
-      <ul class="rs-rvp">${orden
+      <div class="rs-leyenda"><span><i class="rs-c-prog"></i>Programado (anillo de afuera)</span><span><i class="rs-c-real"></i>Real (adentro)</span></div>
+      <ul class="rs-circulos">${orden
         .map((f) => {
           const diff = f.real - f.prog;
           const sem = A ? A.semaforo(diff) : diff >= 0 ? "ok" : "grave";
           return `
-        <li class="rs-rvp__fila">
-          <div class="rs-rvp__nombre">${enlace(f.i, f.nombre)}<span class="rs-chip rs-chip--${sem}">${
-            diff >= 0 ? (diff > 0 ? `+${formatPts(diff)} pts` : "Al día") : `−${formatPts(-diff)} pts`
-          }</span></div>
-          <div class="rs-rvp__barra"><span class="rs-bar rs-c-prog" style="width:${Math.min(100, f.prog)}%"></span><b>${formatPct(f.prog)}</b></div>
-          <div class="rs-rvp__barra"><span class="rs-bar rs-c-real" style="width:${Math.min(100, f.real)}%"></span><b>${formatPct(f.real)}</b></div>
+        <li class="rs-circulo">
+          ${anillos([{ pct: f.prog, clase: "rs-c-prog" }, { pct: f.real, clase: "rs-c-real" }], formatPct(f.real), `Prog. ${formatPct(f.prog)}`)}
+          <span class="rs-circulo__nombre">${enlace(f.i, f.nombre)}</span>
+          <span class="rs-chip rs-chip--${sem}">${diff >= 0 ? (diff > 0 ? `+${formatPts(diff)} pts` : "Al día") : `−${formatPts(-diff)} pts`}</span>
         </li>`;
         })
         .join("")}
@@ -126,21 +142,18 @@
     const filas = proyectos.map((p, i) => ({ i, p, r: H.resumen(hitos[slugify(p.nombre)], hoyIso) })).filter((x) => x.r.total);
     if (!filas.length) return `<p class="rs-vacio">Sin hitos de contrato registrados.</p>`;
     return `
-      <ul class="rs-hitos">${filas
+      <ul class="rs-circulos">${filas
         .map(({ i, p, r }) => {
           const vencidos = r.otrosVencidos + (r.actual && H.vencido(r.actual, hoyIso) ? 1 : 0);
           // Próximo por vencer: el pendiente más cercano que aún no vence.
           const sig = r.actual && !H.vencido(r.actual, hoyIso) ? r.actual : r.proximo;
           const prox = sig && sig.programada ? fechaCorta(diaIso(sig.programada)) : "";
           return `
-        <li class="rs-hitos__fila">
-          <div class="rs-hitos__nombre">${enlace(i, p.nombre)}</div>
-          <div class="rs-hitos__barra" title="${r.pagados} de ${r.total} hitos pagados">
-            <span style="width:${(r.pagados / r.total) * 100}%"></span>
-          </div>
-          <div class="rs-hitos__dato"><b>${r.pagados}</b> de ${r.total} pagados${
-            vencidos ? ` · <span class="rs-chip rs-chip--grave">${vencidos} vencido${vencidos === 1 ? "" : "s"}</span>` : ""
-          }${prox ? `<span class="rs-hitos__prox">Próximo: ${esc(prox)}</span>` : ""}</div>
+        <li class="rs-circulo">
+          ${anillos([{ pct: (r.pagados / r.total) * 100, clase: "rs-c-pagado" }], `${r.pagados}/${r.total}`, "pagados")}
+          <span class="rs-circulo__nombre">${enlace(i, p.nombre)}</span>
+          ${vencidos ? `<span class="rs-chip rs-chip--grave">${vencidos} vencido${vencidos === 1 ? "" : "s"}</span>` : ""}
+          ${prox ? `<span class="rs-circulo__nota">Próximo: ${esc(prox)}</span>` : ""}
         </li>`;
         })
         .join("")}
@@ -204,15 +217,29 @@
   };
   const NIVEL_NOMBRE = ["", "Gran Visión", "Prefactibilidad", "Factibilidad", "Evaluación financiera", "Paquete de concurso"];
 
+  /** Dona por nivel: un segmento por nivel con proyectos; el total al centro. */
+  function dona(n, total) {
+    const r = 40;
+    const c = 2 * Math.PI * r;
+    let acum = 0;
+    const segs = n
+      .filter((x) => x.lista.length)
+      .map((x) => {
+        const largo = (x.lista.length / total) * c;
+        const seg = `<circle class="rs-dona__seg nivel-${x.k}" r="${r}" cx="50" cy="50" stroke-dasharray="${Math.max(0, largo - 1.5).toFixed(2)} ${c.toFixed(2)}" stroke-dashoffset="${(-acum).toFixed(2)}"><title>${x.nombre}: ${x.lista.length}</title></circle>`;
+        acum += largo;
+        return seg;
+      })
+      .join("");
+    return `<span class="rs-anillo rs-dona"><svg viewBox="0 0 100 100" aria-hidden="true">${segs}</svg><span class="rs-anillo__centro"><b>${total}</b><small>proyectos</small></span></span>`;
+  }
+
   function niveles(proyectos) {
     const n = [1, 2, 3, 4, 5].map((k) => ({ k, nombre: NIVEL_NOMBRE[k], lista: proyectos.map((p, i) => ({ p, i })).filter((x) => x.p.nivelNum === k) }));
-    const total = proyectos.length || 1;
+    const total = proyectos.length;
     return `
       <div class="rs-niveles">
-        <div class="rs-niveles__barra">${n
-          .filter((x) => x.lista.length)
-          .map((x) => `<span class="nivel-${x.k}" style="width:${(x.lista.length / total) * 100}%">${x.lista.length}</span>`)
-          .join("")}</div>
+        ${dona(n, total)}
         <ul class="rs-niveles__lista">${n
           .map(
             (x) => `<li class="nivel-${x.k}${x.lista.length ? "" : " rs-niveles--vacio"}"><span class="rs-niveles__nombre"><i></i>${x.k}. ${x.nombre} · <b>${x.lista.length}</b></span>${

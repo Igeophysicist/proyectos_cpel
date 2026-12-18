@@ -96,15 +96,6 @@ body.vista-cargando #vista{ display: block; }
 .rs-chip--leve{ background: #fbf0d9; color: #7f5a14; }
 .rs-chip--grave{ background: var(--status-c-bg); color: var(--status-c); }
 
-.rs-rvp{ list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-.rs-rvp__fila{ display: grid; gap: 3px; }
-.rs-rvp__nombre{ display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 13px; }
-.rs-rvp__barra{ display: grid; grid-template-columns: minmax(0, 1fr) 52px; align-items: center; gap: 8px; }
-.rs-rvp__barra::before{ content: none; }
-.rs-rvp__barra{ position: relative; }
-.rs-bar{ display: block; height: 9px; border-radius: 0 4px 4px 0; min-width: 2px; }
-.rs-rvp__barra b{ font-size: 12px; font-weight: 600; color: var(--ink-700); text-align: right; font-variant-numeric: tabular-nums; }
-
 .rs-tl{ font-size: 12px; }
 .rs-tl__regla{ display: grid; grid-template-columns: var(--rs-col, 150px) minmax(0, 1fr); }
 .rs-tl__anios{ grid-column: 2; position: relative; height: 18px; color: var(--ink-500); }
@@ -130,17 +121,31 @@ body.vista-cargando #vista{ display: block; }
   .rs-tl__anios b{ display: none; } .rs-tl__anios i{ display: inline; }
 }
 
-.rs-hitos{ list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
-.rs-hitos__fila{ display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; font-size: 13px; }
-.rs-hitos__barra{ height: 9px; background: var(--surface-sunken); border-radius: 4px; overflow: hidden; }
-.rs-hitos__barra span{ display: block; height: 100%; background: var(--status-a); }
-.rs-hitos__dato{ font-size: 12px; color: var(--ink-700); display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; }
-.rs-hitos__prox{ color: var(--ink-500); }
-.rs-hitos__prox::before{ content: "·"; margin-right: 6px; }
-
-.rs-niveles__barra{ display: flex; height: 26px; border-radius: 6px; overflow: hidden; gap: 2px; }
-.rs-niveles__barra span{ background: var(--nivel); color: #fff; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; min-width: 22px; }
-.rs-niveles__lista{ list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; font-size: 13px; }
+/* Círculos (anillos SVG): real vs. programado, hitos pagados y niveles */
+.rs-circulos{ list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 10px; }
+@media (min-width: 700px){ .rs-circulos{ grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 1000px){ .rs-circulos{ grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.rs-circulo{ display: flex; flex-direction: column; align-items: center; text-align: center; gap: 5px; min-width: 0; }
+.rs-circulo__nombre{ font-size: 12.5px; line-height: 1.25; overflow-wrap: anywhere; }
+.rs-circulo__nombre .rs-proy{ display: inline-block; min-height: 24px; }
+.rs-circulo__nota{ font-size: 11.5px; color: var(--ink-500); }
+.rs-anillo{ position: relative; width: 116px; height: 116px; flex: none; }
+.rs-anillo svg{ width: 100%; height: 100%; transform: rotate(-90deg); }
+.rs-anillo circle{ fill: none; stroke-width: 7; }
+.rs-anillo__fondo{ stroke: var(--surface-sunken); }
+.rs-anillo__arco{ stroke-linecap: round; transition: stroke-dasharray .6s ease; }
+.rs-anillo__arco.rs-c-prog{ stroke: var(--sand-300); background: none; }
+.rs-anillo__arco.rs-c-real{ stroke: var(--teal-700); background: none; }
+.rs-anillo__arco.rs-c-pagado{ stroke: var(--status-a); }
+.rs-anillo__centro{ position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.1; }
+.rs-anillo__centro b{ font-size: 14px; font-weight: 800; color: var(--teal-900); font-variant-numeric: tabular-nums; }
+.rs-anillo__centro small{ font-size: 9.5px; color: var(--ink-500); margin-top: 2px; }
+.rs-dona{ width: 150px; height: 150px; }
+.rs-dona circle{ stroke-width: 16; }
+.rs-dona__seg{ stroke: var(--nivel); }
+.rs-dona .rs-anillo__centro b{ font-size: 26px; }
+.rs-niveles{ display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 24px; }
+.rs-niveles__lista{ list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 13px; flex: 1 1 240px; min-width: 0; }
 .rs-niveles__lista li{ display: grid; gap: 2px; }
 .rs-niveles__nombre{ display: inline-flex; align-items: center; gap: 6px; color: var(--nivel); font-weight: 600; }
 .rs-niveles__nombre i{ width: 10px; height: 10px; border-radius: 50%; background: var(--nivel); }
