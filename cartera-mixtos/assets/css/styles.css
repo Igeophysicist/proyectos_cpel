@@ -63,6 +63,17 @@ a{color:inherit;}
     z-index:2; background:var(--teal-800); box-shadow:0 0 0 6px var(--teal-800);
   }
   .topbar__search:focus-within input{background:rgba(255,255,255,.08);}
+  /* Se abre desde el centro, como si la lupa se estirara. */
+  .topbar__search:focus-within{animation:busca-abre .22s cubic-bezier(.16,1,.3,1);}
+  .topbar__search:focus-within input{animation:busca-texto .3s ease-out;}
+}
+@keyframes busca-abre{
+  from{opacity:.5; transform:translateY(-50%) scaleX(.18);}
+  to{opacity:1; transform:translateY(-50%) scaleX(1);}
+}
+@keyframes busca-texto{from{opacity:0;} 60%{opacity:0;} to{opacity:1;}}
+@media (prefers-reduced-motion: reduce){
+  .topbar__search:focus-within, .topbar__search:focus-within input{animation:none;}
 }
 .topbar__filterbtn{
   flex:none; height:36px; padding:0 var(--space-3);
