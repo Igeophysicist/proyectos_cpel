@@ -2718,8 +2718,8 @@
     },
     {
       "semana": "2026-12-13",
-      "fecha": "2026-12-14",
-      "excel": "2026-12-14T22:16:58.000Z",
+      "fecha": "2026-12-17",
+      "excel": "2026-12-18T00:12:28.000Z",
       "proyectos": {
         "pv-moquel-solar": {
           "parque": 87.5,
@@ -2752,9 +2752,9 @@
           "grupo": "A"
         },
         "fresnillo-pv-atocha": {
-          "parque": 61,
+          "parque": 63.5,
           "lt": 41.5,
-          "global": 57.1,
+          "global": 59.1,
           "grupo": "C"
         },
         "concepcion-mendizabal-mendoza-fase-i": {
@@ -2812,10 +2812,10 @@
           "grupo": "C"
         },
         "parque-fv-energias-renovables-saas-peto": {
-          "parque": 80,
-          "lt": 70,
-          "global": 78,
-          "grupo": "B"
+          "parque": 85,
+          "lt": 75,
+          "global": 83,
+          "grupo": "A"
         },
         "parque-fv-energias-renovables-kiin-tekax": {
           "parque": 84.5,
@@ -2830,21 +2830,21 @@
           "grupo": "A"
         },
         "el-palmar": {
-          "parque": 57.5,
-          "lt": 56.5,
-          "global": 57.3,
+          "parque": 62,
+          "lt": 61,
+          "global": 61.8,
           "grupo": "C"
         },
         "la-pasion": {
-          "parque": 55,
-          "lt": 55,
-          "global": 55,
+          "parque": 57,
+          "lt": 57,
+          "global": 57,
           "grupo": "C"
         },
         "tikinmul": {
-          "parque": 47,
-          "lt": 36,
-          "global": 44.8,
+          "parque": 49.5,
+          "lt": 38.5,
+          "global": 47.3,
           "grupo": "C"
         },
         "planta-solar-haab-kiin": {
@@ -2872,15 +2872,15 @@
           "grupo": "C"
         },
         "solitario": {
-          "parque": 77.5,
-          "lt": 65,
-          "global": 75,
+          "parque": 78.5,
+          "lt": 66,
+          "global": 76,
           "grupo": "B"
         },
         "alvaro-obregon": {
-          "parque": 92.5,
-          "lt": 89.5,
-          "global": 91.9,
+          "parque": 93.5,
+          "lt": 90.5,
+          "global": 92.9,
           "grupo": "A"
         },
         "cfv-las-garzas": {
@@ -2914,9 +2914,9 @@
           "grupo": "A"
         },
         "central-fotovoltaica-quasara": {
-          "parque": 66.5,
-          "lt": 37.5,
-          "global": 60.7,
+          "parque": 70,
+          "lt": 43.5,
+          "global": 64.7,
           "grupo": "C"
         },
         "sierra-madre-el-chorro-2da-ronda": {
@@ -2932,9 +2932,9 @@
           "grupo": "A"
         },
         "el-guajillo": {
-          "parque": 45,
+          "parque": 55,
           "lt": 23,
-          "global": 40.6,
+          "global": 48.6,
           "grupo": "C"
         },
         "energeo-los-molinos": {
@@ -2950,9 +2950,9 @@
           "grupo": "C"
         },
         "santa-gertrudis": {
-          "parque": 59.5,
+          "parque": 62.5,
           "lt": 23,
-          "global": 52.2,
+          "global": 54.6,
           "grupo": "C"
         },
         "sol-de-sonora-70": {
