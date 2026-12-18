@@ -227,7 +227,7 @@
     let el = wrap.nextElementSibling;
     if (!el || !el.classList.contains("dona-leyenda")) {
       el = document.createElement("div");
-      el.className = "dona-leyenda";
+      el.className = "dona-leyenda dona-leyenda--mw"; // con MW no cabe en una fila: se acomoda en varias
       el.setAttribute("aria-hidden", "true");
       wrap.after(el);
     }

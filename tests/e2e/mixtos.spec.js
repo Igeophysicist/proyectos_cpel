@@ -337,8 +337,10 @@ test("celular: buscador con \"Buscar\", botón Mapa en la ficha y leyenda de la 
   await expect(page.locator("#detail [data-view-on-map]")).toHaveText("Mapa");
   await page.keyboard.press("Escape");
   await page.click(".tabbar__btn[data-tab=resumen]");
-  const items = page.locator(".dona-leyenda__item");
+  const items = page.locator(".chart-wrap:has(#chart-grupo) + .dona-leyenda .dona-leyenda__item");
   await expect(items).toHaveCount(3);
+  // Ninguna gráfica ensancha la página (sin desplazamiento horizontal).
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   const tops = await items.evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)));
   expect(new Set(tops).size).toBe(1);
 });
