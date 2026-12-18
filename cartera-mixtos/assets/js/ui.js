@@ -13,16 +13,19 @@
 
   // ---------------------------------------------------------------- KPIs
   let kpisAnimados = false;
-  function renderKPIs(elId, projects) {
+  function renderKPIs(elId, todos) {
+    // Los de 2da ronda se ven en la lista y el mapa, pero no cuentan (kpis.js).
+    const projects = global.AppKpis.cuentan(todos);
     const total = projects.length;
     const geolocalizados = projects.filter((p) => p.geo).length;
     // Sin los proyectos de 2da ronda (ver kpis.js).
-    const { capacidad: capacidadTotal, capex: capexTotal, avancePromedio, excluidos } = global.AppKpis.totales(projects);
+    const { capacidad: capacidadTotal, capex: capexTotal, avancePromedio } = global.AppKpis.totales(projects);
+    const excluidos = todos.length - projects.length;
     const sinRonda = excluidos ? " (sin 2da ronda)" : "";
     const enRiesgo = projects.filter((p) => p.grupo === "C").length;
 
     const cards = [
-      { label: "Proyectos", value: fmtInt.format(total), meta: `${geolocalizados} de ${total} en mapa`, cls: "" },
+      { label: "Proyectos", value: fmtInt.format(total), meta: `${geolocalizados} de ${total} en mapa${sinRonda}`, cls: "" },
       {
         label: "Capacidad total",
         value: capacidadTotal ? `${fmtInt.format(capacidadTotal)} MW` : "—",
@@ -265,8 +268,10 @@
 
   function renderProjectList(elId, countElId, projects, onSelect) {
     const container = document.getElementById(elId);
-    document.getElementById(countElId).textContent = `${projects.length} proyecto${
-      projects.length === 1 ? "" : "s"
+    const cuentan = global.AppKpis ? global.AppKpis.cuentan(projects).length : projects.length;
+    const ronda2 = projects.length - cuentan;
+    document.getElementById(countElId).textContent = `${cuentan} proyecto${cuentan === 1 ? "" : "s"}${
+      ronda2 ? ` + ${ronda2} de 2da ronda (no cuenta${ronda2 === 1 ? "" : "n"})` : ""
     }`;
 
     if (!projects.length) {

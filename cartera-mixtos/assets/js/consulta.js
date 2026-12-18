@@ -51,7 +51,6 @@
   const PRIORIDADES = [
     { id: "P", nombre: "Prioritario" },
     { id: "CIMP", nombre: "CIM pendiente" },
-    { id: "2RDA", nombre: "2da ronda" },
     { id: "NoP", nombre: "No prioritario" },
   ];
   const GRUPOS = ["A", "B", "C"];
@@ -280,7 +279,7 @@
             .join("")}
         </tbody>
       </table>
-      <p class="cq-nota">${base.length} proyectos${base.length !== proyectos().length ? " (con los filtros de grupo, prioridad o socio)" : ""}. C = Central. Toca un número para ver esos proyectos.</p>`;
+      <p class="cq-nota">${base.length} proyectos (sin los de 2da ronda)${base.length !== proyectos().length ? " (con los filtros de grupo, prioridad o socio)" : ""}. C = Central. Toca un número para ver esos proyectos.</p>`;
   }
 
   function actualizar() {

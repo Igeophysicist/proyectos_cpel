@@ -458,10 +458,28 @@ test("Resumen: MW por grupo y por tecnología, estatus de trámites y evolución
     await expect(page.locator(`#${id}`)).toHaveAttribute("aria-label", /\S/);
   }
   await expect(page.locator("#chart-mw-grupo")).toHaveAttribute("aria-label", /Grupo A, [\d,]+ MW/);
-  await expect(page.locator("#chart-mw-total")).toContainText(`en ${mixtos.length} proyectos`);
+  const ronda2 = (r) => /\(\s*2\s*DA\.?\s+RONDA\s*\)/i.test(r.nombre); // no cuentan
+  await expect(page.locator("#chart-mw-total")).toContainText(`en ${mixtos.filter((r) => !ronda2(r)).length} proyectos`);
   // Con un filtro de grupo, se redibujan con menos proyectos.
   await page.goto("/cartera-mixtos/?tab=resumen&grupo=A");
   await cargado(page);
-  const enA = mixtos.filter((r) => parseFloat(r.Parque) >= 85).length;
+  const enA = mixtos.filter((r) => parseFloat(r.Parque) >= 85 && !ronda2(r)).length;
   await expect(page.locator("#chart-mw-total")).toContainText(`en ${enA} proyecto`);
+});
+
+test("2da ronda: sus tarjetas se ven, pero no cuentan en indicadores, gráficas, Consulta ni Reporte", async ({ page }) => {
+  await page.goto("/cartera-mixtos/");
+  await cargado(page);
+  const { mixtos } = datos();
+  const ronda2 = mixtos.filter((r) => /\(\s*2\s*DA\.?\s+RONDA\s*\)/i.test(r.nombre));
+  const cuentan = mixtos.length - ronda2.length;
+  expect(ronda2.length).toBeGreaterThan(0);
+  // Se ven en la lista…
+  await expect(page.locator("#project-list .pcard")).toHaveCount(mixtos.length);
+  await expect(page.locator("#list-count")).toHaveText(`${cuentan} proyectos + ${ronda2.length} de 2da ronda (no cuentan)`);
+  // …pero no cuentan.
+  await expect(page.locator(".kpi").first().locator(".kpi__value")).toHaveText(String(cuentan));
+  await expect(page.locator("#chart-mw-total")).toContainText(`en ${cuentan} proyectos`);
+  await page.locator("#consulta-btn").click();
+  await expect(page.locator("#cq-total")).toContainText(`de ${cuentan} proyectos`);
 });

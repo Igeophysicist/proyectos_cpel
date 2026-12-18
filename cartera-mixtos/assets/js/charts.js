@@ -256,8 +256,7 @@
     const hint = document.getElementById("chart-mw-total");
     if (hint) {
       const total = con.reduce((s, p) => s + p.capacidadNum, 0);
-      const r2 = con.filter((p) => p.prioridad === "2RDA");
-      hint.textContent = `${mw(total)} en ${proyectos(con.length)}${r2.length ? ` · incluye ${mw(r2.reduce((s, p) => s + p.capacidadNum, 0))} de 2da ronda` : ""}`;
+      hint.textContent = `${mw(total)} en ${proyectos(con.length)} (sin 2da ronda)`;
     }
   }
 

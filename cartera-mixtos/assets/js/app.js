@@ -47,12 +47,14 @@
     const filtered = window.AppFilters.apply(allProjects);
 
     window.AppUI.renderKPIs("kpis", filtered);
-    window.AppCharts.renderGrupoChart("chart-grupo", filtered);
-    window.AppCharts.renderTecnologiaChart("chart-tecnologia", filtered);
-    const prioritarios = window.AppCharts.renderRanking("ranking", filtered, openDetail);
-    window.AppCharts.renderMwCharts("chart-mw-grupo", "chart-mw-tecnologia", filtered);
-    window.AppCharts.renderTramitesChart("chart-tramites", filtered);
-    window.AppCharts.renderEvolucionCharts("chart-evol-avance", "chart-evol-grupos", filtered);
+    // Gráficas sin los proyectos de 2da ronda (siguen en la lista y el mapa).
+    const cuentan = window.AppKpis.cuentan(filtered);
+    window.AppCharts.renderGrupoChart("chart-grupo", cuentan);
+    window.AppCharts.renderTecnologiaChart("chart-tecnologia", cuentan);
+    const prioritarios = window.AppCharts.renderRanking("ranking", cuentan, openDetail);
+    window.AppCharts.renderMwCharts("chart-mw-grupo", "chart-mw-tecnologia", cuentan);
+    window.AppCharts.renderTramitesChart("chart-tramites", cuentan);
+    window.AppCharts.renderEvolucionCharts("chart-evol-avance", "chart-evol-grupos", cuentan);
     els.rankingHint.textContent = `${prioritarios} proyecto${prioritarios === 1 ? "" : "s"}`;
     window.AppUI.renderProjectList("project-list", "list-count", window.AppOrden.ordenar(filtered, orden), openDetail);
     window.AppMap.renderProjects(filtered);
@@ -253,9 +255,11 @@
       document.getElementById("ranking").closest(".section").hidden = !projects.some((p) => p.prioritario);
 
       // Botón "Reporte" (solo Mixtos I carga reporte.js).
-      if (window.AppReporte) window.AppReporte.init({ proyectos: () => allProjects, fecha: dataDate });
+      // Reporte y Consulta: sin los proyectos de 2da ronda.
+      const cuentan = () => window.AppKpis.cuentan(allProjects);
+      if (window.AppReporte) window.AppReporte.init({ proyectos: cuentan, fecha: dataDate });
       // Consulta de trámites (solo Mixtos I la carga).
-      if (window.AppConsulta) window.AppConsulta.init({ proyectos: () => allProjects, fecha: dataDate });
+      if (window.AppConsulta) window.AppConsulta.init({ proyectos: cuentan, fecha: dataDate });
 
       const view = applyUrlState();
       render();
