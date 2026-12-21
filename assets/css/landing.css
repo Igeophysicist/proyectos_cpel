@@ -6,12 +6,6 @@
 
 /* Tokens de marca y de estado: base.css (se carga antes que este archivo). */
 
-/* Títulos y cifras del portal: Barlow Semi Condensed (OFL), servida desde
-   el propio sitio (la CSP solo permite fuentes de aquí). */
-@font-face{font-family:"Barlow Semi Condensed"; font-style:normal; font-weight:500; font-display:swap; src:url("../vendor/barlow-semi-condensed@5.3.1/barlow-semi-condensed-latin-500-normal.woff2") format("woff2");}
-@font-face{font-family:"Barlow Semi Condensed"; font-style:normal; font-weight:600; font-display:swap; src:url("../vendor/barlow-semi-condensed@5.3.1/barlow-semi-condensed-latin-600-normal.woff2") format("woff2");}
-@font-face{font-family:"Barlow Semi Condensed"; font-style:normal; font-weight:700; font-display:swap; src:url("../vendor/barlow-semi-condensed@5.3.1/barlow-semi-condensed-latin-700-normal.woff2") format("woff2");}
-:root{--font-display:"Barlow Semi Condensed", var(--font);}
 
 *{box-sizing:border-box;}
 html,body{min-height:100%;}
@@ -86,11 +80,11 @@ a{color:inherit; text-decoration:none;}
 /* ---------- Portada ---------- */
 .portada{margin-bottom:var(--space-5);}
 .portada__titulo{
-  font-family:var(--font-display); font-weight:600; font-size:38px; line-height:1.05;
-  letter-spacing:-.01em; color:var(--teal-900);
+  font-weight:800; font-size:32px; line-height:1.1;
+  letter-spacing:-.02em; color:var(--teal-900);
 }
 .portada__sub{font-size:14px; color:var(--ink-700); margin-top:6px;}
-@media (max-width:560px){ .portada__titulo{font-size:31px;} }
+@media (max-width:560px){ .portada__titulo{font-size:27px;} }
 
 /* ---------- Accesos: diagrama unifilar ----------
    Cada cartera es un alimentador que baja de la barra (dorada). La barra
@@ -151,10 +145,10 @@ a{color:inherit; text-decoration:none;}
   display:flex; align-items:center; justify-content:center;
 }
 .nav-card__body{display:flex; flex-direction:column; min-width:0;}
-.nav-card__title{font-family:var(--font-display); font-weight:600; font-size:21px; line-height:1.15; color:var(--teal-900);}
+.nav-card__title{font-weight:700; font-size:17px; line-height:1.25; color:var(--teal-900);}
 .nav-card__desc{font-size:13px; line-height:1.4; color:var(--ink-700); margin-top:3px;}
 .alimentador__dato{
-  font-family:var(--font-display); font-weight:500; font-size:15px; font-variant-numeric:tabular-nums;
+  font-weight:700; font-size:13px; font-variant-numeric:tabular-nums;
   color:var(--fase-texto, var(--fase, var(--teal-700))); margin-top:var(--space-2);
 }
 .alimentador__dato:empty{display:none;}
@@ -177,7 +171,6 @@ a{color:inherit; text-decoration:none;}
   .alimentador__bajada{top:calc(50% - 1px); left:-32px; width:32px; height:2px; transform-origin:left center; animation-name:energiza-bajada-h;}
   .alimentador__interruptor{left:calc(50% - 7px); top:-6px;}
   .alimentador__tarjeta{flex-direction:row; align-items:center; gap:var(--space-3); padding:var(--space-3) var(--space-4); border-top-width:1px; border-left:3px solid var(--fase, var(--teal-700));}
-  .nav-card__title{font-size:19px;}
 }
 @keyframes energiza-barra{from{transform:scaleX(0);} to{transform:scaleX(1);}}
 @keyframes energiza-barra-v{from{transform:scaleY(0);} to{transform:scaleY(1);}}
@@ -216,7 +209,7 @@ a{color:inherit; text-decoration:none;}
   32%{border-color:var(--border); box-shadow:var(--shadow-card);}
 }
 .semana-card__head{margin-bottom:var(--space-2);}
-.semana-card__titulo{font-family:var(--font-display); font-size:19px; font-weight:600; color:var(--teal-900);}
+.semana-card__titulo{font-size:15px; font-weight:700; color:var(--teal-900);}
 .semana-card__titulo:hover{text-decoration:underline;}
 .semana-card__sub{font-size:12.5px; color:var(--ink-500); margin-top:2px;}
 .semana-list{list-style:none; margin:0; padding:0;}
@@ -278,7 +271,7 @@ b.semana-item__nota{color:var(--ink-900);}
 }
 
 /* ---------- Títulos de sección ---------- */
-.section-title{font-family:var(--font-display); font-weight:600; font-size:23px; line-height:1.15; color:var(--teal-900); margin-bottom:var(--space-3);}
+.section-title{font-weight:800; font-size:20px; line-height:1.2; letter-spacing:-.01em; color:var(--teal-900); margin-bottom:var(--space-3);}
 
 /* Respeta a quien prefiere menos movimiento en pantalla (aplica a todas
    las animaciones/transiciones de esta página) */
