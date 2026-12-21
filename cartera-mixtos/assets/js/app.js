@@ -53,7 +53,7 @@
     window.AppCharts.renderTecnologiaChart("chart-tecnologia", cuentan);
     const prioritarios = window.AppCharts.renderRanking("ranking", cuentan, openDetail);
     window.AppCharts.renderMwCharts("chart-mw-grupo", "chart-mw-tecnologia", cuentan);
-    window.AppCharts.renderTramitesChart("chart-tramites", cuentan);
+    window.AppCharts.renderTramitesChart("chart-tramites", cuentan, "tabla-tramites");
     window.AppCharts.renderEvolucionCharts("chart-evol-avance", "chart-evol-grupos", cuentan);
     els.rankingHint.textContent = `${prioritarios} proyecto${prioritarios === 1 ? "" : "s"}`;
     window.AppUI.renderProjectList("project-list", "list-count", window.AppOrden.ordenar(filtered, orden), openDetail);

@@ -262,57 +262,153 @@
   }
 
   // ------------------------------------------------ estatus de trámites
+  // Estatus de trámites (Central y LT). Colores validados (dataviz): verde,
+  // amarillo, azul y rojo con el significado del Excel, pero con tonos que
+  // se distinguen también con daltonismo; los grises son contexto.
   const ESTATUS_GRAF = [
-    { id: "liberado", nombre: "Liberado", color: "#7fae4f" },
-    { id: "na", nombre: "N/A", color: "#c4d4a8" },
-    { id: "evaluacion", nombre: "En evaluación", color: "#e3c84a" },
-    { id: "actualizacion", nombre: "En actualización", color: "#6f9fd8" },
-    { id: "elaboracion", nombre: "En elaboración", color: "#d96b6b" },
-    { id: "otro", nombre: "Otro (concluida, iniciada, sin estatus)", color: "#c9cfcd" },
+    { id: "liberado", nombre: "Liberado", color: "#008a17", texto: "#ffffff", consulta: ["liberado"] },
+    { id: "evaluacion", nombre: "En evaluación", color: "#f2a600", texto: "#1b332f", consulta: ["evaluacion"] },
+    { id: "actualizacion", nombre: "En actualización", color: "#1b64be", texto: "#ffffff", consulta: ["actualizacion"] },
+    { id: "elaboracion", nombre: "En elaboración", color: "#d23a3b", texto: "#ffffff", consulta: ["elaboracion"] },
+    { id: "distintos", nombre: "Central y LT distintos", color: null, texto: "#1b332f", consulta: null },
+    { id: "otro", nombre: "Otro (concluida, iniciada, sin estatus)", color: "#c9cfcd", texto: "#1b332f", consulta: ["concluida", "iniciada", "sin", "otro"] },
+    { id: "na", nombre: "N/A", color: "#e4e8e6", texto: "#1b332f", consulta: ["na"] },
   ];
-  function categoriaSimple(it) {
-    const c = global.AppConsulta ? global.AppConsulta.categoria(it, "p") : "otro";
-    return ESTATUS_GRAF.some((e) => e.id === c) ? c : "otro";
+  const NOMBRE_EST = Object.fromEntries(ESTATUS_GRAF.map((e) => [e.id, e.nombre]));
+  /** Categoría de la gráfica en un lado ("p" = Central, "lt"). */
+  function catLado(it, lado) {
+    const c = global.AppConsulta ? global.AppConsulta.categoria(it, lado) : "otro";
+    return ESTATUS_GRAF.some((e) => e.id === c && e.consulta) ? c : "otro";
+  }
+  /** Central y LT juntos, como la Consulta: si coinciden, ese estatus; si no, "distintos". */
+  function categoriaAmbos(it) {
+    const c = catLado(it, "p");
+    if (it.compartido) return { cat: c };
+    const l = catLado(it, "lt");
+    return c === l ? { cat: c } : { cat: "distintos", par: `Central ${NOMBRE_EST[c]} / LT ${NOMBRE_EST[l]}` };
+  }
+  /** Rayado diagonal para "Central y LT distintos" (no es un estatus: es una mezcla). */
+  function rayado() {
+    const c = document.createElement("canvas");
+    c.width = c.height = 8;
+    const g = c.getContext("2d");
+    g.fillStyle = "#eef1f0";
+    g.fillRect(0, 0, 8, 8);
+    g.strokeStyle = "#7d8a86";
+    g.lineWidth = 1.6;
+    g.beginPath();
+    g.moveTo(-2, 10);
+    g.lineTo(10, -2);
+    g.moveTo(-2, 2);
+    g.lineTo(2, -2);
+    g.moveTo(6, 10);
+    g.lineTo(10, 6);
+    g.stroke();
+    return g.createPattern(c, "repeat");
   }
 
-  function renderTramitesChart(canvasId, projects) {
+  /** Conteo por trámite: { id: n } por estatus y, para "distintos", sus combinaciones. */
+  function conteoTramites(projects) {
+    const T = global.AppTramites.TRAMITES;
+    return T.map((t) => {
+      const c = Object.fromEntries(ESTATUS_GRAF.map((e) => [e.id, 0]));
+      const pares = {};
+      projects.forEach((p) => {
+        const it = p.tramites && p.tramites.find((x) => x.id === t.id);
+        if (!it) return;
+        const r = categoriaAmbos(it);
+        c[r.cat]++;
+        if (r.par) pares[r.par] = (pares[r.par] || 0) + 1;
+      });
+      return { tramite: t, c, pares: Object.entries(pares).sort((a, b) => b[1] - a[1]) };
+    });
+  }
+
+  /** Tabla con los mismos números (para leer sin la gráfica). */
+  function tablaTramites(contenedorId, filas, usados) {
+    const el = document.getElementById(contenedorId);
+    if (!el) return;
+    el.innerHTML = `
+      <table class="chart-tabla__t">
+        <thead><tr><th scope="col">Trámite</th>${usados.map((e) => `<th scope="col">${e.nombre}</th>`).join("")}</tr></thead>
+        <tbody>${filas
+          .map((f) => `<tr><th scope="row">${f.tramite.nombre}</th>${usados.map((e) => `<td>${f.c[e.id] || "·"}</td>`).join("")}</tr>`)
+          .join("")}</tbody>
+      </table>`;
+  }
+
+  function renderTramitesChart(canvasId, projects, tablaId) {
     const ctx = document.getElementById(canvasId);
     if (!ctx || !global.AppTramites) return;
     destroy(canvasId);
-    const T = global.AppTramites.TRAMITES;
-    const conteo = T.map((t) => {
-      const c = Object.fromEntries(ESTATUS_GRAF.map((e) => [e.id, 0]));
-      projects.forEach((p) => {
-        const it = p.tramites && p.tramites.find((x) => x.id === t.id);
-        if (it) c[categoriaSimple(it)]++;
-      });
-      return c;
-    });
-    const usados = ESTATUS_GRAF.filter((e) => conteo.some((c) => c[e.id]));
-    describir(ctx, "Estatus de los trámites en la central", T.map((t, i) => `${t.nombre}: ${usados.map((e) => `${e.nombre} ${conteo[i][e.id]}`).join(", ")}`));
+    const filas = conteoTramites(projects);
+    const usados = ESTATUS_GRAF.filter((e) => filas.some((f) => f.c[e.id]));
+    const patron = rayado();
+    describir(
+      ctx,
+      "Estatus de los trámites en Central y LT",
+      filas.map((f) => `${f.tramite.nombre}: ${usados.map((e) => `${e.nombre} ${f.c[e.id]}`).join(", ")}`)
+    );
+    if (tablaId) tablaTramites(tablaId, filas, usados);
     instances[canvasId] = new Chart(ctx, {
       type: "bar",
       data: {
-        labels: T.map((t) => t.nombre),
-        datasets: usados.map((e) => ({ label: e.nombre, data: conteo.map((c) => c[e.id]), backgroundColor: e.color, stack: "t", barThickness: 18, estatus: e.id })),
+        labels: filas.map((f) => f.tramite.nombre),
+        datasets: usados.map((e) => ({
+          label: e.nombre,
+          data: filas.map((f) => f.c[e.id]),
+          backgroundColor: e.color || patron,
+          borderColor: "#ffffff",
+          borderWidth: { left: 1, right: 1 },
+          borderSkipped: false,
+          borderRadius: 3,
+          stack: "t",
+          barThickness: 20,
+          estatus: e.id,
+          texto: e.texto,
+        })),
       },
       options: {
         indexAxis: "y",
         maintainAspectRatio: false,
         onClick: (ev, els) => {
           if (!els.length || !global.AppConsulta || !global.AppConsulta.abrirCon) return;
-          const est = usados[els[0].datasetIndex].id;
-          if (est === "otro") return;
-          global.AppConsulta.abrirCon({ t: [T[els[0].index].id], a: "central", e: [est] });
+          const e = usados[els[0].datasetIndex];
+          if (!e.consulta) return; // "distintos" no es un estatus: ver el detalle en la ayuda
+          global.AppConsulta.abrirCon({ t: [filas[els[0].index].tramite.id], e: e.consulta });
         },
-        onHover: (e, els) => (e.native.target.style.cursor = els.length && global.AppConsulta ? "pointer" : "default"),
+        onHover: (e, els) => {
+          const ok = els.length && global.AppConsulta && usados[els[0].datasetIndex].consulta;
+          e.native.target.style.cursor = ok ? "pointer" : "default";
+        },
         plugins: {
           legend: { display: true, position: "bottom", labels: { boxWidth: 12, font: { size: 11 } } },
-          tooltip: { callbacks: { label: (item) => `${item.dataset.label}: ${proyectos(item.raw)}` } },
-          datalabels: { color: "#1d2a27", font: { weight: "700", size: 10.5 }, formatter: (v) => (v >= 2 ? v : "") },
+          tooltip: {
+            callbacks: {
+              title: (items) => items[0].label,
+              label: (item) => `${item.dataset.label}: ${proyectos(item.raw)}`,
+              afterLabel: (item) => (item.dataset.estatus === "distintos" ? filas[item.dataIndex].pares.map(([par, n]) => `${par}: ${n}`) : ""),
+              footer: (items) => (items[0].dataset.estatus === "distintos" ? "" : "Toca para verlos en la Consulta"),
+            },
+          },
+          datalabels: {
+            // Solo si cabe: 2 o más y el tramo tiene ancho suficiente para la cifra.
+            display: (c) => {
+              const v = c.dataset.data[c.dataIndex];
+              const x = c.chart.scales.x;
+              return v >= 2 && (!x || x.getPixelForValue(v) - x.getPixelForValue(0) >= 20);
+            },
+            color: (c) => c.dataset.texto,
+            // Sobre el rayado, la cifra va en una pastilla blanca para leerse.
+            backgroundColor: (c) => (c.dataset.estatus === "distintos" ? "#ffffff" : null),
+            borderRadius: 3,
+            padding: { top: 1, bottom: 1, left: 4, right: 4 },
+            font: { weight: "700", size: 10.5 },
+            formatter: (v) => v,
+          },
         },
         scales: {
-          x: { stacked: true, beginAtZero: true, grid: { color: "#eef1f0" }, ticks: { precision: 0 } },
+          x: { stacked: true, beginAtZero: true, max: projects.length || undefined, grid: { color: "#eef1f0" }, ticks: { precision: 0 } },
           y: { stacked: true, grid: { display: false }, ticks: { font: { size: 11 } } },
         },
       },

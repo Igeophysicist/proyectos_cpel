@@ -483,3 +483,39 @@ test("2da ronda: sus tarjetas se ven, pero no cuentan en indicadores, gráficas 
   await page.locator("#consulta-btn").click();
   await expect(page.locator("#cq-total")).toContainText(`de ${cuentan} proyectos`);
 });
+
+test("Resumen: estatus de trámites en Central y LT cuenta como la Consulta, con tabla y tramo de distintos", async ({ page }) => {
+  await page.goto("/cartera-mixtos/?tab=resumen");
+  await cargado(page);
+  await expect(page.locator("#chart-tramites")).toHaveAttribute("aria-label", /Central y LT/);
+  // Tabla con los mismos números: una fila por trámite.
+  await page.locator(".chart-tabla summary").click();
+  const filas = page.locator("#tabla-tramites tbody tr");
+  await expect(filas).toHaveCount(10);
+  const encabezados = await page.locator("#tabla-tramites thead th").allTextContents();
+  expect(encabezados).toContain("Central y LT distintos");
+  const colLib = encabezados.indexOf("Liberado");
+  const mia = filas.filter({ hasText: "MIA – DTU" });
+  const libMia = Number((await mia.locator("th, td").nth(colLib).textContent()).trim());
+  // Tocar el tramo "Liberado" de MIA abre la Consulta (Central y LT) con el mismo número.
+  await page.locator("#chart-tramites").scrollIntoViewIfNeeded();
+  await page.waitForFunction(() => {
+    const ch = window.Chart && Chart.getChart("chart-tramites");
+    const el = ch && ch.getDatasetMeta(0).data[0];
+    return el && Number.isFinite(el.x) && el.width > 0 && !ch.animating;
+  });
+  await page.waitForTimeout(600); // termina la animación de entrada
+  const pos = await page.evaluate(() => {
+    const ch = Chart.getChart("chart-tramites");
+    const ds = ch.data.datasets.findIndex((d) => d.estatus === "liberado");
+    const el = ch.getDatasetMeta(ds).data[ch.data.labels.indexOf("MIA – DTU")];
+    return { x: el.base + 3, y: el.y };
+  });
+  const box = await page.locator("#chart-tramites").boundingBox();
+  await page.mouse.click(box.x + pos.x, box.y + pos.y);
+  const panel = page.locator("#consulta.is-open");
+  await expect(panel).toBeVisible();
+  await expect(panel.locator("#cq-total b")).toHaveText(String(libMia));
+  await expect(page).toHaveURL(/cq=mia&cqe=liberado/);
+  await expect(page).not.toHaveURL(/cqa=/);
+});
