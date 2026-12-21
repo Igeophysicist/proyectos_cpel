@@ -92,7 +92,7 @@
       .join("");
     return `
       <div class="semana-card__head">
-        <a class="semana-card__titulo" href="${MIXTOS}">Mixtos</a>
+        <h3 class="semana-card__h"><a class="semana-card__titulo" href="${MIXTOS}">Mixtos</a></h3>
         <div class="semana-card__sub">${sub}</div>
       </div>
       <ol class="semana-entradas">${entradas}</ol>`;
@@ -111,9 +111,10 @@
     const sub = `Corte del ${corte}` + (r.desde ? ` · cambio vs. ${fCorta(r.desde)}` : "");
     return `
       <div class="semana-card__head">
-        <a class="semana-card__titulo" href="${base}">${titulo}</a>
+        <h3 class="semana-card__h"><a class="semana-card__titulo" href="${base}">${titulo}</a></h3>
         <div class="semana-card__sub">${sub}</div>
       </div>
+      <div class="semana-tabla__wrap" tabindex="0" role="region" aria-label="${titulo}: avance por proyecto">
       <table class="semana-tabla">
         <thead><tr><th scope="col">Proyecto</th><th scope="col">Real</th><th scope="col">Prog.</th>${r.desde ? '<th scope="col">Cambio</th>' : ""}</tr></thead>
         <tbody>${r.filas
@@ -129,7 +130,8 @@
           </tr>`
           )
           .join("")}</tbody>
-      </table>`;
+      </table>
+      </div>`;
   }
 
   function pintar(id, html) {

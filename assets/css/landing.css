@@ -15,7 +15,9 @@ body{
   font-family:var(--font);
   -webkit-font-smoothing:antialiased;
 }
-h1,h2,p{margin:0;}
+h1,h2,h3,p{margin:0;}
+/* Al navegar con teclado, lo enfocado no queda debajo de la barra fija. */
+html:has(.cdmx){scroll-padding-top:calc(var(--topbar-h) + 12px);}
 a{color:inherit; text-decoration:none;}
 
 /* Fija arriba, como en las demás páginas: en el iPhone, con la app instalada,
@@ -37,6 +39,7 @@ a{color:inherit; text-decoration:none;}
 }
 .topbar__logout{
   margin-left:auto; font-size:13px; font-weight:700; color:var(--ink-on-dark);
+  display:inline-flex; align-items:center; min-height:40px;
   padding:6px 12px; border:1px solid rgba(238,243,241,.35); border-radius:var(--radius-s);
 }
 .topbar__logout:hover{background:rgba(238,243,241,.12);}
@@ -54,7 +57,7 @@ a{color:inherit; text-decoration:none;}
 .cdmx__clima{display:inline-flex; align-items:center; gap:4px; font-size:13px; font-weight:600;}
 .cdmx__clima svg{color:#e3c07a; flex:none;}
 .cdmx__desc{font-weight:500; color:rgba(238,243,241,.85);}
-.cdmx__fila--sub{font-size:11.5px; color:rgba(238,243,241,.85); text-transform:capitalize;}
+.cdmx__fila--sub{font-size:12px; color:rgba(238,243,241,.85); text-transform:capitalize;}
 .cdmx__lugar{font-weight:700; letter-spacing:.04em; color:#e3c07a; text-transform:none;}
 @media (max-width:560px){
   .cdmx__desc{display:none;}
@@ -72,6 +75,16 @@ a{color:inherit; text-decoration:none;}
 @media (max-width:340px){
   .topbar .brand-strip_t{display:none;}
   .topbar__title{border-left:0; padding-left:0;}
+}
+/* Texto muy grande (zoom): la hora y el clima bajan a una segunda línea en
+   vez de salirse de la pantalla. Solo en el portal (tiene .cdmx). */
+@media (max-width:300px){
+  .topbar:has(.cdmx){height:auto; min-height:var(--topbar-h); flex-wrap:wrap; row-gap:2px; padding-top:6px; padding-bottom:6px;}
+  .topbar:has(.cdmx) .cdmx{order:3; width:100%; margin-left:0; align-items:flex-start;}
+  .topbar:has(.cdmx) .topbar__logout{margin-left:auto;}
+  .nav-card{flex-direction:column; align-items:flex-start; gap:var(--space-3);}
+  .nav-card__arrow{display:none;}
+  .nav-card__title{overflow-wrap:anywhere;}
 }
 
 .main{max-width:760px; margin:0 auto; padding:var(--space-5) var(--space-4) var(--space-6);}
@@ -100,7 +113,7 @@ a{color:inherit; text-decoration:none;}
 }
 .nav-card__body{flex:1; min-width:0;}
 .nav-card__title{font-size:15px; font-weight:700; color:var(--teal-900);}
-.nav-card__desc{font-size:12.5px; color:var(--ink-500); margin-top:2px;}
+.nav-card__desc{font-size:13px; line-height:1.4; color:var(--ink-700); margin-top:2px;}
 .nav-card__arrow{flex:none; color:var(--ink-500);}
 /* Íconos de acceso con los colores del logo CPEL: Mixtos (sol y viento)
    en naranja solar, Cartera (presa vista de frente) en azul. */
@@ -117,7 +130,7 @@ a{color:inherit; text-decoration:none;}
   background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-l);
   padding:var(--space-4); box-shadow:var(--shadow-card);
   position:relative; overflow:hidden;
-  animation:semana-brillo-borde 5s ease-in-out infinite;
+  animation:semana-brillo-borde 2.4s ease-in-out 2;
 }
 /* Destello: una franja dorada clara cruza la tarjeta cada 5 s, y el borde
    se ilumina en dorado al mismo tiempo. No tapa los clics (pointer-events)
@@ -126,33 +139,35 @@ a{color:inherit; text-decoration:none;}
   content:""; position:absolute; inset:0; pointer-events:none;
   background:linear-gradient(105deg, transparent 30%, rgba(214,166,64,.22) 45%, rgba(255,240,200,.55) 50%, rgba(214,166,64,.22) 55%, transparent 70%);
   transform:translateX(-120%);
-  animation:semana-destello 5s ease-in-out infinite;
+  animation:semana-destello 2.4s ease-in-out 2;
 }
-#semanaCartera.semana-card, #semanaCartera.semana-card::after{animation-delay:.6s;}
-#semanaAnteproyectos.semana-card, #semanaAnteproyectos.semana-card::after{animation-delay:1.2s;}
+#semanaCartera.semana-card, #semanaCartera.semana-card::after{animation-delay:.2s;}
+#semanaAnteproyectos.semana-card, #semanaAnteproyectos.semana-card::after{animation-delay:.4s;}
 @keyframes semana-destello{
   0%{transform:translateX(-120%);}
-  28%, 100%{transform:translateX(120%);}
+  45%, 100%{transform:translateX(120%);}
 }
 @keyframes semana-brillo-borde{
   0%, 100%{border-color:var(--border); box-shadow:var(--shadow-card);}
-  14%{border-color:var(--gold-500); box-shadow:0 0 0 3px rgba(182,137,58,.18), var(--shadow-card);}
-  32%{border-color:var(--border); box-shadow:var(--shadow-card);}
+  22%{border-color:var(--gold-500); box-shadow:0 0 0 3px rgba(182,137,58,.18), var(--shadow-card);}
+  50%{border-color:var(--border); box-shadow:var(--shadow-card);}
 }
 .semana-card__head{margin-bottom:var(--space-2);}
-.semana-card__titulo{font-size:15px; font-weight:700; color:var(--teal-900);}
+.semana-card__h{font-size:inherit; font-weight:inherit;}
+.semana-card__titulo{display:inline-block; padding:8px 0; margin:-8px 0; font-size:15px; font-weight:700; color:var(--teal-900);}
 .semana-card__titulo:hover{text-decoration:underline;}
 .semana-card__sub{font-size:12.5px; color:var(--ink-500); margin-top:2px;}
 .semana-list{list-style:none; margin:0; padding:0;}
 .semana-entradas{list-style:none; margin:0; padding:0;}
 .semana-entrada + .semana-entrada{margin-top:var(--space-3);}
 .semana-entrada__fecha{
-  font-size:11px; font-weight:700; color:var(--gold-700); text-transform:uppercase; letter-spacing:.3px;
+  font-size:12px; font-weight:700; color:var(--gold-700);
   padding:var(--space-2) 0 4px; border-top:1px solid var(--border);
 }
 .semana-entrada__fecha + .semana-list > .semana-item:first-child{border-top:0; padding-top:4px;}
 .semana-item{padding:var(--space-3) 0; border-top:1px solid var(--border);}
-.semana-item__nombre{font-size:13.5px; font-weight:700; color:var(--teal-800);}
+/* Zona táctil más alta que el texto (≈ 36 px), sin mover el diseño. */
+.semana-item__nombre{display:inline-block; padding:10px 0; margin:-10px 0; font-size:13.5px; font-weight:700; color:var(--teal-800);}
 .semana-item__nombre:hover{text-decoration:underline;}
 .semana-item__linea{font-size:13px; color:var(--ink-700); margin-top:3px; display:flex; flex-wrap:wrap; align-items:center; gap:4px 6px;}
 .semana-item__nota{font-size:12px; color:var(--ink-500);}
@@ -166,10 +181,13 @@ b.semana-item__nota{color:var(--ink-900);}
 .semana-grupo--b{background:var(--status-b-bg); color:var(--status-b-ink);}
 .semana-grupo--c{background:var(--status-c-bg); color:var(--status-c);}
 
-/* Cartera: tabla compacta, una fila por proyecto */
+/* Cartera: tabla compacta, una fila por proyecto. Si en una pantalla muy
+   angosta no cabe, se desliza dentro de la tarjeta (no se recorta). */
+.semana-tabla__wrap{overflow-x:auto; -webkit-overflow-scrolling:touch;}
+.semana-tabla__wrap:focus-visible{outline:2px solid var(--gold-500); outline-offset:2px; border-radius:4px;}
 .semana-tabla{width:100%; border-collapse:collapse; font-size:12.5px; font-variant-numeric:tabular-nums;}
 .semana-tabla th{
-  font-size:11px; font-weight:700; color:var(--ink-500); text-align:right;
+  font-size:12px; font-weight:700; color:var(--ink-500); text-align:right;
   padding:0 0 6px 8px; border-bottom:1px solid var(--border); white-space:nowrap;
 }
 .semana-tabla th:first-child, .semana-tabla td:first-child{text-align:left; padding-left:0;}
@@ -185,20 +203,25 @@ b.semana-item__nota{color:var(--ink-900);}
 .nivel-3{--nivel:var(--nivel-3); --nivel-bg:var(--nivel-3-bg);}
 .nivel-4{--nivel:var(--nivel-4); --nivel-bg:var(--nivel-4-bg);}
 .nivel-5{--nivel:var(--nivel-5); --nivel-bg:var(--nivel-5-bg);}
-.semana-nivel{display:flex; align-items:center; gap:5px; width:max-content; margin-top:3px; padding:1px 8px; border-radius:999px; background:var(--nivel-bg, var(--teal-100)); color:var(--nivel, var(--teal-800)); font-size:11px; font-weight:700;}
-.semana-nivel::before{content:""; width:6px; height:6px; border-radius:50%; background:currentColor;}
+.semana-nivel{display:flex; align-items:center; gap:5px; width:fit-content; max-width:100%; white-space:nowrap; margin-top:3px; padding:1px 8px; border-radius:999px; background:var(--nivel-bg, var(--teal-100)); color:var(--nivel, var(--teal-800)); font-size:12px; font-weight:700;}
+.semana-nivel::before{content:""; flex:none; width:6px; height:6px; border-radius:50%; background:currentColor;}
 /* Mixtos: primeros cambios y "Ver más" (shared/plegable.js) */
 .semana-entradas.plegable.is-plegado{
   max-height:300px; overflow:hidden;
   -webkit-mask-image:linear-gradient(#000 75%, transparent); mask-image:linear-gradient(#000 75%, transparent);
 }
 .semana-card .plegable__btn{
-  display:inline-flex; margin-top:4px; padding:4px 0; border:0; background:none; cursor:pointer;
+  display:inline-flex; align-items:center; min-height:44px; margin-top:0; padding:0 8px 0 0; border:0; background:none; cursor:pointer;
   font:inherit; font-size:12.5px; font-weight:700; color:var(--teal-800);
 }
 .semana-card .plegable__btn:focus-visible{outline:2px solid var(--gold-500); outline-offset:2px; border-radius:4px;}
 @media (max-width:420px){
   .semana-card{padding:var(--space-3);}
+}
+@media (max-width:360px){
+  .semana-tabla th, .semana-tabla td{padding-left:4px;}
+  .semana-tabla, .semana-tabla .semana-delta{font-size:12px;}
+  .semana-nivel{white-space:normal;}
 }
 
 /* ---------- Títulos de sección ---------- */
@@ -207,7 +230,7 @@ b.semana-item__nota{color:var(--ink-900);}
 .section-title--actualizaciones{
   display:flex; width:fit-content; margin-left:auto; margin-right:auto; align-items:center; gap:6px;
   color:#fff; background:var(--gold-700); border-radius:99px; padding:5px 14px;
-  font-size:12px; letter-spacing:.06em; box-shadow:0 2px 8px rgba(138,106,38,.3);
+  font-size:13px; box-shadow:0 2px 8px rgba(138,106,38,.3);
 }
 
 /* Entrada en cascada de las tarjetas de acceso ("--i" = 0, 1, ...). */
@@ -228,7 +251,7 @@ b.semana-item__nota{color:var(--ink-900);}
 }
 
 .site-footer{
-  text-align:center; font-size:11.5px; color:var(--ink-500);
+  text-align:center; font-size:12px; color:var(--ink-500);
   padding:var(--space-1) var(--space-1) calc(var(--space-1) + env(safe-area-inset-bottom,0px));
 }
 .site-footer__btn:hover .site-footer__text{color:var(--teal-800);}
