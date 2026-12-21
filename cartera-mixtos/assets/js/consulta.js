@@ -1,18 +1,19 @@
 /**
  * consulta.js
- * "Consulta de trámites" de Mixtos I: filtra los proyectos por trámite,
- * dónde aplica (Central, LT, ambos o cualquiera) y estatus, con filtros
- * extra de grupo, prioridad y socio. Muestra cuántos y cuáles cumplen, con
- * el estatus, el avance y la observación de cada trámite; una matriz
- * trámite × estatus (al tocar un número se consulta esa celda), y exporta
- * a PDF (en el visor de la presentación) o a Excel.
+ * "Consulta de trámites" de Mixtos I: filtra los proyectos por trámite y
+ * estatus, con filtros extra de grupo, prioridad y socio. El estatus se
+ * pide en Central y en LT a la vez (los dos deben cumplir). Muestra
+ * cuántos y cuáles cumplen, con el estatus, el avance y la observación de
+ * cada trámite; una matriz trámite × estatus (al tocar un número se
+ * consulta esa celda, en el lado de esa columna), y exporta a PDF (en el
+ * visor de la presentación).
  *
  * Estatus: los del Excel. Un "Liberado" cuya observación dice
  * "condicionado/condicionada" (casi siempre, MISSE condicionada a la
  * Consulta Indígena) cuenta como Liberado; el botón "Solo con condición"
  * deja únicamente esos.
  *
- * La consulta queda en la dirección (?cq=mia&cqa=central&cqe=liberado),
+ * La consulta queda en la dirección (?cq=mia&cqe=liberado),
  * así una liga guardada abre la misma consulta con los datos del día.
  *
  * Se calcula en el navegador con los datos ya publicados: no cambia el
@@ -23,11 +24,6 @@
 (function (global) {
   const T = global.AppTramites;
   const { esc, normalizeText } = global.TextUtils;
-
-  const XLSX_LIB = {
-    src: "../assets/vendor/xlsx@0.20.3/dist/xlsx.core.min.js",
-    integrity: "sha384-mnBT8sXCZGqGzeFvFdidh/dFZnwVtEn9eh9KkYSQXfJtUOzVku17NZodCX362Jw+",
-  };
 
   // Categorías de estatus, en el orden en que se muestran.
   const ESTADOS = [
@@ -42,6 +38,8 @@
     { id: "sin", nombre: "Sin estatus", color: "#ffffff" },
   ];
   const ESTADO = Object.fromEntries(ESTADOS.map((e) => [e.id, e]));
+  // Dónde se pide el estatus. Siempre "ambos" (Central y LT); "central" y
+  // "lt" solo al consultar una celda de la matriz o la gráfica del Resumen.
   const LADOS = [
     { id: "central", nombre: "Central" },
     { id: "lt", nombre: "LT" },
@@ -54,7 +52,7 @@
     { id: "NoP", nombre: "No prioritario" },
   ];
   const GRUPOS = ["A", "B", "C"];
-  const POR_DEFECTO = { t: ["mia"], a: "central", e: ["liberado"], m: "todos", c: false, g: [], p: [], s: "" };
+  const POR_DEFECTO = { t: ["mia"], a: "ambos", e: ["liberado"], m: "todos", c: false, g: [], p: [], s: "" };
 
   // ------------------------------------------------------------- lógica
   const CONDICION = /condicionad[oa]/;
@@ -121,7 +119,7 @@
   }
 
   // ------------------------------------------------------- dirección
-  // La consulta va en la parte "?" de la dirección (cq=mia&cqa=central&cqe=liberado…),
+  // La consulta va en la parte "?" de la dirección (cq=mia&cqe=liberado…),
   // no en "#": así, quien abre la liga sin sesión llega a la misma consulta
   // después de escribir la contraseña (el servidor nunca recibe lo que va
   // después de "#"). url-state.js conserva estos parámetros.
@@ -147,7 +145,7 @@
     CLAVES.forEach((k) => ps.delete(k));
     if (q) {
       ps.set("cq", q.t.join(",") || "todos");
-      ps.set("cqa", q.a);
+      if (q.a !== "ambos") ps.set("cqa", q.a);
       ps.set("cqe", q.e.join(","));
       if (q.m === "alguno") ps.set("cqm", "alguno");
       if (q.c) ps.set("cqc", "1");
@@ -199,7 +197,6 @@
     const todos = proyectos();
     const socios = Array.from(new Set(todos.map((p) => p.socio).filter(Boolean))).sort((a, b) => a.localeCompare(b, "es"));
     $("cq-tramites").innerHTML = T.TRAMITES.map((t) => chip("t", t.id, esc(t.nombre), q.t.includes(t.id))).join("");
-    $("cq-lados").innerHTML = LADOS.map((l) => chip("a", l.id, esc(l.nombre), q.a === l.id)).join("");
     $("cq-modo").hidden = q.t.length < 2;
     $("cq-modo").innerHTML = `<span>Si eliges varios trámites, el proyecto debe cumplir:</span>${chip("m", "todos", "Todos", q.m === "todos")}${chip("m", "alguno", "Al menos uno", q.m === "alguno")}`;
     $("cq-estados").innerHTML = ESTADOS.filter((e) => e.id !== "otro" || conteoEstado("otro"))
@@ -324,69 +321,6 @@
     return out;
   }
 
-  let xlsxPromise = null;
-  function cargarXlsx() {
-    if (global.XLSX) return Promise.resolve(global.XLSX);
-    if (!xlsxPromise) {
-      xlsxPromise = new Promise((resolve, reject) => {
-        const s = document.createElement("script");
-        s.src = XLSX_LIB.src;
-        s.integrity = XLSX_LIB.integrity;
-        s.crossOrigin = "anonymous";
-        s.onload = () => resolve(global.XLSX);
-        s.onerror = () => reject(new Error("No se pudo cargar " + XLSX_LIB.src));
-        document.head.appendChild(s);
-      }).catch((err) => {
-        xlsxPromise = null;
-        throw err;
-      });
-    }
-    return xlsxPromise;
-  }
-
-  async function exportarExcel() {
-    const XLSX = await cargarXlsx();
-    const todos = proyectos();
-    const res = cumple(todos, q);
-    const ids = q.t.length ? q.t : T.TRAMITES.map((t) => t.id);
-    const enc = ["No.", "Proyecto", "Socio", "Grupo", "Trámite", "Estatus Central", "Avance Central", "Observación Central", "Estatus LT", "Avance LT", "Observación LT"];
-    const filas = filasExport(res, ids).map((f) => [f.n, f.proyecto, f.socio, f.grupo, f.tramite, f.estC, f.avC === null ? "" : f.avC / 100, f.obsC, f.estLT, f.avLT === null ? "" : f.avLT / 100, f.obsLT]);
-    const aoa = [
-      ["Consulta de trámites y permisos · Proyectos Mixtos, primera ronda"],
-      [`Datos al ${fechaTexto()}`],
-      [resumenFiltros(q)],
-      [`${res.length} de ${todos.length} proyectos`],
-      [],
-      enc,
-      ...filas,
-    ];
-    const ws = XLSX.utils.aoa_to_sheet(aoa);
-    ws["!cols"] = [5, 34, 20, 7, 22, 20, 10, 60, 20, 10, 60].map((w) => ({ wch: w }));
-    for (let r = 6; r < aoa.length; r++)
-      [6, 9].forEach((c) => {
-        const ref = XLSX.utils.encode_cell({ r, c });
-        if (ws[ref] && typeof ws[ref].v === "number") ws[ref].z = "0.00%";
-      });
-    ws["!autofilter"] = { ref: XLSX.utils.encode_range({ s: { r: 5, c: 0 }, e: { r: Math.max(5, aoa.length - 1), c: enc.length - 1 } }) };
-    // Hoja "Resumen": matriz trámite × estatus (Central / LT).
-    const base = cumple(todos, { ...q, t: [], e: [] });
-    const m = matriz(base);
-    const usados = ESTADOS.filter((e) => m.some((f) => f.p[e.id] || f.lt[e.id]));
-    const aoaM = [
-      ["Proyectos por trámite y estatus"],
-      [`Datos al ${fechaTexto()} · ${base.length} proyectos`],
-      [],
-      ["Trámite", ...usados.flatMap((e) => [`${e.nombre} (Central)`, `${e.nombre} (LT)`])],
-      ...m.map((f) => [f.tramite.nombre, ...usados.flatMap((e) => [f.p[e.id], f.tramite.parque === f.tramite.lt ? "" : f.lt[e.id]])]),
-    ];
-    const wsM = XLSX.utils.aoa_to_sheet(aoaM);
-    wsM["!cols"] = [{ wch: 26 }, ...usados.flatMap(() => [{ wch: 14 }, { wch: 14 }])];
-    const wb = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(wb, ws, "Consulta");
-    XLSX.utils.book_append_sheet(wb, wsM, "Resumen");
-    XLSX.writeFile(wb, nombreArchivo("xlsx"));
-  }
-
   /** PDF horizontal tamaño carta: encabezado, filtros, conteo y tabla. */
   function crearPdf(jsPDF, { logo }) {
     const R = global.AppReporte;
@@ -509,12 +443,11 @@
     });
   }
 
-  async function exportar(tipo, btn) {
+  async function exportar(btn) {
     btn.disabled = true;
     btn.classList.add("is-generando");
     try {
-      if (tipo === "pdf") await exportarPdf();
-      else await exportarExcel();
+      await exportarPdf();
     } catch (err) {
       console.error(err);
       global.alert("No se pudo exportar la consulta. Revisa tu conexión e inténtalo de nuevo.");
@@ -553,11 +486,11 @@
       const c = e.target.closest("[data-cq]");
       if (c) {
         const { cq, id } = c.dataset;
+        q.a = "ambos"; // una celda de la matriz pide un solo lado; al cambiar un filtro vuelven los dos
         if (cq === "t") q.t = alternar(q.t, id);
         else if (cq === "e") q.e = alternar(q.e, id);
         else if (cq === "g") q.g = alternar(q.g, id);
         else if (cq === "p") q.p = alternar(q.p, id);
-        else if (cq === "a") q.a = id;
         else if (cq === "m") q.m = id;
         else if (cq === "c") {
           q.c = !q.c;
@@ -578,7 +511,7 @@
         return actualizar();
       }
       const exp = e.target.closest("[data-cq-exportar]");
-      if (exp) exportar(exp.dataset.cqExportar, exp);
+      if (exp) exportar(exp);
       if (e.target.closest("[data-cq-copiar]")) {
         const url = global.location.href;
         (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject())
