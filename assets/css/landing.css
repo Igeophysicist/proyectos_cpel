@@ -6,7 +6,6 @@
 
 /* Tokens de marca y de estado: base.css (se carga antes que este archivo). */
 
-
 *{box-sizing:border-box;}
 html,body{min-height:100%;}
 body{
@@ -75,108 +74,40 @@ a{color:inherit; text-decoration:none;}
   .topbar__title{border-left:0; padding-left:0;}
 }
 
-.main{max-width:860px; margin:0 auto; padding:var(--space-5) var(--space-4) var(--space-6);}
+.main{max-width:760px; margin:0 auto; padding:var(--space-5) var(--space-4) var(--space-6);}
 
-/* ---------- Portada ---------- */
-.portada{margin-bottom:var(--space-5);}
-.portada__titulo{
-  font-weight:800; font-size:32px; line-height:1.1;
-  letter-spacing:-.02em; color:var(--teal-900);
-}
-.portada__sub{font-size:14px; color:var(--ink-700); margin-top:6px;}
-@media (max-width:560px){ .portada__titulo{font-size:27px;} }
+.hero{position:relative; margin-bottom:var(--space-5); overflow:hidden;}
+.hero__title{position:relative; z-index:1; font-size:20px; font-weight:800; color:var(--teal-900);}
+.hero__subtitle{position:relative; z-index:1; font-size:13.5px; color:var(--ink-500); margin-top:4px;}
 
-/* ---------- Accesos: diagrama unifilar ----------
-   Cada cartera es un alimentador que baja de la barra (dorada). La barra
-   se dibuja por tramos (uno por acceso) para que termine justo en el
-   último alimentador. Al cargar, la barra "se energiza" y luego cada
-   alimentador; al pasar el cursor, su interruptor se cierra (se rellena). */
-.unifilar{
-  --barra:#a77d33; --conductor:var(--teal-700);
-  --alto-bajada:44px;          /* computadora: de la barra a la tarjeta */
-  --x-bajada:38px;             /* centro del ícono de la tarjeta */
-  display:grid; grid-template-columns:repeat(auto-fit, minmax(0, 1fr)); gap:var(--space-4);
-  margin-bottom:var(--space-6);
+
+/* ---------- Accesos (tarjetas de navegación) ---------- */
+.nav-grid{display:flex; flex-direction:column; gap:var(--space-3); margin-bottom:var(--space-6);}
+.nav-card{
+  display:flex; align-items:center; gap:var(--space-4);
+  background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-l);
+  padding:var(--space-4); box-shadow:var(--shadow-card);
+  opacity:0; animation:entrada-in .45s ease-out forwards;
+  animation-delay:calc(var(--i, 0) * .15s);
+  transition:transform .18s ease, box-shadow .18s ease;
 }
-.alimentador{position:relative; display:flex; flex-direction:column; padding-top:var(--alto-bajada); color:inherit;}
-.alimentador:has(.nav-card__icon--mixtos){--fase:#d9690f; --fase-texto:#ad520a;}
-.alimentador:has(.nav-card__icon--mixtos2){--fase:#b83b5e;}
-.alimentador:has(.nav-card__icon--cartera){--fase:#1d55a8;}
-.alimentador:has(.nav-card__icon--anteproyectos){--fase:#1a7a5c;}
-/* Tramo de barra */
-.alimentador::before{
-  content:""; position:absolute; top:0; left:calc(var(--space-4) / -2 - 1px); right:calc(var(--space-4) / -2 - 1px); height:4px;
-  background:var(--barra); transform-origin:left center;
-  animation:energiza-barra .32s linear both; animation-delay:calc(var(--i, 0) * .32s);
-}
-.alimentador:first-child::before{left:0;}
-.alimentador:last-child::before, .alimentador:has(+ template:last-child)::before{right:0;}
-/* Nodo de conexión en la barra */
-.alimentador::after{
-  content:""; position:absolute; top:-3px; left:calc(var(--x-bajada) - 4px); width:10px; height:10px;
-  border-radius:50%; background:var(--barra);
-  animation:aparece .2s ease-out both; animation-delay:calc(var(--i, 0) * .32s + .2s);
-}
-/* Bajada (conductor) con su interruptor */
-.alimentador__bajada{
-  position:absolute; top:4px; left:var(--x-bajada); width:2px; height:calc(var(--alto-bajada) - 4px);
-  background:var(--conductor); transform-origin:top center;
-  animation:energiza-bajada .28s ease-out both; animation-delay:calc(var(--i, 0) * .32s + .25s);
-}
-.alimentador__interruptor{
-  position:absolute; left:-6px; top:calc(50% - 7px); width:14px; height:14px;
-  border:2px solid var(--teal-800); background:var(--bg); border-radius:2px;
-  transition:background-color .2s ease, border-color .2s ease;
-}
-.alimentador__tarjeta{
-  flex:1; display:flex; flex-direction:column; gap:var(--space-3);
-  background:var(--surface); border:1px solid var(--border); border-top:3px solid var(--fase, var(--teal-700));
-  border-radius:6px; padding:var(--space-4); box-shadow:var(--shadow-card);
-  animation:aparece .35s ease-out both; animation-delay:calc(var(--i, 0) * .32s + .45s);
-  transition:box-shadow .18s ease, border-color .18s ease;
-}
-.alimentador:hover .alimentador__tarjeta{box-shadow:0 8px 20px rgba(26,36,34,.13);}
-.alimentador:hover .alimentador__interruptor,
-.alimentador:focus-visible .alimentador__interruptor{background:var(--fase, var(--teal-800)); border-color:var(--fase, var(--teal-800));}
-.alimentador:focus-visible{outline:none;}
-.alimentador:focus-visible .alimentador__tarjeta{outline:2px solid var(--gold-500); outline-offset:2px;}
+.nav-card:hover{transform:translateY(-3px); box-shadow:0 10px 24px rgba(26,36,34,.14);}
+.nav-card:active{transform:translateY(-1px);}
 .nav-card__icon{
   flex:none; width:46px; height:46px; border-radius:var(--radius-m);
   display:flex; align-items:center; justify-content:center;
+  background:var(--teal-100); color:var(--teal-800);
 }
-.nav-card__body{display:flex; flex-direction:column; min-width:0;}
-.nav-card__title{font-weight:700; font-size:17px; line-height:1.25; color:var(--teal-900);}
-.nav-card__desc{font-size:13px; line-height:1.4; color:var(--ink-700); margin-top:3px;}
-.alimentador__dato{
-  font-weight:700; font-size:13px; font-variant-numeric:tabular-nums;
-  color:var(--fase-texto, var(--fase, var(--teal-700))); margin-top:var(--space-2);
-}
-.alimentador__dato:empty{display:none;}
+.nav-card__body{flex:1; min-width:0;}
+.nav-card__title{font-size:15px; font-weight:700; color:var(--teal-900);}
+.nav-card__desc{font-size:12.5px; color:var(--ink-500); margin-top:2px;}
+.nav-card__arrow{flex:none; color:var(--ink-500);}
+/* Íconos de acceso con los colores del logo CPEL: Mixtos (sol y viento)
+   en naranja solar, Cartera (presa vista de frente) en azul. */
 .nav-card__icon--mixtos{background:linear-gradient(150deg, #f7b733, #d9690f); color:#fff; box-shadow:0 3px 10px rgba(217,105,15,.35);}
 .nav-card__icon--mixtos2{background:linear-gradient(150deg, #f08a5d, #b83b5e); color:#fff; box-shadow:0 3px 10px rgba(184,59,94,.35);}
 .nav-card__icon--cartera{background:linear-gradient(150deg, #3fa0e0, #1d55a8); color:#fff; box-shadow:0 3px 10px rgba(29,85,168,.35);}
 .nav-card__icon--anteproyectos{background:linear-gradient(150deg, #4fc49b, #1a7a5c); color:#fff; box-shadow:0 3px 10px rgba(26,122,92,.35);}
-
-/* Celular: la barra corre vertical a la izquierda y cada alimentador sale hacia la derecha. */
-@media (max-width:699px){
-  .unifilar{grid-template-columns:minmax(0, 1fr); gap:var(--space-3); padding-left:36px; --x-bajada:0px;}
-  .alimentador{padding-top:0; flex-direction:row;}
-  .alimentador::before{
-    top:calc(var(--space-3) / -2); bottom:calc(var(--space-3) / -2); left:-36px; right:auto; width:4px; height:auto;
-    transform-origin:center top; animation-name:energiza-barra-v;
-  }
-  .alimentador:first-child::before{top:0; left:-36px;}
-  .alimentador:last-child::before, .alimentador:has(+ template:last-child)::before{bottom:50%;}
-  .alimentador::after{top:calc(50% - 5px); left:-39px;}
-  .alimentador__bajada{top:calc(50% - 1px); left:-32px; width:32px; height:2px; transform-origin:left center; animation-name:energiza-bajada-h;}
-  .alimentador__interruptor{left:calc(50% - 7px); top:-6px;}
-  .alimentador__tarjeta{flex-direction:row; align-items:center; gap:var(--space-3); padding:var(--space-3) var(--space-4); border-top-width:1px; border-left:3px solid var(--fase, var(--teal-700));}
-}
-@keyframes energiza-barra{from{transform:scaleX(0);} to{transform:scaleX(1);}}
-@keyframes energiza-barra-v{from{transform:scaleY(0);} to{transform:scaleY(1);}}
-@keyframes energiza-bajada{from{transform:scaleY(0);} to{transform:scaleY(1);}}
-@keyframes energiza-bajada-h{from{transform:scaleX(0);} to{transform:scaleX(1);}}
-@keyframes aparece{from{opacity:0;} to{opacity:1;}}
 
 /* ---------- Esta semana (semana-portal.js) ---------- */
 .semana{margin-bottom:var(--space-6);}
@@ -271,8 +202,19 @@ b.semana-item__nota{color:var(--ink-900);}
 }
 
 /* ---------- Títulos de sección ---------- */
-.section-title{font-weight:800; font-size:20px; line-height:1.2; letter-spacing:-.01em; color:var(--teal-900); margin-bottom:var(--space-3);}
+.section-title{font-size:13px; font-weight:700; color:var(--ink-700); margin-bottom:var(--space-3); text-align: center;}
+/* "ACTUALIZACIONES": pastilla dorada para que se distinga del resto. */
+.section-title--actualizaciones{
+  display:flex; width:fit-content; margin-left:auto; margin-right:auto; align-items:center; gap:6px;
+  color:#fff; background:var(--gold-700); border-radius:99px; padding:5px 14px;
+  font-size:12px; letter-spacing:.06em; box-shadow:0 2px 8px rgba(138,106,38,.3);
+}
 
+/* Entrada en cascada de las tarjetas de acceso ("--i" = 0, 1, ...). */
+@keyframes entrada-in{
+  from{opacity:0; transform:translateY(10px);}
+  to{opacity:1; transform:translateY(0);}
+}
 /* Respeta a quien prefiere menos movimiento en pantalla (aplica a todas
    las animaciones/transiciones de esta página) */
 @media (prefers-reduced-motion: reduce){
@@ -310,6 +252,11 @@ b.semana-item__nota{color:var(--ink-900);}
 .brand-strip_t__logo--cfe{height:30px;} /* wordmark más "cuadrado", compensa altura óptica */
 .brand-strip_t__dot{width:3px; height:3px; border-radius:50%; background:var(--ink-500); flex:none;}
 
+@media (min-width:700px){
+  .nav-grid{flex-direction:row;}
+  .nav-card{flex:1 1 0; min-width:0; flex-direction:column; align-items:flex-start; text-align:left;}
+  .nav-card__arrow{display:none;}
+}
 
 /* ---------- Panel de Colaboradores (se abre al tocar el footer) ----------
    Los estilos van bajo .sheet--portal porque landing.css también se carga
