@@ -14,7 +14,6 @@ scripts del mismo sitio.
 | `html2canvas@1.4.1` | PDF de la ficha (Cartera CPEL, Anteproyectos) | MIT |
 | `jspdf@2.5.2` | PDF de la ficha | MIT |
 | `pdfjs-dist@3.11.174` | Visor de la presentación de Mixtos | Apache-2.0 |
-| `xlsx@0.20.3` (`dist/xlsx.core.min.js`) | Exportar a Excel la consulta de trámites de Mixtos | Apache-2.0 |
 
 Cada carpeta lleva la versión en el nombre y conserva la estructura del
 paquete (`dist/…`, `build/…`) y su `LICENSE`.
