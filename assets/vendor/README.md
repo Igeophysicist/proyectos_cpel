@@ -14,6 +14,7 @@ scripts del mismo sitio.
 | `html2canvas@1.4.1` | PDF de la ficha (Cartera CPEL, Anteproyectos) | MIT |
 | `jspdf@2.5.2` | PDF de la ficha | MIT |
 | `pdfjs-dist@3.11.174` | Visor de la presentación de Mixtos | Apache-2.0 |
+| `barlow-semi-condensed@5.3.1` | Tipografía de títulos y cifras del portal (`@fontsource`, woff2 latin 500/600/700) | OFL-1.1 |
 
 Cada carpeta lleva la versión en el nombre y conserva la estructura del
 paquete (`dist/…`, `build/…`) y su `LICENSE`.

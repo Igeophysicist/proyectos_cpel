@@ -19,11 +19,14 @@
   const CARTERA = "cartera-cpel/";
   const ANTEPROYECTOS = "cartera-anteproyectos/";
 
-  const getJson = (url) =>
-    fetch(url, { cache: "no-store" }).then((r) => {
-      if (!r.ok) throw new Error(url + ": HTTP " + r.status);
-      return r.json();
-    });
+  // Misma lectura que los accesos (accesos-portal.js): cada archivo se pide una vez.
+  const getJson =
+    window.PortalJson ||
+    ((url) =>
+      fetch(url, { cache: "no-store" }).then((r) => {
+        if (!r.ok) throw new Error(url + ": HTTP " + r.status);
+        return r.json();
+      }));
 
   // Porcentajes y diferencias siempre con 2 decimales (TextUtils.formatPct / formatPts).
   const fmtPct = window.TextUtils.formatPct;

@@ -86,3 +86,20 @@ test("colaboradores se abren desde el pie de página", async ({ page }) => {
   await page.keyboard.press("Escape");
   await expect(page.locator("#sheetColaboradores")).toBeHidden();
 });
+
+test("accesos: diagrama unifilar con cuántos proyectos tiene cada cartera y sin desplazamiento horizontal", async ({ page }) => {
+  const d = datos();
+  await page.goto("/");
+  const accesos = page.locator(".unifilar .alimentador");
+  await expect(accesos).toHaveCount(3);
+  // cada acceso tiene su bajada con interruptor
+  await expect(page.locator(".unifilar .alimentador__interruptor")).toHaveCount(3);
+  const segunda = /\(\s*2\s*DA\.?\s+RONDA\s*\)/i;
+  const mixtos = d.mixtos.filter((r) => !segunda.test(r.nombre)).length;
+  await expect(page.locator('[data-dato="mixtos"]')).toContainText(`${mixtos} proyectos, datos al `);
+  await expect(page.locator('[data-dato="cartera"]')).toContainText(`${d.cartera.length} proyectos, datos al `);
+  await expect(page.locator('[data-dato="anteproyectos"]')).toContainText(`${d.anteproyectos.length} anteproyectos`);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await accesos.filter({ hasText: "Cartera CPEL" }).click();
+  await expect(page).toHaveURL(/\/cartera-cpel\//);
+});
