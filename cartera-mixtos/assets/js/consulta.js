@@ -4,9 +4,7 @@
  * estatus, con filtros extra de grupo, prioridad y socio. El estatus se
  * pide en Central y en LT a la vez (los dos deben cumplir). Muestra
  * cuántos y cuáles cumplen, con el estatus, el avance y la observación de
- * cada trámite; una matriz trámite × estatus (al tocar un número se
- * consulta esa celda, en el lado de esa columna), y exporta a PDF (en el
- * visor de la presentación).
+ * cada trámite, y los descarga en PDF (en el visor de la presentación).
  *
  * Estatus: los del Excel. Un "Liberado" cuya observación dice
  * "condicionado/condicionada" (casi siempre, MISSE condicionada a la
@@ -19,7 +17,7 @@
  * Se calcula en el navegador con los datos ya publicados: no cambia el
  * Excel y funciona igual en Cloudflare y en GitHub Pages.
  *
- * Expone: window.AppConsulta { init, categoria, cumple, matriz, ESTADOS, … }
+ * Expone: window.AppConsulta { init, abrirCon, categoria, cumple, ESTADOS, … }
  */
 (function (global) {
   const T = global.AppTramites;
@@ -39,7 +37,7 @@
   ];
   const ESTADO = Object.fromEntries(ESTADOS.map((e) => [e.id, e]));
   // Dónde se pide el estatus. Siempre "ambos" (Central y LT); "central" y
-  // "lt" solo al consultar una celda de la matriz o la gráfica del Resumen.
+  // "lt" solo al llegar desde la gráfica de estatus del Resumen (Central).
   const LADOS = [
     { id: "central", nombre: "Central" },
     { id: "lt", nombre: "LT" },
@@ -97,24 +95,6 @@
       const items = q.t.map((id) => p.tramites.find((x) => x.id === id)).filter(Boolean);
       const r = items.map((it) => cumpleTramite(it, q.a, q.e, q.c));
       return q.m === "alguno" ? r.some(Boolean) : r.every(Boolean);
-    });
-  }
-
-  /** Conteo trámite × estatus (proyectos), para Central y LT. */
-  function matriz(proyectos) {
-    return T.TRAMITES.map((t) => {
-      const fila = { tramite: t, p: {}, lt: {} };
-      ESTADOS.forEach((e) => {
-        fila.p[e.id] = 0;
-        fila.lt[e.id] = 0;
-      });
-      proyectos.forEach((pr) => {
-        const it = pr.tramites && pr.tramites.find((x) => x.id === t.id);
-        if (!it) return;
-        fila.p[categoria(it, "p")]++;
-        fila.lt[categoria(it, "lt")]++;
-      });
-      return fila;
     });
   }
 
@@ -249,34 +229,6 @@
           })
           .join("")
       : `<li class="cq-vacio">Ningún proyecto cumple esta consulta.</li>`;
-    pintarMatriz();
-  }
-
-  function pintarMatriz() {
-    const base = cumple(proyectos(), { ...q, t: [], e: [] }); // solo grupo/prioridad/socio
-    const m = matriz(base);
-    const usados = ESTADOS.filter((e) => m.some((f) => f.p[e.id] || f.lt[e.id]));
-    const celda = (f, e, l) => {
-      const n = f[l][e.id];
-      return n ? `<button type="button" class="cq-num" data-cq-celda="${f.tramite.id}|${e.id}|${l === "p" ? "central" : "lt"}">${n}</button>` : `<span class="cq-cero">·</span>`;
-    };
-    $("cq-matriz").innerHTML = `
-      <table class="cq-tabla">
-        <thead>
-          <tr><th rowspan="2">Trámite</th>${usados.map((e) => `<th colspan="2"><i style="background:${e.color}"></i>${esc(e.nombre)}</th>`).join("")}</tr>
-          <tr>${usados.map(() => `<th class="cq-sub">C</th><th class="cq-sub">LT</th>`).join("")}</tr>
-        </thead>
-        <tbody>
-          ${m
-            .map(
-              (f) => `<tr><th>${esc(f.tramite.nombre)}</th>${usados
-                .map((e) => (f.tramite.parque === f.tramite.lt ? `<td colspan="2">${celda(f, e, "p")}</td>` : `<td>${celda(f, e, "p")}</td><td>${celda(f, e, "lt")}</td>`))
-                .join("")}</tr>`
-            )
-            .join("")}
-        </tbody>
-      </table>
-      <p class="cq-nota">${base.length} proyectos (sin los de 2da ronda)${base.length !== proyectos().length ? " (con los filtros de grupo, prioridad o socio)" : ""}. C = Central. Toca un número para ver esos proyectos.</p>`;
   }
 
   function actualizar() {
@@ -486,7 +438,7 @@
       const c = e.target.closest("[data-cq]");
       if (c) {
         const { cq, id } = c.dataset;
-        q.a = "ambos"; // una celda de la matriz pide un solo lado; al cambiar un filtro vuelven los dos
+        q.a = "ambos"; // desde la gráfica del Resumen llega un solo lado; al cambiar un filtro vuelven los dos
         if (cq === "t") q.t = alternar(q.t, id);
         else if (cq === "e") q.e = alternar(q.e, id);
         else if (cq === "g") q.g = alternar(q.g, id);
@@ -498,31 +450,12 @@
         }
         return actualizar();
       }
-      const celda = e.target.closest("[data-cq-celda]");
-      if (celda) {
-        const [t, est, lado] = celda.dataset.cqCelda.split("|");
-        q = { ...q, t: [t], e: [est], a: lado };
-        actualizar();
-        $("cq-resultado").scrollIntoView({ behavior: "smooth", block: "start" });
-        return;
-      }
       if (e.target.closest("[data-cq-limpiar]")) {
         q = { ...POR_DEFECTO, t: [], e: [] };
         return actualizar();
       }
       const exp = e.target.closest("[data-cq-exportar]");
       if (exp) exportar(exp);
-      if (e.target.closest("[data-cq-copiar]")) {
-        const url = global.location.href;
-        (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject())
-          .then(() => {
-            const b = e.target.closest("[data-cq-copiar]");
-            const antes = b.textContent;
-            b.textContent = "Liga copiada";
-            setTimeout(() => (b.textContent = antes), 1600);
-          })
-          .catch(() => global.prompt("Copia la liga de esta consulta:", url));
-      }
     });
     $("cq-socio").addEventListener("change", (e) => {
       q.s = e.target.value;
@@ -538,5 +471,5 @@
     abrir();
   }
 
-  global.AppConsulta = { init, abrirCon, categoria, cumple, matriz, ESTADOS, resumenFiltros, leerUrl, CLAVES };
+  global.AppConsulta = { init, abrirCon, categoria, cumple, ESTADOS, resumenFiltros, leerUrl, CLAVES };
 })(window);

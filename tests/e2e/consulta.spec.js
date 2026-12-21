@@ -6,7 +6,7 @@ const sinAcento = (t) => String(t ?? "").normalize("NFD").replace(/[̀-ͯ]/g, ""
 /** Proyectos con el trámite liberado (con o sin condición) en la columna dada, contados desde el JSON. */
 const liberados = (col) => datos().mixtos.filter((r) => /^liberad[oa]$/.test(sinAcento(r[`${col}_ESTATUS`]).trim()));
 
-test("Consulta: MIA liberada en Central y LT, con liga compartible y matriz", async ({ page }) => {
+test("Consulta: MIA liberada en Central y LT, con liga compartible", async ({ page }) => {
   await page.goto("/cartera-mixtos/");
   await cargado(page);
   await page.locator("#consulta-btn").click();
@@ -27,14 +27,9 @@ test("Consulta: MIA liberada en Central y LT, con liga compartible y matriz", as
   const c = new Set(liberados("S_MISSE_C").map((r) => r.nombre));
   const ambos = liberados("S_MISSE_LT").filter((r) => c.has(r.nombre));
   await expect(panel.locator("#cq-total b")).toHaveText(String(ambos.length));
-  // Al tocar un número de la matriz se consulta esa celda (solo el lado de su columna).
-  const esperado = liberados("A_MIA_P");
-  await panel.locator('[data-cq-celda="mia|liberado|central"]').click();
-  await expect(panel.locator("#cq-total b")).toHaveText(String(esperado.length));
-  await expect(page).toHaveURL(/cq=mia&cqa=central&cqe=liberado/);
-  // Al cambiar un filtro, vuelve a pedirse en Central y LT.
-  await panel.locator('[data-cq="e"][data-id="na"]').click();
-  await expect(page).not.toHaveURL(/cqa=/);
+  // Sin matriz ni "Copiar liga"; el botón dice "Descargar PDF".
+  await expect(panel.locator("#cq-matriz, [data-cq-celda], [data-cq-copiar]")).toHaveCount(0);
+  await expect(panel.locator("[data-cq-exportar]")).toHaveText("Descargar PDF");
 });
 
 test("Consulta: la liga abre la misma consulta; liberados con condición cuentan como Liberado y tienen su botón; solo PDF", async ({ page }) => {
@@ -54,7 +49,7 @@ test("Consulta: la liga abre la misma consulta; liberados con condición cuentan
   expect(todos.length).toBeGreaterThan(cond.length);
   // Se exporta solo a PDF.
   await expect(panel.locator("[data-cq-exportar]")).toHaveCount(1);
-  await expect(panel.locator("[data-cq-exportar]")).toHaveText("PDF");
+  await expect(panel.locator("[data-cq-exportar]")).toHaveText("Descargar PDF");
   // Al cerrar, la dirección deja de tener la consulta.
   await panel.locator(".detail__close").click();
   await expect(page).not.toHaveURL(/cq=/);
