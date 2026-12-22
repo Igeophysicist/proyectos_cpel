@@ -485,6 +485,8 @@ test("2da ronda: sus tarjetas se ven, pero no cuentan en indicadores, gráficas 
   // Se ven en la lista…
   await expect(page.locator("#project-list .pcard")).toHaveCount(mixtos.length);
   await expect(page.locator("#list-count")).toHaveText(`${cuentan} proyectos + ${ronda2.length} de 2da ronda (no cuentan)`);
+  // Ese conteo es solo para lectores de pantalla: no ocupa lugar junto a "Ordenar por".
+  expect((await page.locator("#list-count").boundingBox()).width).toBeLessThanOrEqual(1);
   // …pero no cuentan.
   await expect(page.locator(".kpi").first().locator(".kpi__value")).toHaveText(String(cuentan));
   await expect(page.locator("#chart-mw-total")).toContainText(`en ${cuentan} proyectos`);
