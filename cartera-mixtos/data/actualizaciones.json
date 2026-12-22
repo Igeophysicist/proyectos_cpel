@@ -2021,6 +2021,180 @@
           }
         }
       ]
+    },
+    {
+      "excel": "2026-12-21T18:00:00.000Z",
+      "fecha": "2026-12-21",
+      "cambios": [
+        {
+          "slug": "viento-de-bella-union",
+          "nombre": "VIENTO DE BELLA UNIÓN",
+          "antes": {
+            "parque": 81,
+            "grupo": "B"
+          },
+          "ahora": {
+            "parque": 84,
+            "grupo": "B"
+          }
+        },
+        {
+          "slug": "concepcion-mendizabal-mendoza-fase-i",
+          "nombre": "CONCEPCIÓN MENDIZÁBAL MENDOZA FASE I",
+          "antes": {
+            "parque": 83.75,
+            "grupo": "B"
+          },
+          "ahora": {
+            "parque": 85.25,
+            "grupo": "A"
+          }
+        },
+        {
+          "slug": "concepcion-mendizabal-mendoza-fase-ii",
+          "nombre": "CONCEPCIÓN MENDIZÁBAL MENDOZA FASE II",
+          "antes": {
+            "parque": 82.25,
+            "grupo": "B"
+          },
+          "ahora": {
+            "parque": 83.75,
+            "grupo": "B"
+          }
+        },
+        {
+          "slug": "concepcion-mendizabal-mendoza-fase-iii",
+          "nombre": "CONCEPCIÓN MENDIZÁBAL MENDOZA FASE III",
+          "antes": {
+            "parque": 80,
+            "grupo": "B"
+          },
+          "ahora": {
+            "parque": 81.5,
+            "grupo": "B"
+          }
+        },
+        {
+          "slug": "la-poza-solar",
+          "nombre": "LA POZA SOLAR",
+          "antes": {
+            "parque": 42.5,
+            "grupo": "C"
+          },
+          "ahora": {
+            "parque": 52.5,
+            "grupo": "C"
+          }
+        },
+        {
+          "slug": "parque-fv-energias-renovables-de-tamaulipas",
+          "nombre": "PARQUE FV ENERGÍAS RENOVABLES DE TAMAULIPAS",
+          "antes": {
+            "parque": 95,
+            "grupo": "A"
+          },
+          "ahora": {
+            "parque": 96,
+            "grupo": "A"
+          }
+        },
+        {
+          "slug": "parque-fv-energias-renovables-kiin-tekax",
+          "nombre": "PARQUE FV ENERGÍAS RENOVABLES KIIN (TEKAX)",
+          "antes": {
+            "parque": 84.5,
+            "grupo": "B"
+          },
+          "ahora": {
+            "parque": 79.5,
+            "grupo": "B"
+          }
+        },
+        {
+          "slug": "san-pedro-solar",
+          "nombre": "SAN PEDRO SOLAR",
+          "antes": {
+            "parque": 94,
+            "grupo": "A"
+          },
+          "ahora": {
+            "parque": 92,
+            "grupo": "A"
+          }
+        },
+        {
+          "slug": "el-palmar",
+          "nombre": "EL PALMAR",
+          "antes": {
+            "parque": 62,
+            "grupo": "C"
+          },
+          "ahora": {
+            "parque": 62.5,
+            "grupo": "C"
+          }
+        },
+        {
+          "slug": "la-pasion",
+          "nombre": "LA PASIÓN",
+          "antes": {
+            "parque": 57,
+            "grupo": "C"
+          },
+          "ahora": {
+            "parque": 62.5,
+            "grupo": "C"
+          }
+        },
+        {
+          "slug": "solitario",
+          "nombre": "SOLITARIO",
+          "antes": {
+            "parque": 78.5,
+            "grupo": "B"
+          },
+          "ahora": {
+            "parque": 83.5,
+            "grupo": "B"
+          }
+        },
+        {
+          "slug": "cfv-las-garzas",
+          "nombre": "CFV LAS GARZAS",
+          "antes": {
+            "parque": 59,
+            "grupo": "C"
+          },
+          "ahora": {
+            "parque": 64,
+            "grupo": "C"
+          }
+        },
+        {
+          "slug": "solar-energia-tres-hermanos",
+          "nombre": "SOLAR ENERGÍA TRES HERMANOS",
+          "antes": {
+            "parque": 76.5,
+            "grupo": "B"
+          },
+          "ahora": {
+            "parque": 82.5,
+            "grupo": "B"
+          }
+        },
+        {
+          "slug": "el-guajillo",
+          "nombre": "EL GUAJILLO",
+          "antes": {
+            "parque": 55,
+            "grupo": "C"
+          },
+          "ahora": {
+            "parque": 57.5,
+            "grupo": "C"
+          }
+        }
+      ]
     }
   ]
 }
