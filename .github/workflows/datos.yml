@@ -19,6 +19,7 @@ on:
       - "cartera-anteproyectos/data/**"
       - "cartera-mixtos-2/data/**"
       - "scripts/**"
+      - "!scripts/presentacion/**" # flujo aparte: presentacion.yml
       - "assets/js/shared/text-utils.js"
       - "cartera-mixtos/assets/js/grupo.js"
       - "cartera-mixtos/assets/js/tramites.js"
@@ -33,6 +34,7 @@ on:
       - "cartera-anteproyectos/data/**"
       - "cartera-mixtos-2/data/**"
       - "scripts/**"
+      - "!scripts/presentacion/**" # flujo aparte: presentacion.yml
       - "assets/js/shared/text-utils.js"
       - "cartera-mixtos/assets/js/grupo.js"
       - "cartera-mixtos/assets/js/tramites.js"

@@ -1,0 +1,71 @@
+# Genera la presentación editable de Mixtos (.pptx) con los datos ya
+# publicados y la revisa en imagen (ver "Presentación editable en
+# PowerPoint" en el README).
+#
+# SOLO A MANO: pestaña Actions -> "Presentación PowerPoint" -> Run workflow.
+# No corre en PR, merge ni al subir un Excel, para no gastar tiempo de
+# cómputo mientras los botones sigan ocultos en la app. Tarda unos 2 min.
+# Si algo falla no se sube nada: queda la presentación anterior.
+name: Presentación PowerPoint
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: datos-${{ github.ref }} # el mismo de "Datos": los dos suben commits
+  cancel-in-progress: false
+
+jobs:
+  presentacion:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60 # el servidor de paquetes de Ubuntu a veces va muy lento
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # Los paquetes descargados se guardan entre ejecuciones (~150 MB).
+      - uses: actions/cache@v4
+        with:
+          path: ~/paquetes
+          key: libreoffice-ubuntu-24.04-v1
+      - name: Instalar LibreOffice y la letra Noto Sans
+        run: |
+          mkdir -p ~/paquetes/partial
+          sudo apt-get update -q -o Acquire::Retries=3
+          sudo apt-get install -y -q --no-install-recommends -o Acquire::Retries=3 -o APT::Keep-Downloaded-Packages=true \
+            -o Dir::Cache::Archives="$HOME/paquetes" libreoffice-impress poppler-utils fonts-noto-core
+          sudo rm -rf ~/paquetes/partial ~/paquetes/lock
+          sudo chown -R "$USER" ~/paquetes
+      - name: Probar el generador
+        run: npm run presentacion:pruebas
+      - name: Generar la presentación
+        run: npm run presentacion
+      - name: Revisar la imagen de cada diapositiva
+        run: npm run presentacion:revisar -- --imagenes "$RUNNER_TEMP/diapositivas"
+      - name: Guardar las imágenes
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: diapositivas
+          path: ${{ runner.temp }}/diapositivas
+          retention-days: 14
+          if-no-files-found: ignore
+      - name: Subir la presentación
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add cartera-mixtos/presentacion/proyectos_mixtos.pptx cartera-mixtos/presentacion/proyectos_mixtos.json
+          if git diff --cached --quiet; then
+            echo "La presentación ya estaba al día."
+            exit 0
+          fi
+          git commit -m "Actualiza la presentación de Mixtos (PowerPoint)"
+          git stash --include-untracked --quiet || true
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

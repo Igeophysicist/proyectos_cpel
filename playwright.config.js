@@ -8,6 +8,8 @@ const PORT = process.env.PORT || "8788";
 module.exports = defineConfig({
   testDir: "tests/e2e",
   testMatch: /.*\.(spec|setup)\.js$/,
+  // Función oculta en la app: solo se prueba si se pide (ver el archivo).
+  testIgnore: process.env.PRESENTACION ? [] : /powerpoint\.spec\.js$/,
   timeout: 45_000,
   expect: { timeout: 10_000 },
   fullyParallel: true,

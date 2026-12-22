@@ -1,0 +1,2139 @@
+{
+  "fichas": {
+    "pv-moquel-solar": {
+      "proyecto": "PV MOQUEL SOLAR",
+      "tramites": {
+        "DI_P": {},
+        "DI_LT": {},
+        "A_MIA_P": {
+          "inicio": "2026-09-30"
+        },
+        "A_MIA_LT": {
+          "inicio": "2026-10-02"
+        },
+        "A_ETJ_P": {
+          "previsto": "2026-12-16"
+        },
+        "A_ETJ_LT": {},
+        "S_MISSE_C": {
+          "obtencion": "2026-10-07"
+        },
+        "S_MISSE_LT": {
+          "obtencion": "2026-10-07"
+        },
+        "S_CONS": {
+          "inicio": "2026-10-16",
+          "obtencion": "2026-11-20"
+        },
+        "INAH_C": {
+          "obtencion": "2023"
+        },
+        "INAH_LT": {
+          "inicio": "2026-11-09"
+        },
+        "PEMEX_C": {
+          "obtencion": "2026-10-01"
+        },
+        "PEMEX_LT": {
+          "obtencion": "2026-10-01"
+        },
+        "CONA_C": {
+          "obtencion": "2026-10-13"
+        },
+        "CONA_LT": {
+          "obtencion": "2026-10-13"
+        },
+        "AFAC_C": {
+          "inicio": "2026-10-14"
+        },
+        "AFAC_LT": {
+          "inicio": "2026-10-14"
+        }
+      },
+      "plazas": "235",
+      "ruta": "Homologar la capacidad de BESS, MIA, derechos inmobiliarios de LT, ETJ (central y LT), AFAC (requerimiento) y Licencia de Construcción.",
+      "superficie": "269.9",
+      "plazo": "5 + 30 + 5 + 5",
+      "longitudLt": "5.23",
+      "ambiental": "MIA",
+      "social": "MISSE",
+      "nota": ""
+    },
+    "pv-sandom-solar": {
+      "proyecto": "PV SANDOM SOLAR",
+      "tramites": {
+        "DI_P": {},
+        "DI_LT": {},
+        "A_MIA_P": {
+          "inicio": "2026-10-09"
+        },
+        "A_MIA_LT": {
+          "inicio": "2026-10-09"
+        },
+        "A_ETJ_P": {},
+        "A_ETJ_LT": {},
+        "S_MISSE_C": {
+          "obtencion": "2026-10-13"
+        },
+        "S_MISSE_LT": {
+          "obtencion": "2026-10-13"
+        },
+        "S_CONS": {
+          "inicio": "2026-10-16",
+          "obtencion": "2026-11-29"
+        },
+        "INAH_C": {
+          "obtencion": "2026"
+        },
+        "INAH_LT": {
+          "inicio": "2026-11-17"
+        },
+        "PEMEX_C": {
+          "obtencion": "2026-10-01"
+        },
+        "PEMEX_LT": {
+          "obtencion": "2026-10-01"
+        },
+        "CONA_C": {
+          "obtencion": "2026-10-13"
+        },
+        "CONA_LT": {
+          "obtencion": "2026-10-13"
+        },
+        "AFAC_C": {
+          "inicio": "2026-10-14"
+        },
+        "AFAC_LT": {
+          "inicio": "2026-10-14"
+        }
+      },
+      "plazas": "235",
+      "ruta": "Homologar capacidad de BESS, derechos inmobiliarios de LT, ETJ de la LT, ampliación de la SE Hopelchén y Licencia de Construcción.",
+      "superficie": "135.87",
+      "plazo": "3 + 2 + 30 + 5 + 5",
+      "longitudLt": "6.74",
+      "ambiental": "MIA",
+      "social": "MISSE",
+      "nota": ""
+    },
+    "viento-de-bella-union": {
+      "proyecto": "VIENTO DE BELLA UNIÓN",
+      "tramites": {
+        "DI_P": {
+          "obtencion": "2026-12-11"
+        },
+        "DI_LT": {
+          "obtencion": "2026-12-11"
+        },
+        "A_MIA_P": {
+          "inicio": "2026-10-13"
+        },
+        "A_MIA_LT": {
+          "inicio": "2026-10-13"
+        },
+        "A_ETJ_P": {},
+        "A_ETJ_LT": {},
+        "S_MISSE_C": {
+          "inicio": "2026-10-23"
+        },
+        "S_MISSE_LT": {
+          "inicio": "2026-10-23"
+        },
+        "S_CONS": {},
+        "INAH_C": {
+          "inicio": "2026-09-25"
+        },
+        "INAH_LT": {
+          "inicio": "2026-09-25"
+        },
+        "PEMEX_C": {
+          "obtencion": "2026-10-23"
+        },
+        "PEMEX_LT": {
+          "obtencion": "2026-10-23"
+        },
+        "CONA_C": {
+          "obtencion": "2026-11-05"
+        },
+        "CONA_LT": {
+          "obtencion": "2026-11-05"
+        },
+        "AFAC_C": {
+          "inicio": "2026-10-23"
+        },
+        "AFAC_LT": {
+          "inicio": "2026-10-23"
+        }
+      },
+      "plazas": "250",
+      "ruta": "Homologar la capacidad del BESS, concluir derechos inmobiliarios, MIA (requerimiento), AFAC (requerimiento) y Licencia de Construcción.",
+      "superficie": "306",
+      "plazo": "",
+      "longitudLt": "0.2",
+      "ambiental": "MIA",
+      "social": "MISSE",
+      "nota": ""
+    },
+    "global-solar-3-campeche": {
+      "proyecto": "GLOBAL SOLAR 3 CAMPECHE",
+      "tramites": {
+        "DI_P": {},
+        "DI_LT": {},
+        "A_MIA_P": {
+          "inicio": "2026-11-10"
+        },
+        "A_MIA_LT": {
+          "inicio": "2026-11-10"
+        },
+        "A_ETJ_P": {
+          "inicio": "2026-09-18"
+        },
+        "A_ETJ_LT": {},
+        "S_MISSE_C": {
+          "obtencion": "2026-11-10"
+        },
+        "S_MISSE_LT": {
+          "obtencion": "2026-11-10"
+        },
+        "S_CONS": {
+          "inicio": "2026-10-16",
+          "obtencion": "2026-11-10"
+        },
+        "INAH_C": {},
+        "INAH_LT": {},
+        "PEMEX_C": {
+          "obtencion": "2026-08-24"
+        },
+        "PEMEX_LT": {},
+        "CONA_C": {
+          "obtencion": "2026-09-15"
+        },
+        "CONA_LT": {},
+        "AFAC_C": {
+          "obtencion": "2026-12-01"
+        },
+        "AFAC_LT": {
+          "obtencion": "2026-12-01"
+        }
+      },
+      "plazas": "200",
+      "ruta": "INAH, servidumbre de paso, tramites de la LT y Licencia de Construcción.",
+      "superficie": "319",
+      "plazo": "40 + 5",
+      "longitudLt": "26.7",
+      "ambiental": "MIA",
+      "social": "MISSE",
+      "nota": ""
+    },
+    "dalia-3-pv-castamay": {
+      "proyecto": "DALIA 3 PV (CASTAMAY)",
+      "tramites": {
+        "DI_P": {},
+        "DI_LT": {
+          "corta": {
+            "texto": "LT (18.9 km): en proceso los derechos de vía (carretera federal Campeche-Hopelchén), con predios ubicados. El 11 de diciembre el socio presentará a la SICT el 13% restante por autorizar, con 3 km subterráneos. El 22 de diciembre se reunirá con el ejido Castamay por ese trazo. Hay un cruce con el Tren Maya sin definir; CPTT apoyará (adenda al contrato en proceso).",
+            "base": "LT (18.9 km) está en proceso la obtención de los derechos de vía (carretera federal Campeche-Hopelchen). Se tienen ubicados los predios. El socio informa que, el 11 de diciembre presentará el proyecto ante la SICT, por el 13% restante que falta por autorizar, el cual una parte (3 km) será vía subterránea (3 km) mediante barrenación direccionada. Asimismo, el 22 de diciembre el socio realizará una reunión con comunidad de Castamay (ejido) de manera que puedan realizar el trazo subterráneo. El socio informa que hay un cruce (no está definido) con el Tren Maya, CPTT de CFE apoyará con este tema. Asimismo, el socio informa que CPTT-CFE apoyará (está en proceso la adenda en el contrato)."
+          }
+        },
+        "A_MIA_P": {
+          "obtencion": "2026-11-19"
+        },
+        "A_MIA_LT": {
+          "previsto": "ene-2027"
+        },
+        "A_ETJ_P": {
+          "inicio": "2026-11-05"
+        },
+        "A_ETJ_LT": {},
+        "S_MISSE_C": {
+          "obtencion": "2026-10-23"
+        },
+        "S_MISSE_LT": {
+          "obtencion": "2026-10-23"
+        },
+        "S_CONS": {
+          "inicio": "2026-10-26",
+          "obtencion": "2026-11-27"
+        },
+        "INAH_C": {
+          "obtencion": "2024-06-05"
+        },
+        "INAH_LT": {
+          "obtencion": "2026-11-26"
+        },
+        "PEMEX_C": {
+          "obtencion": "2024-08-29"
+        },
+        "PEMEX_LT": {
+          "inicio": "2026-12-17"
+        },
+        "CONA_C": {
+          "obtencion": "jun-2023"
+        },
+        "CONA_LT": {
+          "previsto": "ene-2027"
+        },
+        "AFAC_C": {
+          "obtencion": "2026-05-20"
+        },
+        "AFAC_LT": {
+          "previsto": "ene-2027"
+        }
+      },
+      "plazas": "400",
+      "ruta": "Concluir los derechos de vía de la LT, trámites relativos a la LT, actualizar Estudios de Interconexión por el tramo de la LT subterránea y Licencia de Construcción.",
+      "superficie": "272",
+      "plazo": "30 + 10",
+      "longitudLt": "18.9",
+      "ambiental": "MIA",
+      "social": "EVIS",
+      "nota": ""
+    },
+    "fresnillo-pv-atocha": {
+      "proyecto": "FRESNILLO (PV ATOCHA)",
+      "tramites": {
+        "DI_P": {},
+        "DI_LT": {},
+        "A_MIA_P": {
+          "inicio": "2026-09-23"
+        },
+        "A_MIA_LT": {},
+        "A_ETJ_P": {
+          "previsto": "2026-12-17"
+        },
+        "A_ETJ_LT": {
+          "previsto": "2026-12-18"
+        },
+        "S_MISSE_C": {
+          "inicio": "2026-09-30"
+        },
+        "S_MISSE_LT": {
+          "inicio": "2026-09-30"
+        },
+        "S_CONS": {},
+        "INAH_C": {},
+        "INAH_LT": {},
+        "PEMEX_C": {
+          "inicio": "2026-12-08"
+        },
+        "PEMEX_LT": {},
+        "CONA_C": {},
+        "CONA_LT": {},
+        "AFAC_C": {
+          "inicio": "2026-12-17"
+        },
+        "AFAC_LT": {
+          "inicio": "2026-12-17"
+        }
+      },
+      "plazas": "400",
+      "ruta": "INAH, CONAGUA, PEMEX, adquisición de derechos inmobiliarios de la LT, MIA, ETJ y Licencia de Construcción.",
+      "superficie": "296",
+      "plazo": "20 + 20",
+      "longitudLt": "2.96",
+      "ambiental": "MIA",
+      "social": "MISSE",
+      "nota": ""
+    },
+    "concepcion-mendizabal-mendoza-fase-i": {
+      "proyecto": "CONCEPCIÓN MENDIZÁBAL MENDOZA FASE I",
+      "tramites": {
+        "DI_P": {
+          "corta": {
+            "texto": "Existen áreas de reforestación, reubicación de flora y fauna, conservación y disposición de residuos vegetales. Se tienen los oficios de compatibilidad de la SMA de Coahuila con el POET, para entrega a SEMARNAT–DGIRA; de su respuesta depende iniciar gestiones con los dueños de los predios ya mapeados. La sociedad del proyecto está constituida; la cesión de permisos inicia cuando se autorice el acta de la SPV y Banca Mifel formalice el Contrato de Fideicomiso.",
+            "base": "El socio informa que existen áreas para el tema de reforestación, reubicación de flora, reubicación de fauna, programa de conservación y disposición de residuos vegetales, ¿cuál será el tratamiento sobre estas áreas? CFE-DIPI menciona que ya se tienen los oficios por parte de Secretaría de Medio Ambiente (SMA) del Estado de Coahuila, referente a la compatibilidad del Proyecto con el Programa de Ordenamiento Ecológico Territorial (POET). Se hará la entrega a la SEMARNAT – DGIRA. Una vez ingresado se buscará una mesa de trabajo a través de la SENER. Asimismo, se informa que se ha realizado el mapeo de los dueños de los predios, sin embargo, depende de la respuesta de DGIRA, para poder iniciar gestiones. El socio menciona que ¿cuál será el proceso de aportación de los derechos inmobiliarios y de permisos? El socio informa que está constituida la sociedad del proyecto, ya se tiene la razón social, una vez que se autorice el acta constitutiva de la SPV y se formalice el Contrato de Fideicomiso por parte de Banca Mifel se inicia la cesión de permisos. El PMO dará seguimiento con Mifel."
+          }
+        },
+        "DI_LT": {},
+        "A_MIA_P": {},
+        "A_MIA_LT": {},
+        "A_ETJ_P": {},
+        "A_ETJ_LT": {},
+        "S_MISSE_C": {
+          "obtencion": "2026-03-27"
+        },
+        "S_MISSE_LT": {
+          "obtencion": "2026-03-27"
+        },
+        "S_CONS": {},
+        "INAH_C": {
+          "obtencion": "2025-08-22"
+        },
+        "INAH_LT": {
+          "obtencion": "2025-08-22"
+        },
+        "PEMEX_C": {
+          "previsto": "2026-12-18"
+        },
+        "PEMEX_LT": {
+          "previsto": "2026-12-18"
+        },
+        "CONA_C": {
+          "obtencion": "2026-11-27"
+        },
+        "CONA_LT": {
+          "obtencion": "2026-11-27"
+        },
+        "AFAC_C": {
+          "inicio": "2026-12-03"
+        },
+        "AFAC_LT": {
+          "inicio": "2026-12-03"
+        }
+      },
+      "plazas": "3,000 (3 fases)",
+      "ruta": "Debida diligencia, permisos ambientales, aportación de derechos inmobiliarios y de permisos.",
+      "superficie": "",
+      "plazo": "",
+      "longitudLt": "",
+      "ambiental": "DTU",
+      "social": "MISSE",
+      "nota": ""
+    },
+    "concepcion-mendizabal-mendoza-fase-ii": {
+      "proyecto": "CONCEPCIÓN MENDIZÁBAL MENDOZA FASE II",
+      "tramites": {
+        "DI_P": {
+          "corta": {
+            "texto": "Existen áreas de reforestación, reubicación de flora y fauna, conservación y disposición de residuos vegetales. Se tienen los oficios de compatibilidad de la SMA de Coahuila con el POET, para entrega a SEMARNAT–DGIRA; de su respuesta depende iniciar gestiones con los dueños de los predios ya mapeados. La sociedad del proyecto está constituida; la cesión de permisos inicia cuando se autorice el acta de la SPV y Banca Mifel formalice el Contrato de Fideicomiso.",
+            "base": "El socio informa que existen áreas para el tema de reforestación, reubicación de flora, reubicación de fauna, programa de conservación y disposición de residuos vegetales, ¿cuál será el tratamiento sobre estas áreas? CFE-DIPI menciona que ya se tienen los oficios por parte de Secretaría de Medio Ambiente (SMA) del Estado de Coahuila, referente a la compatibilidad del Proyecto con el Programa de Ordenamiento Ecológico Territorial (POET). Se hará la entrega a la SEMARNAT – DGIRA. Una vez ingresado se buscará una mesa de trabajo a través de la SENER. Asimismo, se informa que se ha realizado el mapeo de los dueños de los predios, sin embargo, depende de la respuesta de DGIRA, para poder iniciar gestiones. El socio menciona que ¿cuál será el proceso de aportación de los derechos inmobiliarios y de permisos? El socio informa que está constituida la sociedad del proyecto, ya se tiene la razón social, una vez que se autorice el acta constitutiva de la SPV y se formalice el Contrato de Fideicomiso por parte de Banca Mifel se inicia la cesión de permisos. El PMO dará seguimiento con Mifel."
+          }
+        },
+        "DI_LT": {},
+        "A_MIA_P": {},
+        "A_MIA_LT": {},
+        "A_ETJ_P": {},
+        "A_ETJ_LT": {},
+        "S_MISSE_C": {
+          "obtencion": "2026-03-20"
+        },
+        "S_MISSE_LT": {
+          "obtencion": "2026-03-20"
+        },
+        "S_CONS": {},
+        "INAH_C": {
+          "obtencion": "2025-08-22"
+        },
+        "INAH_LT": {
+          "obtencion": "2025-08-22"
+        },
+        "PEMEX_C": {
+          "previsto": "2026-12-18"
+        },
+        "PEMEX_LT": {
+          "previsto": "2026-12-18"
+        },
+        "CONA_C": {},
+        "CONA_LT": {},
+        "AFAC_C": {
+          "inicio": "2026-12-03"
+        },
+        "AFAC_LT": {
+          "inicio": "2026-12-03"
+        }
+      },
+      "plazas": "3,000 (3 fases)",
+      "ruta": "Debida diligencia, permisos ambientales, aportación de derechos inmobiliarios y de permisos.",
+      "superficie": "",
+      "plazo": "",
+      "longitudLt": "",
+      "ambiental": "DTU",
+      "social": "MISSE",
+      "nota": ""
+    },
+    "concepcion-mendizabal-mendoza-fase-iii": {
+      "proyecto": "CONCEPCIÓN MENDIZÁBAL MENDOZA FASE III",
+      "tramites": {
+        "DI_P": {
+          "corta": {
+            "texto": "Existen áreas de reforestación, reubicación de flora y fauna, conservación y disposición de residuos vegetales. Se tienen los oficios de compatibilidad de la SMA de Coahuila con el POET, para entrega a SEMARNAT–DGIRA; de su respuesta depende iniciar gestiones con los dueños de los predios ya mapeados. La sociedad del proyecto está constituida; la cesión de permisos inicia cuando se autorice el acta de la SPV y Banca Mifel formalice el Contrato de Fideicomiso.",
+            "base": "El socio informa que existen áreas para el tema de reforestación, reubicación de flora, reubicación de fauna, programa de conservación y disposición de residuos vegetales, ¿cuál será el tratamiento sobre estas áreas? CFE-DIPI menciona que ya se tienen los oficios por parte de Secretaría de Medio Ambiente (SMA) del Estado de Coahuila, referente a la compatibilidad del Proyecto con el Programa de Ordenamiento Ecológico Territorial (POET). Se hará la entrega a la SEMARNAT – DGIRA. Una vez ingresado se buscará una mesa de trabajo a través de la SENER. Asimismo, se informa que se ha realizado el mapeo de los dueños de los predios, sin embargo, depende de la respuesta de DGIRA, para poder iniciar gestiones. El socio menciona que ¿cuál será el proceso de aportación de los derechos inmobiliarios y de permisos? El socio informa que está constituida la sociedad del proyecto, ya se tiene la razón social, una vez que se autorice el acta constitutiva de la SPV y se formalice el Contrato de Fideicomiso por parte de Banca Mifel se inicia la cesión de permisos. El PMO dará seguimiento con Mifel."
+          }
+        },
+        "DI_LT": {},
+        "A_MIA_P": {
+          "inicio": "2026-07-03"
+        },
+        "A_MIA_LT": {
+          "inicio": "2026-07-03"
+        },
+        "A_ETJ_P": {
+          "inicio": "2026-08-14"
+        },
+        "A_ETJ_LT": {
+          "inicio": "2026-08-14"
+        },
+        "S_MISSE_C": {
+          "obtencion": "2026-07-30"
+        },
+        "S_MISSE_LT": {
+          "obtencion": "2026-07-30"
+        },
+        "S_CONS": {},
+        "INAH_C": {
+          "obtencion": "2026-03-19"
+        },
+        "INAH_LT": {
+          "obtencion": "2026-03-19"
+        },
+        "PEMEX_C": {
+          "previsto": "2026-12-18"
+        },
+        "PEMEX_LT": {
+          "previsto": "2026-12-18"
+        },
+        "CONA_C": {
+          "obtencion": "2026-11-27"
+        },
+        "CONA_LT": {
+          "obtencion": "2026-11-27"
+        },
+        "AFAC_C": {
+          "inicio": "2026-12-03"
+        },
+        "AFAC_LT": {
+          "inicio": "2026-12-03"
+        }
+      },
+      "plazas": "3,000 (3 fases)",
+      "ruta": "Debida diligencia, permisos ambientales, aportación de derechos inmobiliarios y de permisos.",
+      "superficie": "",
+      "plazo": "",
+      "longitudLt": "",
+      "ambiental": "MIA",
+      "social": "MISSE",
+      "nota": ""
+    },
+    "cimarron-solar": {
+      "proyecto": "CIMARRÓN SOLAR",
+      "tramites": {
+        "DI_P": {},
+        "DI_LT": {},
+        "A_MIA_P": {},
+        "A_MIA_LT": {},
+        "A_ETJ_P": {},
+        "A_ETJ_LT": {},
+        "S_MISSE_C": {
+          "previsto": "2026-12-17"
+        },
+        "S_MISSE_LT": {
+          "previsto": "2026-12-17"
+        },
+        "S_CONS": {},
+        "INAH_C": {
+          "obtencion": "2026-09-18"
+        },
+        "INAH_LT": {
+          "obtencion": "2026-09-18"
+        },
+        "PEMEX_C": {
+          "inicio": "2026-08-18"
+        },
+        "PEMEX_LT": {
+          "inicio": "2026-08-18"
+        },
+        "CONA_C": {
+          "inicio": "2026-08-27"
+        },
+        "CONA_LT": {
+          "inicio": "2026-08-27"
+        },
+        "AFAC_C": {
+          "obtencion": "2026-11-05"
+        },
+        "AFAC_LT": {
+          "obtencion": "2026-11-05"
+        }
+      },
+      "plazas": "300 a 350",
+      "ruta": "Firma del CIM, Estudios de Interconexión, regularización del Permiso de Generación, MIA, ETJ y modificación de EVIS.",
+      "superficie": "807",
+      "plazo": "",
+      "longitudLt": "1",
+      "ambiental": "MIA/DTU",
+      "social": "EVIS",
+      "nota": "Contrato por firmar: se preveía para el 17 de diciembre de 2026."
+    },
+    "la-poza-solar": {
+      "proyecto": "LA POZA SOLAR",
+      "tramites": {
+        "DI_P": {},
+        "DI_LT": {},
+        "A_MIA_P": {
+          "previsto": "2027-02-19"
+        },
+        "A_MIA_LT": {
+          "previsto": "2027-02-19"
+        },
+        "A_ETJ_P": {},
+        "A_ETJ_LT": {},
+        "S_MISSE_C": {
+          "inicio": "2026-10-06"
+        },
+        "S_MISSE_LT": {
+          "inicio": "2026-10-06"
+        },
+        "S_CONS": {},
+        "INAH_C": {
+          "obtencion": "2026-09-18"
+        },
+        "INAH_LT": {
+          "obtencion": "2026-09-18"
+        },
+        "PEMEX_C": {},
+        "PEMEX_LT": {},
+        "CONA_C": {
+          "previsto": "mar-2027"
+        },
+        "CONA_LT": {
+          "previsto": "mar-2027"
+        },
+        "AFAC_C": {
+          "obtencion": "2026-11-05"
+        },
+        "AFAC_LT": {
+          "obtencion": "2026-11-05"
+        }
+      },
+      "plazas": "300 a 350",
+      "ruta": "Firma del CIM, Estudios de Interconexión y MIA.",
+      "superficie": "930",
+      "plazo": "20 + 5 + 5",
+      "longitudLt": "7.4",
+      "ambiental": "MIA",
+      "social": "MISSE",
+      "nota": "Contrato por firmar (enero de 2027). Sujeto a que estén construidos los centros de carga."
+    },
+    "sunora": {
+      "proyecto": "SUNORA",
+      "tramites": {
+        "DI_P": {},
+        "DI_LT": {},
+        "A_MIA_P": {},
+        "A_MIA_LT": {},
+        "A_ETJ_P": {},
+        "A_ETJ_LT": {},
+        "S_MISSE_C": {
+          "previsto": "2026-12-17"
+        },
+        "S_MISSE_LT": {
+          "previsto": "2026-12-17"
+        },
+        "S_CONS": {},
+        "INAH_C": {
+          "obtencion": "2026-09-18"
+        },
+        "INAH_LT": {
+          "obtencion": "2026-09-18"
+        },
+        "PEMEX_C": {},
+        "PEMEX_LT": {},
+        "CONA_C": {},
+        "CONA_LT": {},
+        "AFAC_C": {
+          "obtencion": "2026-11-05"
+        },
+        "AFAC_LT": {
+          "obtencion": "2026-11-05"
+        }
+      },
+      "plazas": "300 a 350",
+      "ruta": "Firma del CIM, Estudios de Interconexión, MIA, ETJ y EVIS.",
+      "superficie": "525",
+      "plazo": "20 + 5 + 5",
+      "longitudLt": "3.65",
+      "ambiental": "MIA",
+      "social": "EVIS",
+      "nota": "Contrato por firmar (enero de 2027). Sujeto a que estén construidos los centros de carga."
+    },
+    "parque-fv-energias-renovables-de-tamaulipas": {
+      "proyecto": "PARQUE FV ENERGÍAS RENOVABLES DE TAMAULIPAS",
+      "tramites": {
+        "DI_P": {},
+        "DI_LT": {},
+        "A_MIA_P": {
+          "obtencion": "2026-10-08"
+        },
+        "A_MIA_LT": {
+          "obtencion": "2026-10-08"
+        },
+        "A_ETJ_P": {
+          "obtencion": "2026-11-19"
+        },
+        "A_ETJ_LT": {
+          "obtencion": "2026-11-19"
+        },
+        "S_MISSE_C": {
+          "obtencion": "2026-09-17"
+        },
+        "S_MISSE_LT": {
+          "obtencion": "2026-09-17"
+        },
+        "S_CONS": {},
+        "INAH_C": {
+          "obtencion": "2026-06-08"
+        },
+        "INAH_LT": {
+          "obtencion": "2026-06-08"
+        },
+        "PEMEX_C": {
+          "inicio": "2026-08-27",
+          "corta": {
+            "texto": "El trámite se ingresó el 27 de agosto; PEMEX lo compartió con campo Altamira, sin respuesta. Con Ductos Madero habrá reunión y el 04 de diciembre se ingresará la información del requerimiento (finales de diciembre). CENAGAS dio más tiempo para subsanar; el socio entregará a más tardar el 11 de diciembre. Está en trámite una póliza.",
+            "base": "El socio informa que el 27 de agosto se ingresó el trámite ante PEMEX. A su vez PEMEX compartió la información con campo Altamira (PEMEX), de la cual no se ha obtenido respuesta. El socio menciona que con Ductos Madero se tendrá una reunión e ingresará el 04 de diciembre la información para subsanar el requerimiento. Finales de diciembre. Respecto a CENAGAS, se llevó a cabo la reunión con CENAGAS donde la autoridad les otorgó más tiempo para subsanar la información solicitada. El socio entregará la información a más tardar el 11 de diciembre. Está en trámite una póliza."
+          }
+        },
+        "PEMEX_LT": {
+          "inicio": "2026-08-27",
+          "corta": {
+            "texto": "El trámite se ingresó el 27 de agosto; PEMEX lo compartió con campo Altamira, sin respuesta. Ductos Madero (21 de octubre) pidió un estudio de interferencia eléctrica y CENAGAS (29 de octubre), la memoria de cálculo de la cimentación de las torres; el socio los considera parte de la Ingeniería de Detalle y pedirá reuniones, con apoyo de CPEL. Faltan las solicitudes de cruce con líneas de transmisión (CPTT presentará propuestas).",
+            "base": "El socio informa que el 27 de agosto se ingresó el trámite ante PEMEX. A su vez PEMEX compartió la información con campo Altamira (PEMEX), de la cual no se ha obtenido respuesta. El socio menciona que, el 21 de octubre recibió por parte de Ductos Madero, un requerimiento adicional, un estudio de interferencia eléctrica. De este tema, el socio menciona que corresponde a su ingeniería de detalle. Respecto a CENAGAS, el 29 de octubre recibió el socio la solicitud respecto a la memoria de cálculo de la cimentación de las torres. De este tema, el socio menciona que corresponde a su ingeniería de detalle. En este sentido, el socio solicitará reuniones con CENAGAS y Ductos Madero para revisar los requerimientos que están solicitando, los cuales corresponden a la Ingeniería de Detalle. CPEL de CFE apoyará con los temas. También el socio informa que requiere realizar solicitudes para cruzamientos con líneas de transmisión. Se informa que CPTT de CFE presentará propuestas al socio previo a su solicitud."
+          }
+        },
+        "CONA_C": {
+          "obtencion": "2024-10-30"
+        },
+        "CONA_LT": {
+          "obtencion": "2024-10-30"
+        },
+        "AFAC_C": {
+          "inicio": "2026-12-15"
+        },
+        "AFAC_LT": {
+          "inicio": "2026-12-15"
+        }
+      },
+      "plazas": "200",
+      "ruta": "Formalizar capacidad de BESS, AFAC, trámites de cruces PEMEX, CENAGAS, Ductos Madero y concluir derechos inmobiliarios de LT.",
+      "superficie": "251",
+      "plazo": "30 + 10 + 10",
+      "longitudLt": "4.3",
+      "ambiental": "MIA",
+      "social": "MISSE",
+      "nota": ""
+    },
+    "parque-fv-energias-renovables-de-mexico-tres": {
+      "proyecto": "PARQUE FV ENERGÍAS RENOVABLES DE MÉXICO TRES",
+      "tramites": {
+        "DI_P": {},
+        "DI_LT": {},
+        "A_MIA_P": {
+          "inicio": "2026-08-31"
+        },
+        "A_MIA_LT": {
+          "inicio": "2026-08-31"
+        },
+        "A_ETJ_P": {},
+        "A_ETJ_LT": {},
+        "S_MISSE_C": {
+          "obtencion": "2026-10-22"
+        },
+        "S_MISSE_LT": {
+          "obtencion": "2026-10-22"
+        },
+        "S_CONS": {
+          "previsto": "ene-2027"
+        },
+        "INAH_C": {},
+        "INAH_LT": {},
+        "PEMEX_C": {
+          "obtencion": "2026-09-04"
+        },
+        "PEMEX_LT": {
+          "obtencion": "2026-09-04"
+        },
+        "CONA_C": {
+          "obtencion": "2024-02-29"
+        },
+        "CONA_LT": {
+          "obtencion": "2024-02-29"
+        },
+        "AFAC_C": {
+          "inicio": "2026-12-15"
+        },
+        "AFAC_LT": {
+          "inicio": "2026-12-15"
+        }
+      },
+      "plazas": "200",
+      "ruta": "Conflicto social y Consulta Indígena.",
+      "superficie": "218",
+      "plazo": "35 + 10 + 10",
+      "longitudLt": "0.2",
+      "ambiental": "MIA",
+      "social": "MISSE",
+      "nota": ""
+    },
+    "energia-limpia-el-mezquite": {
+      "proyecto": "ENERGÍA LIMPIA EL MEZQUITE",
+      "tramites": {
+        "DI_P": {},
+        "DI_LT": {},
+        "A_MIA_P": {
+          "inicio": "2026-10-02"
+        },
+        "A_MIA_LT": {
+          "previsto": "ene-2027"
+        },
+        "A_ETJ_P": {
+          "previsto": "ene-2027"
+        },
+        "A_ETJ_LT": {
+          "previsto": "ene-2027"
+        },
+        "S_MISSE_C": {
+          "inicio": "2026-10-19"
+        },
+        "S_MISSE_LT": {
+          "inicio": "2026-10-19"
+        },
+        "S_CONS": {},
+        "INAH_C": {
+          "previsto": "2027-02-12"
+        },
+        "INAH_LT": {
+          "previsto": "2027-02-12"
+        },
+        "PEMEX_C": {
+          "previsto": "2026-12-18"
+        },
+        "PEMEX_LT": {
+          "previsto": "2026-12-18"
+        },
+        "CONA_C": {
+          "previsto": "ene-2027"
+        },
+        "CONA_LT": {
+          "previsto": "ene-2027"
+        },
+        "AFAC_C": {
+          "previsto": "ene-2027"
+        },
+        "AFAC_LT": {
+          "previsto": "ene-2027"
+        }
+      },
+      "plazas": "650",
+      "ruta": "Definir tecnología, MIA de la LT, ETJ, PEMEX, definición del trazo de LT y adquisición de los derechos inmobiliarios.",
+      "superficie": "2,002 + 6,650",
+      "plazo": "50; 30 + 10 + 10",
+      "longitudLt": "22",
+      "ambiental": "MIA",
+      "social": "MISSE",
+      "nota": ""
+    },
+    "parque-fv-energias-renovables-saas-peto": {
+      "proyecto": "PARQUE FV ENERGÍAS RENOVABLES SAAS (PETO)",
+      "tramites": {
+        "DI_P": {},
+        "DI_LT": {},
+        "A_MIA_P": {
+          "obtencion": "2026-10-15"
+        },
+        "A_MIA_LT": {
+          "obtencion": "2026-10-15"
+        },
+        "A_ETJ_P": {
+          "inicio": "2026-12-15"
+        },
+        "A_ETJ_LT": {
+          "inicio": "2026-12-15"
+        },
+        "S_MISSE_C": {
+          "obtencion": "2026-10-13"
+        },
+        "S_MISSE_LT": {
+          "obtencion": "2026-10-13"
+        },
+        "S_CONS": {
+          "inicio": "2026-10-23",
+          "obtencion": "2026-11-10"
+        },
+        "INAH_C": {},
+        "INAH_LT": {},
+        "PEMEX_C": {
+          "obtencion": "2026-09-03"
+        },
+        "PEMEX_LT": {
+          "obtencion": "2026-09-03"
+        },
+        "CONA_C": {
+          "obtencion": "2024-10-30"
+        },
+        "CONA_LT": {
+          "obtencion": "2024-10-30"
+        },
+        "AFAC_C": {
+          "inicio": "2026-12-15"
+        },
+        "AFAC_LT": {
+          "inicio": "2026-12-15"
+        }
+      },
+      "plazas": "100",
+      "ruta": "INAH, AFAC y Licencia de Construcción.",
+      "superficie": "192",
+      "plazo": "",
+      "longitudLt": "1.5",
+      "ambiental": "MIA",
+      "social": "MISSE/EVIS",
+      "nota": ""
+    },
+    "parque-fv-energias-renovables-kiin-tekax": {
+      "proyecto": "PARQUE FV ENERGÍAS RENOVABLES KIIN (TEKAX)",
+      "tramites": {
+        "DI_P": {},
+        "DI_LT": {},
+        "A_MIA_P": {
+          "obtencion": "2026-10-15"
+        },
+        "A_MIA_LT": {
+          "obtencion": "2026-10-15"
+        },
+        "A_ETJ_P": {
+          "previsto": "2027-01-15"
+        },
+        "A_ETJ_LT": {
+          "previsto": "2027-01-15"
+        },
+        "S_MISSE_C": {
+          "obtencion": "2026-10-07"
+        },
+        "S_MISSE_LT": {
+          "obtencion": "2026-10-07"
+        },
+        "S_CONS": {
+          "inicio": "2026-10-23",
+          "obtencion": "2026-11-17"
+        },
+        "INAH_C": {},
+        "INAH_LT": {},
+        "PEMEX_C": {
+          "obtencion": "2026-09-04"
+        },
+        "PEMEX_LT": {
+          "obtencion": "2026-09-04"
+        },
+        "CONA_C": {
+          "obtencion": "2023-04-05"
+        },
+        "CONA_LT": {
+          "obtencion": "2023-04-05"
+        },
+        "AFAC_C": {
+          "inicio": "2026-12-15"
+        },
+        "AFAC_LT": {
+          "inicio": "2026-12-15"
+        }
+      },
+      "plazas": "100",
+      "ruta": "INAH, AFAC y condicionante de la MIA (periodo de anidación).",
+      "superficie": "113",
+      "plazo": "35 + 10 + 10",
+      "longitudLt": "1.5",
+      "ambiental": "MIA",
+      "social": "MISSE/EVIS",
+      "nota": ""
+    },
+    "san-pedro-solar": {
+      "proyecto": "SAN PEDRO SOLAR",
+      "tramites": {
+        "DI_P": {},
+        "DI_LT": {},
+        "A_MIA_P": {
+          "inicio": "2026-11-24"
+        },
+        "A_MIA_LT": {},
+        "A_ETJ_P": {
+          "obtencion": "2026-08-20"
+        },
+        "A_ETJ_LT": {
+          "previsto": "dic-2026"
+        },
+        "S_MISSE_C": {
+          "obtencion": "2026-11-20"
+        },
+        "S_MISSE_LT": {
+          "obtencion": "2026-11-20"
+        },
+        "S_CONS": {},
+        "INAH_C": {
+          "obtencion": "2026-09-28"
+        },
+        "INAH_LT": {
+          "obtencion": "2026-09-28"
+        },
+        "PEMEX_C": {
+          "obtencion": "2026-09-08"
+        },
+        "PEMEX_LT": {
+          "obtencion": "2026-09-08"
+        },
+        "CONA_C": {
+          "obtencion": "2026-11-04"
+        },
+        "CONA_LT": {
+          "obtencion": "2026-11-04"
+        },
+        "AFAC_C": {
+          "obtencion": "2026-12-01"
+        },
+        "AFAC_LT": {
+          "obtencion": "2026-12-01"
+        }
+      },
+      "plazas": "250",
+      "ruta": "MIA (LT), concluir los derechos inmobiliarios de la central y Licencia de Construcción.",
+      "superficie": "333",
+      "plazo": "25 + 25",
+      "longitudLt": "5.4",
+      "ambiental": "MIA",
+      "social": "MISSE",
+      "nota": ""
+    },
+    "el-palmar": {
+      "proyecto": "EL PALMAR",
+      "tramites": {
+        "DI_P": {},
+        "DI_LT": {},
+        "A_MIA_P": {
+          "inicio": "2026-12-09"
+        },
+        "A_MIA_LT": {
+          "inicio": "2026-12-09"
+        },
+        "A_ETJ_P": {
+          "previsto": "2026-12-18"
+        },
+        "A_ETJ_LT": {
+          "previsto": "2026-12-18"
+        },
+        "S_MISSE_C": {
+          "inicio": "2026-11-06"
+        },
+        "S_MISSE_LT": {
+          "inicio": "2026-11-06"
+        },
+        "S_CONS": {},
+        "INAH_C": {
+          "inicio": "2026-11-05"
+        },
+        "INAH_LT": {
+          "inicio": "2026-11-05"
+        },
+        "PEMEX_C": {
+          "inicio": "2026-11-04",
+          "obtencion": "2026-11-23"
+        },
+        "PEMEX_LT": {
+          "inicio": "2026-11-04",
+          "obtencion": "2026-11-23"
+        },
+        "CONA_C": {
+          "inicio": "2026-11-05"
+        },
+        "CONA_LT": {
+          "inicio": "2026-11-05"
+        },
+        "AFAC_C": {
+          "inicio": "2026-12-10"
+        },
+        "AFAC_LT": {
+          "inicio": "2026-12-10"
+        }
+      },
+      "plazas": "300",
+      "ruta": "Concluir los derechos inmobiliarios de la SE Maniobras y LT, ETJ, y Licencia de Construcción.",
+      "superficie": "183",
+      "plazo": "25 + 24",
+      "longitudLt": "1.8",
+      "ambiental": "MIA",
+      "social": "MISSE",
+      "nota": ""
+    },
+    "la-pasion": {
+      "proyecto": "LA PASIÓN",
+      "tramites": {
+        "DI_P": {},
+        "DI_LT": {},
+        "A_MIA_P": {
+          "inicio": "2026-12-09"
+        },
+        "A_MIA_LT": {
+          "inicio": "2026-12-09"
+        },
+        "A_ETJ_P": {
+          "previsto": "2026-12-18"
+        },
+        "A_ETJ_LT": {
+          "previsto": "2026-12-18"
+        },
+        "S_MISSE_C": {
+          "inicio": "2026-11-06"
+        },
+        "S_MISSE_LT": {
+          "inicio": "2026-11-06"
+        },
+        "S_CONS": {},
+        "INAH_C": {
+          "inicio": "2026-11-05"
+        },
+        "INAH_LT": {
+          "inicio": "2026-11-05"
+        },
+        "PEMEX_C": {
+          "inicio": "2026-11-04",
+          "obtencion": "2026-11-23"
+        },
+        "PEMEX_LT": {
+          "inicio": "2026-11-04",
+          "obtencion": "2026-11-23"
+        },
+        "CONA_C": {
+          "inicio": "2026-12-03"
+        },
+        "CONA_LT": {
+          "inicio": "2026-12-03"
+        },
+        "AFAC_C": {
+          "inicio": "2026-12-10"
+        },
+        "AFAC_LT": {
+          "inicio": "2026-12-10"
+        }
+      },
+      "plazas": "120",
+      "ruta": "Derechos inmobiliarios (formalizar contrato), ETJ, CONAGUA y Licencia de Construcción.",
+      "superficie": "132",
+      "plazo": "25 + 5",
+      "longitudLt": "2",
+      "ambiental": "MIA",
+      "social": "MISSE",
+      "nota": ""
+    },
+    "tikinmul": {
+      "proyecto": "TIKINMUL",
+      "tramites": {
+        "DI_P": {},
+        "DI_LT": {},
+        "A_MIA_P": {},
+        "A_MIA_LT": {
+          "inicio": "2026-12-03"
+        },
+        "A_ETJ_P": {
+          "previsto": "2026-12-18"
+        },
+        "A_ETJ_LT": {
+          "previsto": "2026-12-18"
+        },
+        "S_MISSE_C": {
+          "inicio": "2026-11-06"
+        },
+        "S_MISSE_LT": {
+          "inicio": "2026-11-06"
+        },
+        "S_CONS": {
+          "previsto": "ene-2027"
+        },
+        "INAH_C": {
+          "inicio": "2026-10-30"
+        },
+        "INAH_LT": {},
+        "PEMEX_C": {
+          "inicio": "2026-11-04"
+        },
+        "PEMEX_LT": {
+          "previsto": "2026-12-18"
+        },
+        "CONA_C": {
+          "inicio": "2026-12-11"
+        },
+        "CONA_LT": {
+          "inicio": "2026-12-11"
+        },
+        "AFAC_C": {
+          "inicio": "2026-11-24"
+        },
+        "AFAC_LT": {
+          "inicio": "2026-11-24"
+        }
+      },
+      "plazas": "400",
+      "ruta": "Formalizar la ubicación de la SE de Maniobras, ETJ, Consulta Indígena, PEMEX de LT y Licencia de Construcción.",
+      "superficie": "322",
+      "plazo": "20 + 10",
+      "longitudLt": "8.61",
+      "ambiental": "MIA",
+      "social": "MISSE",
+      "nota": ""
+    },
+    "planta-solar-haab-kiin": {
+      "proyecto": "PLANTA SOLAR HAAB KIIN",
+      "tramites": {
+        "DI_P": {},
+        "DI_LT": {},
+        "A_MIA_P": {
+          "obtencion": "2026-11-19"
+        },
+        "A_MIA_LT": {},
+        "A_ETJ_P": {
+          "inicio": "2026-10-23"
+        },
+        "A_ETJ_LT": {},
+        "S_MISSE_C": {
+          "obtencion": "2026-10-22"
+        },
+        "S_MISSE_LT": {
+          "obtencion": "2026-10-22"
+        },
+        "S_CONS": {
+          "inicio": "2026-10-23"
+        },
+        "INAH_C": {},
+        "INAH_LT": {},
+        "PEMEX_C": {
+          "obtencion": "2026-08-06"
+        },
+        "PEMEX_LT": {
+          "obtencion": "2026-08-06"
+        },
+        "CONA_C": {
+          "obtencion": "2026-01-12"
+        },
+        "CONA_LT": {
+          "obtencion": "2026-09-18"
+        },
+        "AFAC_C": {
+          "obtencion": "2026-12-01"
+        },
+        "AFAC_LT": {
+          "obtencion": "2026-12-01"
+        }
+      },
+      "plazas": "334 directas y 168 indirectas",
+      "ruta": "Conclusión de Consulta indígena, MIA de la LT, ETJ de la LT y Licencia de Construcción.",
+      "superficie": "250",
+      "plazo": "20 + 10 + 10",
+      "longitudLt": "9",
+      "ambiental": "MIA",
+      "social": "MISSE",
+      "nota": ""
+    },
+    "planta-solar-cerro-colorado": {
+      "proyecto": "PLANTA SOLAR CERRO COLORADO",
+      "tramites": {
+        "DI_P": {},
+        "DI_LT": {},
+        "A_MIA_P": {
+          "obtencion": "2026-11-18"
+        },
+        "A_MIA_LT": {
+          "inicio": "2026-08-21"
+        },
+        "A_ETJ_P": {},
+        "A_ETJ_LT": {},
+        "S_MISSE_C": {
+          "obtencion": "2026-11-06"
+        },
+        "S_MISSE_LT": {
+          "obtencion": "2026-11-06"
+        },
+        "S_CONS": {
+          "inicio": "2026-11-09",
+          "obtencion": "2026-11-22"
+        },
+        "INAH_C": {},
+        "INAH_LT": {},
+        "PEMEX_C": {
+          "obtencion": "2026-08-26"
+        },
+        "PEMEX_LT": {
+          "obtencion": "2026-08-26"
+        },
+        "CONA_C": {
+          "inicio": "2026-10-22"
+        },
+        "CONA_LT": {
+          "inicio": "2026-10-22"
+        },
+        "AFAC_C": {
+          "inicio": "2026-07-29"
+        },
+        "AFAC_LT": {
+          "inicio": "2026-07-29"
+        }
+      },
+      "plazas": "600 directas y 465 indirectas",
+      "ruta": "Derechos inmobiliarios de LT, ETJ de LT, AFAC (requerimiento) y Licencia de Construcción.",
+      "superficie": "1,200",
+      "plazo": "20 + 5 + 5 + 5 + 5",
+      "longitudLt": "23",
+      "ambiental": "MIA",
+      "social": "MISSE",
+      "nota": ""
+    },
+    "san-simon-solar": {
+      "proyecto": "SAN SIMÓN SOLAR",
+      "tramites": {
+        "DI_P": {},
+        "DI_LT": {},
+        "A_MIA_P": {
+          "obtencion": "2026-06-29"
+        },
+        "A_MIA_LT": {
+          "obtencion": "2026-06-29"
+        },
+        "A_ETJ_P": {},
+        "A_ETJ_LT": {},
+        "S_MISSE_C": {
+          "obtencion": "2025"
+        },
+        "S_MISSE_LT": {
+          "obtencion": "2025"
+        },
+        "S_CONS": {},
+        "INAH_C": {
+          "obtencion": "2026-08-20"
+        },
+        "INAH_LT": {
+          "obtencion": "2026-08-20"
+        },
+        "PEMEX_C": {
+          "obtencion": "2026-12-08"
+        },
+        "PEMEX_LT": {
+          "obtencion": "2026-12-08"
+        },
+        "CONA_C": {
+          "obtencion": "2026-04-06"
+        },
+        "CONA_LT": {
+          "obtencion": "2026-04-06"
+        },
+        "AFAC_C": {
+          "obtencion": "2026-11-05"
+        },
+        "AFAC_LT": {
+          "obtencion": "2026-11-05"
+        }
+      },
+      "plazas": "250",
+      "ruta": "No hay temas técnicos pendientes.",
+      "superficie": "400",
+      "plazo": "20 + 10 + 10",
+      "longitudLt": "4.2",
+      "ambiental": "MIA",
+      "social": "EVIS",
+      "nota": ""
+    },
+    "proyecto-eolico-region-noreste-la-noria": {
+      "proyecto": "PROYECTO EÓLICO REGIÓN NORESTE (LA NORIA)",
+      "tramites": {
+        "DI_P": {},
+        "DI_LT": {},
+        "A_MIA_P": {
+          "inicio": "2026-09-30"
+        },
+        "A_MIA_LT": {
+          "inicio": "2026-09-30"
+        },
+        "A_ETJ_P": {
+          "inicio": "2026-10-30"
+        },
+        "A_ETJ_LT": {
+          "inicio": "2026-10-30"
+        },
+        "S_MISSE_C": {
+          "obtencion": "2026-12-15"
+        },
+        "S_MISSE_LT": {
+          "obtencion": "2026-12-15"
+        },
+        "S_CONS": {},
+        "INAH_C": {},
+        "INAH_LT": {},
+        "PEMEX_C": {
+          "obtencion": "2026-12-09"
+        },
+        "PEMEX_LT": {
+          "obtencion": "2026-12-09"
+        },
+        "CONA_C": {
+          "previsto": "2026-12-15"
+        },
+        "CONA_LT": {
+          "previsto": "2026-12-15"
+        },
+        "AFAC_C": {},
+        "AFAC_LT": {}
+      },
+      "plazas": "300",
+      "ruta": "ETJ, AFAC y Licencia de Construcción.",
+      "superficie": "300",
+      "plazo": "20 + 20",
+      "longitudLt": "10 a 12",
+      "ambiental": "MIA",
+      "social": "EVIS",
+      "nota": ""
+    },
+    "solitario": {
+      "proyecto": "SOLITARIO",
+      "tramites": {
+        "DI_P": {},
+        "DI_LT": {},
+        "A_MIA_P": {
+          "inicio": "2026-10-16"
+        },
+        "A_MIA_LT": {
+          "inicio": "2026-11-11"
+        },
+        "A_ETJ_P": {
+          "inicio": "2026-12-18"
+        },
+        "A_ETJ_LT": {},
+        "S_MISSE_C": {
+          "obtencion": "2026-11-04"
+        },
+        "S_MISSE_LT": {
+          "obtencion": "2026-11-04"
+        },
+        "S_CONS": {},
+        "INAH_C": {
+          "inicio": "2026-11-19"
+        },
+        "INAH_LT": {},
+        "PEMEX_C": {
+          "obtencion": "2026-12-09"
+        },
+        "PEMEX_LT": {
+          "obtencion": "2026-12-09"
+        },
+        "CONA_C": {
+          "inicio": "2026-07-17",
+          "corta": {
+            "texto": "Se ingresaron: dictamen de no afectación (17 de julio, Cuenca Noroeste); tres permisos de obras (08 de octubre) y no requerimiento de título de concesión (30 de octubre), ambos ante Península de Baja California. El socio pide apoyo: desde el 30 de octubre no tiene respuesta.",
+            "base": "Para la central se ingresaron los siguientes trámites. Dictamen de no afectación (17 de julio se ingresó) ante el Organismo de Cuenca Noroeste. Tres Permisos de obras (08 de octubre se ingresaron), ante el Organismo de Península de Baja California. Uno es un permiso de ocupación con un canal y dos son de cruzamiento. No requerimiento de título de concesión (30 de octubre se ingresó), ante el Organismo de Península de Baja California. El socio solicita apoyo para dar seguimiento a los trámites ingresados, toda vez que desde el 30 de octubre se envió solicitud de respuesta y a la fecha no se tiene."
+          }
+        },
+        "CONA_LT": {},
+        "AFAC_C": {
+          "inicio": "2026-09-30"
+        },
+        "AFAC_LT": {
+          "inicio": "2026-09-30"
+        }
+      },
+      "plazas": "300",
+      "ruta": "Homologar la capacidad del BESS, derechos inmobiliarios de LT, MIA de LT, ETJ central y LT, Cruce con el Gasoducto de Centauro del Norte y Licencia de Construcción.",
+      "superficie": "500",
+      "plazo": "30 + 10",
+      "longitudLt": "19.7",
+      "ambiental": "MIA",
+      "social": "EVIS",
+      "nota": ""
+    },
+    "alvaro-obregon": {
+      "proyecto": "ÁLVARO OBREGÓN",
+      "tramites": {
+        "DI_P": {},
+        "DI_LT": {},
+        "A_MIA_P": {
+          "obtencion": "2026-12-10"
+        },
+        "A_MIA_LT": {
+          "obtencion": "2026-12-10"
+        },
+        "A_ETJ_P": {
+          "inicio": "2026-11-13"
+        },
+        "A_ETJ_LT": {
+          "inicio": "2026-11-13"
+        },
+        "S_MISSE_C": {
+          "obtencion": "2026-09-30"
+        },
+        "S_MISSE_LT": {
+          "obtencion": "2026-09-30"
+        },
+        "S_CONS": {},
+        "INAH_C": {
+          "inicio": "2026-08-10"
+        },
+        "INAH_LT": {
+          "inicio": "2026-08-10"
+        },
+        "PEMEX_C": {
+          "obtencion": "2026-02-25"
+        },
+        "PEMEX_LT": {
+          "obtencion": "2026-02-25"
+        },
+        "CONA_C": {
+          "obtencion": "2026-10-21"
+        },
+        "CONA_LT": {
+          "obtencion": "2026-10-21"
+        },
+        "AFAC_C": {
+          "obtencion": "2026-11-11"
+        },
+        "AFAC_LT": {
+          "obtencion": "2026-11-11"
+        }
+      },
+      "plazas": "200",
+      "ruta": "ETJ (requerimiento), INAH (respuesta del Consejo), Estudios de Interconexión (fibra óptica 167 km y costos de obras de interconexión) y Licencia de Construcción.",
+      "superficie": "255",
+      "plazo": "30",
+      "longitudLt": "0.4",
+      "ambiental": "MIA",
+      "social": "MISSE",
+      "nota": ""
+    },
+    "cfv-las-garzas": {
+      "proyecto": "CFV LAS GARZAS",
+      "tramites": {
+        "DI_P": {},
+        "DI_LT": {},
+        "A_MIA_P": {
+          "inicio": "2026-07-24"
+        },
+        "A_MIA_LT": {
+          "previsto": "2027-01-31"
+        },
+        "A_ETJ_P": {
+          "previsto": "2026-12-15"
+        },
+        "A_ETJ_LT": {
+          "previsto": "2027-02-26"
+        },
+        "S_MISSE_C": {
+          "inicio": "2026-11-30"
+        },
+        "S_MISSE_LT": {
+          "previsto": "2027-01-31"
+        },
+        "S_CONS": {},
+        "INAH_C": {
+          "inicio": "2026-11-17"
+        },
+        "INAH_LT": {
+          "previsto": "2027-01-31"
+        },
+        "PEMEX_C": {
+          "obtencion": "2026-12-09"
+        },
+        "PEMEX_LT": {
+          "obtencion": "2026-12-09"
+        },
+        "CONA_C": {
+          "obtencion": "2026-11-26"
+        },
+        "CONA_LT": {
+          "previsto": "2027-01-31"
+        },
+        "AFAC_C": {
+          "inicio": "2026-12-10"
+        },
+        "AFAC_LT": {
+          "inicio": "2026-12-10"
+        }
+      },
+      "plazas": "300 a 350",
+      "ruta": "Concluir derechos inmobiliarios e ingreso de ETJ.",
+      "superficie": "700",
+      "plazo": "20 + 20",
+      "longitudLt": "13.4",
+      "ambiental": "MIA",
+      "social": "MISSE",
+      "nota": "Se realizará un convenio modificatorio para actualizar las fechas del contrato."
+    },
+    "don-humberto": {
+      "proyecto": "DON HUMBERTO",
+      "tramites": {
+        "DI_P": {},
+        "DI_LT": {},
+        "A_MIA_P": {
+          "inicio": "2026-09-02"
+        },
+        "A_MIA_LT": {
+          "inicio": "2026-09-02"
+        },
+        "A_ETJ_P": {},
+        "A_ETJ_LT": {},
+        "S_MISSE_C": {
+          "obtencion": "2026-10-14"
+        },
+        "S_MISSE_LT": {
+          "obtencion": "2026-10-14"
+        },
+        "S_CONS": {},
+        "INAH_C": {
+          "obtencion": "2026-10-02"
+        },
+        "INAH_LT": {
+          "obtencion": "2026-10-02"
+        },
+        "PEMEX_C": {
+          "obtencion": "2026-09-24"
+        },
+        "PEMEX_LT": {
+          "obtencion": "2026-09-24"
+        },
+        "CONA_C": {
+          "inicio": "2026-10-28"
+        },
+        "CONA_LT": {
+          "inicio": "2026-10-28"
+        },
+        "AFAC_C": {
+          "inicio": "2026-09-25"
+        },
+        "AFAC_LT": {
+          "inicio": "2026-09-25"
+        }
+      },
+      "plazas": "150",
+      "ruta": "Concluir Derechos inmobiliarios y Licencia de Construcción.",
+      "superficie": "40",
+      "plazo": "20 + 20",
+      "longitudLt": "1.5",
+      "ambiental": "MIA",
+      "social": "EVIS",
+      "nota": ""
+    },
+    "los-girasoles": {
+      "proyecto": "LOS GIRASOLES",
+      "tramites": {
+        "DI_P": {},
+        "DI_LT": {},
+        "A_MIA_P": {
+          "obtencion": "2026-11-03"
+        },
+        "A_MIA_LT": {
+          "obtencion": "2026-11-03"
+        },
+        "A_ETJ_P": {
+          "inicio": "2026-11-25"
+        },
+        "A_ETJ_LT": {
+          "inicio": "2026-11-25"
+        },
+        "S_MISSE_C": {
+          "obtencion": "2026-10-30"
+        },
+        "S_MISSE_LT": {
+          "obtencion": "2026-10-30"
+        },
+        "S_CONS": {
+          "inicio": "2026-11-06",
+          "obtencion": "2026-12-02"
+        },
+        "INAH_C": {
+          "inicio": "2026-10-27"
+        },
+        "INAH_LT": {
+          "inicio": "2026-10-27"
+        },
+        "PEMEX_C": {
+          "obtencion": "2026-08-06"
+        },
+        "PEMEX_LT": {
+          "obtencion": "2026-08-06"
+        },
+        "CONA_C": {
+          "inicio": "2026-11-18"
+        },
+        "CONA_LT": {
+          "inicio": "2026-11-18"
+        },
+        "AFAC_C": {
+          "obtencion": "2026-10-09"
+        },
+        "AFAC_LT": {
+          "obtencion": "2026-10-09"
+        }
+      },
+      "plazas": "200",
+      "ruta": "INAH y Licencia de Construcción.",
+      "superficie": "231.76",
+      "plazo": "",
+      "longitudLt": "0.15",
+      "ambiental": "MIA",
+      "social": "MISSE",
+      "nota": ""
+    },
+    "solar-energia-tres-hermanos": {
+      "proyecto": "SOLAR ENERGÍA TRES HERMANOS",
+      "tramites": {
+        "DI_P": {},
+        "DI_LT": {},
+        "A_MIA_P": {
+          "obtencion": "2026-12-15"
+        },
+        "A_MIA_LT": {
+          "inicio": "2026-11-25"
+        },
+        "A_ETJ_P": {},
+        "A_ETJ_LT": {},
+        "S_MISSE_C": {
+          "obtencion": "2026-11-06"
+        },
+        "S_MISSE_LT": {
+          "obtencion": "2026-11-06"
+        },
+        "S_CONS": {
+          "previsto": "ene-2027"
+        },
+        "INAH_C": {},
+        "INAH_LT": {},
+        "PEMEX_C": {
+          "obtencion": "2026-08-11"
+        },
+        "PEMEX_LT": {},
+        "CONA_C": {
+          "obtencion": "2026-11-25"
+        },
+        "CONA_LT": {
+          "corta": {
+            "texto": "El trazo de la LT tendrá 9 cruces sobre cauces de aguas nacionales. Antes de cualquier obra, CONAGUA pide los trámites CONAGUA-02-002 (permiso para obras en cauces y zonas federales) y CONAGUA-01-006 (concesión de terrenos federales). Es requisito contar con el resolutivo de impacto ambiental.",
+            "base": "se identificó que el trazo de la LT que saldrá del parque fotovoltaico, hacia una subestación existente paralela al trazo de la carretera Los Reyes, Mex., - Zacatepec, Pue., involucrará le ejecución de 9 (nueve) cruces sobre cauces de corrientes que conducen aguas nacionales, por lo que CONAGUA menciona “me permito conminarla a que predio a la ejecución de cualquier tipo de Obra, que involucre el emplear el cauce y la zona federal de las corrientes en comento, se presenten los siguientes tramites: CONAGUA-02-002 \"Permiso para realizar ras de infraestructura hidráulica en cauces y zonas federales\", así como el trámite CONAGUA-01-006 \"Concesión para la ocupación de terrenos federales cuya administración competa a la Comisión Nacional del Agua\". Es requisito para realizar el trámite contar con el resolutivo de impacto ambiental.”"
+          }
+        },
+        "AFAC_C": {
+          "previsto": "ene-2027"
+        },
+        "AFAC_LT": {
+          "previsto": "2026-12-18"
+        }
+      },
+      "plazas": "150",
+      "ruta": "Consulta indígena, INAH, definición del trazo de la LT y trámites relativos a la LT. Licencia de Construcción.",
+      "superficie": "147",
+      "plazo": "20 + 20",
+      "longitudLt": "11",
+      "ambiental": "MIA",
+      "social": "MISSE",
+      "nota": ""
+    },
+    "selka-power-plant-i": {
+      "proyecto": "SELKA POWER PLANT I",
+      "tramites": {
+        "DI_P": {},
+        "DI_LT": {},
+        "A_MIA_P": {
+          "obtencion": "2026-12-03"
+        },
+        "A_MIA_LT": {
+          "obtencion": "2026-12-03"
+        },
+        "A_ETJ_P": {},
+        "A_ETJ_LT": {},
+        "S_MISSE_C": {
+          "obtencion": "2026-12-01"
+        },
+        "S_MISSE_LT": {},
+        "S_CONS": {},
+        "INAH_C": {
+          "obtencion": "2026-08-06"
+        },
+        "INAH_LT": {},
+        "PEMEX_C": {
+          "obtencion": "2026-08-25"
+        },
+        "PEMEX_LT": {},
+        "CONA_C": {
+          "inicio": "2026-09-18"
+        },
+        "CONA_LT": {},
+        "AFAC_C": {},
+        "AFAC_LT": {}
+      },
+      "plazas": "150 a 200",
+      "ruta": "AFAC, definición de la LT y trámites relativos a la LT. Licencia de Construcción.",
+      "superficie": "233.5",
+      "plazo": "25 + 5",
+      "longitudLt": "11.2",
+      "ambiental": "MIA",
+      "social": "MISSE",
+      "nota": ""
+    },
+    "central-fotovoltaica-quasara": {
+      "proyecto": "CENTRAL FOTOVOLTAICA QUASARA",
+      "tramites": {
+        "DI_P": {},
+        "DI_LT": {},
+        "A_MIA_P": {
+          "inicio": "2026-10-30"
+        },
+        "A_MIA_LT": {},
+        "A_ETJ_P": {
+          "inicio": "2026-10-29"
+        },
+        "A_ETJ_LT": {},
+        "S_MISSE_C": {
+          "inicio": "2026-10-29"
+        },
+        "S_MISSE_LT": {},
+        "S_CONS": {},
+        "INAH_C": {
+          "inicio": "2026-10-06"
+        },
+        "INAH_LT": {},
+        "PEMEX_C": {
+          "inicio": "2026-10-01"
+        },
+        "PEMEX_LT": {
+          "inicio": "2026-10-01"
+        },
+        "CONA_C": {
+          "inicio": "2026-10-14"
+        },
+        "CONA_LT": {},
+        "AFAC_C": {
+          "inicio": "2026-10-30"
+        },
+        "AFAC_LT": {}
+      },
+      "plazas": "700",
+      "ruta": "Definición de LT, INAH y MIA. Licencia de Construcción.",
+      "superficie": "550",
+      "plazo": "Predio del socio",
+      "longitudLt": "3.3",
+      "ambiental": "MIA",
+      "social": "MISSE",
+      "nota": ""
+    },
+    "sierra-madre-el-chorro-2da-ronda": {
+      "proyecto": "SIERRA MADRE [EL CHORRO] (2DA RONDA)",
+      "tramites": {
+        "DI_P": {},
+        "DI_LT": {},
+        "A_MIA_P": {
+          "previsto": "feb-2027"
+        },
+        "A_MIA_LT": {
+          "previsto": "feb-2027"
+        },
+        "A_ETJ_P": {},
+        "A_ETJ_LT": {},
+        "S_MISSE_C": {},
+        "S_MISSE_LT": {},
+        "S_CONS": {},
+        "INAH_C": {},
+        "INAH_LT": {},
+        "PEMEX_C": {},
+        "PEMEX_LT": {},
+        "CONA_C": {},
+        "CONA_LT": {},
+        "AFAC_C": {},
+        "AFAC_LT": {}
+      },
+      "plazas": "",
+      "ruta": "Formalización del contrato.",
+      "superficie": "9,000",
+      "plazo": "",
+      "longitudLt": "2 a 5",
+      "ambiental": "MIA",
+      "social": "MISSE",
+      "nota": "Entra en la segunda convocatoria. Contrato por formalizar."
+    },
+    "delaro-2da-ronda": {
+      "proyecto": "DELARO (2DA RONDA)",
+      "tramites": {
+        "DI_P": {},
+        "DI_LT": {},
+        "A_MIA_P": {
+          "previsto": "2026-12-15"
+        },
+        "A_MIA_LT": {
+          "obtencion": "2026-08-20"
+        },
+        "A_ETJ_P": {},
+        "A_ETJ_LT": {},
+        "S_MISSE_C": {},
+        "S_MISSE_LT": {},
+        "S_CONS": {},
+        "INAH_C": {
+          "obtencion": "2026-10-19"
+        },
+        "INAH_LT": {
+          "obtencion": "2026-10-19"
+        },
+        "PEMEX_C": {
+          "inicio": "2026-10-02"
+        },
+        "PEMEX_LT": {
+          "inicio": "2026-10-02"
+        },
+        "CONA_C": {
+          "inicio": "2026-10-06"
+        },
+        "CONA_LT": {
+          "inicio": "2026-10-06"
+        },
+        "AFAC_C": {
+          "inicio": "2026-11-18"
+        },
+        "AFAC_LT": {
+          "inicio": "2026-11-18"
+        }
+      },
+      "plazas": "300",
+      "ruta": "Formalización del contrato.",
+      "superficie": "3,313",
+      "plazo": "Vigente a 2055",
+      "longitudLt": "36",
+      "ambiental": "DTU",
+      "social": "MISSE",
+      "nota": "Entra en la segunda convocatoria. Contrato por formalizar."
+    },
+    "el-guajillo": {
+      "proyecto": "EL GUAJILLO",
+      "tramites": {
+        "DI_P": {},
+        "DI_LT": {},
+        "A_MIA_P": {
+          "inicio": "2026-11-27"
+        },
+        "A_MIA_LT": {},
+        "A_ETJ_P": {
+          "previsto": "2027-01-15"
+        },
+        "A_ETJ_LT": {},
+        "S_MISSE_C": {
+          "inicio": "2026-12-04"
+        },
+        "S_MISSE_LT": {},
+        "S_CONS": {},
+        "INAH_C": {
+          "inicio": "2026-10-01"
+        },
+        "INAH_LT": {},
+        "PEMEX_C": {
+          "obtencion": "2026-12-09"
+        },
+        "PEMEX_LT": {},
+        "CONA_C": {
+          "obtencion": "2026-10-16"
+        },
+        "CONA_LT": {},
+        "AFAC_C": {
+          "previsto": "ene-2027"
+        },
+        "AFAC_LT": {}
+      },
+      "plazas": "800 a 900",
+      "ruta": "LT - definición del trazo, derechos inmobiliarios y todos los trámites. Licencia de Construcción.",
+      "superficie": "8,436",
+      "plazo": "25 + 10",
+      "longitudLt": "44 + 118",
+      "ambiental": "MIA",
+      "social": "MISSE",
+      "nota": "Comparte la SE Colectora con Montecristo y Santa Gertrudis."
+    },
+    "energeo-los-molinos": {
+      "proyecto": "ENERGEO LOS MOLINOS",
+      "tramites": {
+        "DI_P": {},
+        "DI_LT": {},
+        "A_MIA_P": {
+          "obtencion": "2026-10-30"
+        },
+        "A_MIA_LT": {
+          "obtencion": "2026-10-30"
+        },
+        "A_ETJ_P": {},
+        "A_ETJ_LT": {
+          "inicio": "2026-10-09"
+        },
+        "S_MISSE_C": {
+          "obtencion": "2026-12-16"
+        },
+        "S_MISSE_LT": {
+          "obtencion": "2026-12-16"
+        },
+        "S_CONS": {},
+        "INAH_C": {
+          "obtencion": "2026-11-12"
+        },
+        "INAH_LT": {
+          "obtencion": "2026-11-12"
+        },
+        "PEMEX_C": {
+          "obtencion": "2026-10-01"
+        },
+        "PEMEX_LT": {
+          "obtencion": "2026-10-01"
+        },
+        "CONA_C": {
+          "inicio": "2026-10-06"
+        },
+        "CONA_LT": {
+          "inicio": "2026-10-06"
+        },
+        "AFAC_C": {
+          "obtencion": "2026-12-04"
+        },
+        "AFAC_LT": {
+          "obtencion": "2026-12-04"
+        }
+      },
+      "plazas": "350 a 400",
+      "ruta": "ETJ (pago del Fondo Forestal), Estudios de Interconexión (montos de obras de refuerzo) y Licencia de Construcción.",
+      "superficie": "3,000",
+      "plazo": "30 prorrogables",
+      "longitudLt": "17",
+      "ambiental": "MIA",
+      "social": "EVIS",
+      "nota": ""
+    },
+    "montecristo": {
+      "proyecto": "MONTECRISTO",
+      "tramites": {
+        "DI_P": {},
+        "DI_LT": {},
+        "A_MIA_P": {
+          "inicio": "2026-10-08"
+        },
+        "A_MIA_LT": {},
+        "A_ETJ_P": {
+          "previsto": "dic-2026"
+        },
+        "A_ETJ_LT": {},
+        "S_MISSE_C": {
+          "inicio": "2026-10-31"
+        },
+        "S_MISSE_LT": {},
+        "S_CONS": {},
+        "INAH_C": {
+          "obtencion": "2026-11-19"
+        },
+        "INAH_LT": {},
+        "PEMEX_C": {
+          "obtencion": "2026-10-20"
+        },
+        "PEMEX_LT": {},
+        "CONA_C": {
+          "previsto": "2026-12-15"
+        },
+        "CONA_LT": {},
+        "AFAC_C": {
+          "obtencion": "2026-10-30"
+        },
+        "AFAC_LT": {}
+      },
+      "plazas": "700 a 800",
+      "ruta": "LT - definición del trazo, derechos inmobiliarios y todos los trámites. Licencia de Construcción.",
+      "superficie": "8,700",
+      "plazo": "30 prorrogables",
+      "longitudLt": "66 + 118",
+      "ambiental": "MIA",
+      "social": "MISSE",
+      "nota": "Comparte la SE Colectora con El Guajillo y Santa Gertrudis."
+    },
+    "santa-gertrudis": {
+      "proyecto": "SANTA GERTRUDIS",
+      "tramites": {
+        "DI_P": {},
+        "DI_LT": {},
+        "A_MIA_P": {
+          "inicio": "2026-09-25"
+        },
+        "A_MIA_LT": {},
+        "A_ETJ_P": {
+          "previsto": "2026-12-15"
+        },
+        "A_ETJ_LT": {},
+        "S_MISSE_C": {
+          "inicio": "2026-10-07"
+        },
+        "S_MISSE_LT": {},
+        "S_CONS": {},
+        "INAH_C": {
+          "obtencion": "2026-12-03"
+        },
+        "INAH_LT": {},
+        "PEMEX_C": {
+          "obtencion": "2026-11-17"
+        },
+        "PEMEX_LT": {},
+        "CONA_C": {
+          "inicio": "2026-10-29"
+        },
+        "CONA_LT": {},
+        "AFAC_C": {
+          "inicio": "2026-10-13"
+        },
+        "AFAC_LT": {}
+      },
+      "plazas": "800 a 900",
+      "ruta": "LT - definición del trazo, derechos inmobiliarios y todos los trámites. Licencia de Construcción.",
+      "superficie": "7,000",
+      "plazo": "25 + 10",
+      "longitudLt": "44 + 118",
+      "ambiental": "MIA",
+      "social": "MISSE",
+      "nota": "Comparte la SE Colectora con Montecristo y El Guajillo."
+    },
+    "sol-de-sonora-70": {
+      "proyecto": "SOL DE SONORA - 70",
+      "tramites": {
+        "DI_P": {},
+        "DI_LT": {},
+        "A_MIA_P": {
+          "inicio": "2026-11-25"
+        },
+        "A_MIA_LT": {
+          "inicio": "2026-11-25"
+        },
+        "A_ETJ_P": {
+          "previsto": "2026-12-18"
+        },
+        "A_ETJ_LT": {
+          "previsto": "2026-12-18"
+        },
+        "S_MISSE_C": {
+          "obtencion": "2026-12-16"
+        },
+        "S_MISSE_LT": {
+          "obtencion": "2026-12-16"
+        },
+        "S_CONS": {},
+        "INAH_C": {
+          "obtencion": "2026-11-09"
+        },
+        "INAH_LT": {
+          "obtencion": "2026-11-09"
+        },
+        "PEMEX_C": {
+          "obtencion": "2026-10-14"
+        },
+        "PEMEX_LT": {
+          "obtencion": "2026-10-14"
+        },
+        "CONA_C": {
+          "inicio": "2026-11-04"
+        },
+        "CONA_LT": {
+          "inicio": "2026-11-04"
+        },
+        "AFAC_C": {
+          "obtencion": "2026-12-04"
+        },
+        "AFAC_LT": {
+          "obtencion": "2026-12-04"
+        }
+      },
+      "plazas": "200 a 250",
+      "ruta": "Seguimiento de ETJ (escrito de exención) y Licencia de Construcción.",
+      "superficie": "156",
+      "plazo": "20",
+      "longitudLt": "2.4",
+      "ambiental": "MIA",
+      "social": "EVIS",
+      "nota": ""
+    }
+  }
+}
