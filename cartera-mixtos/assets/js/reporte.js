@@ -504,15 +504,16 @@
   }
 
   function init({ proyectos, fecha }) {
-    const btn = document.getElementById("reporte-btn");
-    if (!btn) return;
-    const etiqueta = btn.querySelector("span");
-    btn.disabled = false;
-    btn.addEventListener("click", async () => {
-      btn.disabled = true;
-      btn.classList.add("is-generando"); // el ícono se vuelve un círculo girando
-      const antes = etiqueta.textContent;
-      etiqueta.textContent = "Generando…";
+    // El de la barra superior (computadora) y el de la barra de abajo (celular).
+    const botones = Array.from(document.querySelectorAll("[data-reporte]"));
+    const generando = (si) =>
+      botones.forEach((b) => {
+        b.disabled = si;
+        b.classList.toggle("is-generando", si); // el ícono se vuelve un círculo girando
+        b.querySelector("span").textContent = si ? "Generando…" : "Reporte";
+      });
+    const generar = async () => {
+      generando(true);
       try {
         const [jsPDF, logo] = await Promise.all([cargarJsPdf(), cargarLogo()]);
         const pdf = crearPdf(jsPDF, filas(proyectos()), { logo, fecha });
@@ -523,10 +524,12 @@
         console.error(err);
         global.alert("No se pudo generar el reporte. Revisa tu conexión e inténtalo de nuevo.");
       } finally {
-        etiqueta.textContent = antes;
-        btn.classList.remove("is-generando");
-        btn.disabled = false;
+        generando(false);
       }
+    };
+    botones.forEach((b) => {
+      b.disabled = false;
+      b.addEventListener("click", generar);
     });
   }
 

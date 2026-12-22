@@ -491,3 +491,17 @@ test("2da ronda: sus tarjetas se ven, pero no cuentan en indicadores, gráficas 
   await page.locator("#consulta-btn").click();
   await expect(page.locator("#cq-total")).toContainText(`de ${cuentan} proyectos`);
 });
+
+test("celular: con un filtro puesto, la fecha no se encima con los botones de arriba", async ({ page }) => {
+  for (const width of [360, 390, 402]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto("/cartera-mixtos/?tab=resumen&grupo=A");
+    await cargado(page);
+    await expect(page.locator("#filter-count")).toBeVisible();
+    const fecha = await page.locator("#data-date").boundingBox();
+    const buscar = await page.locator(".topbar__search").boundingBox();
+    expect(fecha.x + fecha.width).toBeLessThanOrEqual(buscar.x);
+    // Y se lee completa, sin recortarse.
+    expect(await page.locator("#data-date").evaluate((e) => e.scrollWidth <= e.clientWidth)).toBe(true);
+  }
+});
