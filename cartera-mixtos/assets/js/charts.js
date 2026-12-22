@@ -16,20 +16,32 @@
     Chart.register(global.ChartDataLabels);
   }
 
+  // Misma letra y tinta que el resto de la página.
+  Chart.defaults.font.family = getComputedStyle(document.documentElement).getPropertyValue("--font").trim() || "Inter, system-ui, sans-serif";
+  Chart.defaults.color = "#5f6966";
+
+  // Línea vertical en el corte señalado (gráficas de evolución).
+  const guia = {
+    id: "guia",
+    beforeDatasetsDraw(chart) {
+      const activo = chart.getActiveElements()[0];
+      if (!activo) return;
+      const { ctx, chartArea: a } = chart;
+      ctx.save();
+      ctx.strokeStyle = "#aab3af";
+      ctx.beginPath();
+      ctx.moveTo(activo.element.x, a.top);
+      ctx.lineTo(activo.element.x, a.bottom);
+      ctx.stroke();
+      ctx.restore();
+    },
+  };
+
   function destroy(key) {
     if (instances[key]) {
       instances[key].destroy();
       delete instances[key];
     }
-  }
-
-  function countBy(projects, keyFn) {
-    const map = new Map();
-    projects.forEach((p) => {
-      const k = keyFn(p) || "Sin dato";
-      map.set(k, (map.get(k) || 0) + 1);
-    });
-    return map;
   }
 
   /** Texto alternativo de la gráfica (lectores de pantalla): sus números. */
@@ -39,49 +51,79 @@
   }
   const proyectos = (n) => `${n} proyecto${n === 1 ? "" : "s"}`;
 
-  function renderGrupoChart(canvasId, projects) {
-    destroy(canvasId);
-    const counts = { A: 0, B: 0, C: 0 };
-    projects.forEach((p) => {
-      if (counts[p.grupo] !== undefined) counts[p.grupo]++;
-    });
+  // "FV - Fotovoltaica" -> "FV" para la leyenda.
+  const corto = (tecnologia) => String(tecnologia).split(" - ")[0].trim() || tecnologia;
+  // Color fijo por tecnología (no depende de cuál va primero): así no
+  // cambia al filtrar ni se confunde con el dorado del Grupo B.
+  const COLOR_TEC = { fotovoltaica: "#2e534f", eolica: "#4a86c5" };
+  const colorTec = (t) => COLOR_TEC[Object.keys(COLOR_TEC).find((k) => sinAcentos(t).includes(k))] || "#8b9693";
+  const sinAcentos = (t) => String(t).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const entero = (n) => Math.round(n).toLocaleString("es-MX");
+
+  /**
+   * Rueda con el valor dentro de cada segmento, el total al centro y el
+   * porcentaje en la leyenda ("■ A 45%").
+   * partes: [{ nombre, corto, color, valor, detalle }]
+   */
+  function rueda(canvasId, titulo, partes, unidad) {
     const ctx = document.getElementById(canvasId);
-    describir(ctx, "Distribución por grupo de atención", ["A", "B", "C"].map((g) => `Grupo ${g}, ${proyectos(counts[g])}`));
+    if (!ctx) return;
+    destroy(canvasId);
+    const total = partes.reduce((s, x) => s + x.valor, 0);
+    const pct = (v) => (total ? `${Math.round((v / total) * 100)}%` : "—");
+    describir(ctx, titulo, partes.map((x) => `${x.nombre}, ${x.detalle}`));
     instances[canvasId] = new Chart(ctx, {
       type: "doughnut",
       data: {
-        labels: ["A", "B", "C"].map((g) => `Grupo ${g}`),
+        labels: partes.map((x) => x.nombre),
         datasets: [
           {
-            data: [counts.A, counts.B, counts.C],
-            backgroundColor: [GRUPO_INFO.A.color, GRUPO_INFO.B.color, GRUPO_INFO.C.color],
-            borderWidth: 0,
+            data: partes.map((x) => x.valor),
+            backgroundColor: partes.map((x) => x.color),
+            // Separación blanca entre segmentos (si hay más de uno).
+            borderColor: "#ffffff",
+            borderWidth: partes.filter((x) => x.valor).length > 1 ? 2 : 0,
+            hoverBorderColor: "#ffffff",
+            hoverOffset: 5,
           },
         ],
       },
       options: {
         maintainAspectRatio: false,
-        cutout: "68%",
+        cutout: "54%",
+        layout: { padding: 4 },
         plugins: {
-          legend: { display: false }, // leyenda propia en una sola fila (abajo)
-          // Muestra el número dentro de cada segmento de forma permanente.
+          legend: { display: false },
+          tooltip: { callbacks: { label: (item) => `${partes[item.dataIndex].detalle} · ${pct(item.raw)}` } },
           datalabels: {
             color: "#ffffff",
-            font: { weight: "700", size: 13 },
-            formatter: (value) => (value > 0 ? value : ""),
+            font: { weight: "700", size: total >= 1000 ? 11 : 12 },
+            // Solo si cabe en el segmento; si no, se lee al tocarlo.
+            formatter: (v) => (total && v / total >= 0.07 ? entero(v) : ""),
           },
         },
       },
+      plugins: [
+        {
+          id: "totalCentro",
+          afterDraw(chart) {
+            const { ctx: c, chartArea: a } = chart;
+            const x = (a.left + a.right) / 2;
+            const y = (a.top + a.bottom) / 2;
+            c.save();
+            c.textAlign = "center";
+            c.fillStyle = "#1a2422";
+            c.font = `700 19px ${Chart.defaults.font.family}`;
+            c.fillText(entero(total), x, y + 3);
+            c.fillStyle = "#5f6966";
+            c.font = `600 11px ${Chart.defaults.font.family}`;
+            c.fillText(unidad, x, y + 18);
+            c.restore();
+          },
+        },
+      ],
     });
-    leyendaGrupos(ctx, counts);
-  }
-
-  /**
-   * Leyenda de la rueda en una sola fila: "■ A · 8  ■ B · 11  ■ C · 21"
-   * (en pantallas amplias, "Grupo A · 8"). Va debajo de la gráfica.
-   */
-  function leyendaGrupos(canvas, counts) {
-    const wrap = canvas.parentElement;
+    const wrap = ctx.parentElement;
     let el = wrap.nextElementSibling;
     if (!el || !el.classList.contains("dona-leyenda")) {
       el = document.createElement("div");
@@ -89,50 +131,32 @@
       el.setAttribute("aria-hidden", "true"); // los números ya están en la descripción de la gráfica
       wrap.after(el);
     }
-    el.innerHTML = ["A", "B", "C"]
-      .map((g) => `<span class="dona-leyenda__item"><i style="background:${GRUPO_INFO[g].color}"></i><span class="dona-leyenda__g">Grupo </span>${g} · ${counts[g]}</span>`)
+    el.innerHTML = partes
+      .map((x) => `<span class="dona-leyenda__item"><i style="background:${x.color}"></i>${x.prefijo ? `<span class="dona-leyenda__g">${x.prefijo} </span>` : ""}${esc(x.corto)} ${pct(x.valor)}</span>`)
       .join("");
   }
 
-  // "FV - Fotovoltaica" -> "FV" para el eje (la tarjeta es angosta); el
-  // nombre completo sale al tocar la barra.
-  const corto = (tecnologia) => String(tecnologia).split(" - ")[0].trim() || tecnologia;
-
-  function renderTecnologiaChart(canvasId, projects) {
-    destroy(canvasId);
-    const counts = countBy(projects, (p) => p.tecnologia);
-    const labels = Array.from(counts.keys());
-    const data = Array.from(counts.values());
-    const ctx = document.getElementById(canvasId);
-    describir(ctx, "Proyectos por tecnología", labels.map((l, i) => `${l}, ${proyectos(data[i])}`));
-    instances[canvasId] = new Chart(ctx, {
-      type: "bar",
-      data: {
-        labels: labels.map(corto),
-        datasets: [{ data, backgroundColor: "#2e534f", borderRadius: 4, maxBarThickness: 34 }],
-      },
-      options: {
-        maintainAspectRatio: false,
-        layout: { padding: { top: 18 } },
-        plugins: {
-          legend: { display: false },
-          tooltip: { callbacks: { title: (items) => labels[items[0].dataIndex] } },
-          // Muestra el número al final de cada barra de forma permanente.
-          datalabels: {
-            anchor: "end",
-            align: "end",
-            clamp: true,
-            color: "#3d4a47",
-            font: { weight: "700", size: 11.5 },
-            formatter: (value) => value,
-          },
-        },
-        scales: {
-          x: { grid: { display: false } },
-          y: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: "#eef1f0" } },
-        },
-      },
+  const partesGrupo = (projects, valor, detalle) =>
+    ["A", "B", "C"].map((g) => {
+      const l = projects.filter((p) => p.grupo === g);
+      return { nombre: `Grupo ${g}`, prefijo: "Grupo", corto: g, color: GRUPO_INFO[g].color, valor: valor(l), detalle: detalle(l) };
     });
+  function partesTecnologia(projects, valor, detalle) {
+    const tecs = new Map();
+    projects.forEach((p) => {
+      const k = p.tecnologia || "Sin dato";
+      tecs.set(k, [...(tecs.get(k) || []), p]);
+    });
+    return Array.from(tecs, ([k, l]) => ({ nombre: k, corto: corto(k), color: colorTec(k), valor: valor(l), detalle: detalle(l) })).sort((a, b) => b.valor - a.valor);
+  }
+  const cuenta = (l) => l.length;
+  const cuentaTexto = (l) => proyectos(l.length);
+
+  function renderGrupoChart(canvasId, projects) {
+    rueda(canvasId, "Distribución por grupo de atención", partesGrupo(projects, cuenta, cuentaTexto), "proyectos");
+  }
+  function renderTecnologiaChart(canvasId, projects) {
+    rueda(canvasId, "Proyectos por tecnología", partesTecnologia(projects, cuenta, cuentaTexto), "proyectos");
   }
 
   /**
@@ -175,100 +199,33 @@
   }
 
   // ------------------------------------------------ MW (ruedas)
-  const mw = (n) => `${Math.round(n).toLocaleString("es-MX")} MW`;
-  const COLORES_TEC = ["#2e534f", "#b6893a", "#6f9fd8", "#9b6bb5", "#d96b6b", "#7fae4f"];
-
-  /** Rueda de MW con leyenda propia en una fila ("■ A · 3,120 MW"). */
-  function ruedaMw(canvasId, titulo, partes) {
-    const ctx = document.getElementById(canvasId);
-    if (!ctx) return;
-    destroy(canvasId);
-    const total = partes.reduce((s, x) => s + x.mw, 0);
-    describir(ctx, titulo, partes.map((x) => `${x.nombre}, ${mw(x.mw)} (${proyectos(x.n)})`));
-    instances[canvasId] = new Chart(ctx, {
-      type: "doughnut",
-      data: {
-        labels: partes.map((x) => x.nombre),
-        datasets: [{ data: partes.map((x) => x.mw), backgroundColor: partes.map((x) => x.color), borderWidth: 0 }],
-      },
-      options: {
-        maintainAspectRatio: false,
-        cutout: "62%",
-        plugins: {
-          legend: { display: false },
-          tooltip: { callbacks: { label: (item) => `${mw(item.raw)} · ${proyectos(partes[item.dataIndex].n)}` } },
-          datalabels: {
-            color: "#ffffff",
-            font: { weight: "700", size: 11 },
-            // MW dentro del segmento (si cabe); el porcentaje va en la leyenda.
-            formatter: (v) => (total && v / total >= 0.07 ? Math.round(v).toLocaleString("es-MX") : ""),
-          },
-        },
-      },
-      plugins: [
-        {
-          id: "totalCentro",
-          afterDraw(chart) {
-            const { ctx: c, chartArea: a } = chart;
-            c.save();
-            c.textAlign = "center";
-            c.fillStyle = "#1d2a27";
-            c.font = "800 15px Inter, system-ui, sans-serif";
-            c.fillText(Math.round(total).toLocaleString("es-MX"), (a.left + a.right) / 2, (a.top + a.bottom) / 2 + 2);
-            c.fillStyle = "#6b7a77";
-            c.font = "600 10.5px Inter, system-ui, sans-serif";
-            c.fillText("MW", (a.left + a.right) / 2, (a.top + a.bottom) / 2 + 16);
-            c.restore();
-          },
-        },
-      ],
-    });
-    const wrap = ctx.parentElement;
-    let el = wrap.nextElementSibling;
-    if (!el || !el.classList.contains("dona-leyenda")) {
-      el = document.createElement("div");
-      el.className = "dona-leyenda dona-leyenda--mw"; // con MW no cabe en una fila: se acomoda en varias
-      el.setAttribute("aria-hidden", "true");
-      wrap.after(el);
-    }
-    const pct = (v) => (total ? `${Math.round((v / total) * 100)}%` : "—");
-    el.innerHTML = partes.map((x) => `<span class="dona-leyenda__item"><i style="background:${x.color}"></i>${esc(x.corto || x.nombre)} · ${pct(x.mw)}</span>`).join("");
-  }
+  const mw = (n) => `${entero(n)} MW`;
+  const sumaMw = (l) => l.reduce((s, p) => s + p.capacidadNum, 0);
+  const mwTexto = (l) => `${mw(sumaMw(l))} (${proyectos(l.length)})`;
 
   function renderMwCharts(grupoId, tecId, projects) {
     const con = projects.filter((p) => Number.isFinite(p.capacidadNum));
-    const porGrupo = ["A", "B", "C"].map((g) => {
-      const l = con.filter((p) => p.grupo === g);
-      return { nombre: `Grupo ${g}`, corto: g, color: GRUPO_INFO[g].color, mw: l.reduce((s, p) => s + p.capacidadNum, 0), n: l.length };
-    });
-    const tecs = new Map();
-    con.forEach((p) => {
-      const k = p.tecnologia || "Sin dato";
-      const x = tecs.get(k) || { mw: 0, n: 0 };
-      x.mw += p.capacidadNum;
-      x.n++;
-      tecs.set(k, x);
-    });
-    const porTec = Array.from(tecs.entries())
-      .sort((a, b) => b[1].mw - a[1].mw)
-      .map(([k, x], i) => ({ nombre: k, corto: corto(k), color: COLORES_TEC[i % COLORES_TEC.length], ...x }));
-    ruedaMw(grupoId, "Capacidad (MW) por grupo de atención", porGrupo.filter((x) => x.n));
-    ruedaMw(tecId, "Capacidad (MW) por tecnología", porTec);
+    rueda(grupoId, "Capacidad (MW) por grupo de atención", partesGrupo(con, sumaMw, mwTexto).filter((x) => x.valor), "MW");
+    rueda(tecId, "Capacidad (MW) por tecnología", partesTecnologia(con, sumaMw, mwTexto), "MW");
     const hint = document.getElementById("chart-mw-total");
-    if (hint) {
-      const total = con.reduce((s, p) => s + p.capacidadNum, 0);
-      hint.textContent = `${mw(total)} en ${proyectos(con.length)} (sin 2da ronda)`;
-    }
+    if (hint) hint.textContent = `${mw(sumaMw(con))} en ${proyectos(con.length)} (sin 2da ronda)`;
   }
 
+  const LEYENDA = { display: true, position: "bottom", onClick: null, labels: { boxWidth: 11, boxHeight: 11, useBorderRadius: true, borderRadius: 2, padding: 12, color: "#3d4a47", font: { size: 11.5 } } };
+
   // ------------------------------------------------ estatus de trámites
+  // Del más avanzado al que más falta. Los colores siguen el código de la
+  // app (verde, amarillo, azul, rojo; morado para la consulta), en tonos que se distinguen
+  // entre vecinos también con daltonismo.
   const ESTATUS_GRAF = [
-    { id: "liberado", nombre: "Liberado", color: "#7fae4f" },
-    { id: "na", nombre: "N/A", color: "#c4d4a8" },
-    { id: "evaluacion", nombre: "En evaluación", color: "#e3c84a" },
-    { id: "actualizacion", nombre: "En actualización", color: "#6f9fd8" },
-    { id: "elaboracion", nombre: "En elaboración", color: "#d96b6b" },
-    { id: "otro", nombre: "Otro (concluida, iniciada, sin estatus)", color: "#c9cfcd" },
+    { id: "liberado", nombre: "Liberado", color: "#5a9a4a" },
+    { id: "na", nombre: "N/A", color: "#b9d3a8" },
+    { id: "concluida", nombre: "Consulta concluida", color: "#8f6bb0" },
+    { id: "iniciada", nombre: "Consulta iniciada", color: "#c9cfcd" },
+    { id: "evaluacion", nombre: "En evaluación", color: "#dba91a" },
+    { id: "actualizacion", nombre: "En actualización", color: "#4f86cc" },
+    { id: "elaboracion", nombre: "En elaboración", color: "#cf5b57" },
+    { id: "otro", nombre: "Sin estatus", color: "#e7ebea" },
   ];
   function categoriaSimple(it) {
     const c = global.AppConsulta ? global.AppConsulta.categoria(it, "p") : "otro";
@@ -279,22 +236,27 @@
     const ctx = document.getElementById(canvasId);
     if (!ctx || !global.AppTramites) return;
     destroy(canvasId);
-    const T = global.AppTramites.TRAMITES;
-    const conteo = T.map((t) => {
+    const contar = (t) => {
       const c = Object.fromEntries(ESTATUS_GRAF.map((e) => [e.id, 0]));
       projects.forEach((p) => {
         const it = p.tramites && p.tramites.find((x) => x.id === t.id);
         if (it) c[categoriaSimple(it)]++;
       });
       return c;
-    });
+    };
+    // Primero el trámite con más proyectos pendientes; si empatan, el de más peso.
+    const filas = global.AppTramites.TRAMITES.map((t) => ({ t, c: contar(t) }));
+    const listos = (f) => f.c.liberado + f.c.na;
+    filas.sort((a, b) => listos(a) - listos(b) || b.t.peso - a.t.peso);
+    const T = filas.map((f) => f.t);
+    const conteo = filas.map((f) => f.c);
     const usados = ESTATUS_GRAF.filter((e) => conteo.some((c) => c[e.id]));
     describir(ctx, "Estatus de los trámites en la central", T.map((t, i) => `${t.nombre}: ${usados.map((e) => `${e.nombre} ${conteo[i][e.id]}`).join(", ")}`));
     instances[canvasId] = new Chart(ctx, {
       type: "bar",
       data: {
         labels: T.map((t) => t.nombre),
-        datasets: usados.map((e) => ({ label: e.nombre, data: conteo.map((c) => c[e.id]), backgroundColor: e.color, stack: "t", barThickness: 18, estatus: e.id })),
+        datasets: usados.map((e) => ({ label: e.nombre, data: conteo.map((c) => c[e.id]), backgroundColor: e.color, stack: "t", maxBarThickness: 24, categoryPercentage: 0.9, barPercentage: 0.9, borderColor: "#ffffff", borderWidth: { right: 2 }, borderSkipped: false, borderRadius: 3 })),
       },
       options: {
         indexAxis: "y",
@@ -307,13 +269,18 @@
         },
         onHover: (e, els) => (e.native.target.style.cursor = els.length && global.AppConsulta ? "pointer" : "default"),
         plugins: {
-          legend: { display: true, position: "bottom", labels: { boxWidth: 12, font: { size: 11 } } },
-          tooltip: { callbacks: { label: (item) => `${item.dataset.label}: ${proyectos(item.raw)}` } },
-          datalabels: { color: "#1d2a27", font: { weight: "700", size: 10.5 }, formatter: (v) => (v >= 2 ? v : "") },
+          legend: LEYENDA,
+          tooltip: { callbacks: { label: (item) => `${item.dataset.label}: ${proyectos(item.raw)} de ${projects.length}` } },
+          datalabels: {
+            color: (c) => (["actualizacion", "elaboracion", "liberado", "concluida"].includes(usados[c.datasetIndex].id) ? "#ffffff" : "#1a2422"),
+            font: { weight: "700", size: 11.5 },
+            formatter: (v) => (v / projects.length >= 0.05 ? v : ""),
+          },
         },
         scales: {
-          x: { stacked: true, beginAtZero: true, grid: { color: "#eef1f0" }, ticks: { precision: 0 } },
-          y: { stacked: true, grid: { display: false }, ticks: { font: { size: 11 } } },
+          // Sin eje de números: cada tramo trae el suyo y la barra completa es el total.
+          x: { stacked: true, display: false, max: projects.length || 1 },
+          y: { stacked: true, grid: { display: false }, border: { display: false }, ticks: { color: "#3d4a47", font: { size: 11.5 } } },
         },
       },
     });
@@ -354,26 +321,61 @@
     const labels = s.map((x) => fechaCorte(x.t));
     describir(ca, "Avance promedio por corte semanal", s.map((x, i) => `${labels[i]}: Parque ${formatPct(x.parque)}, LT ${formatPct(x.lt)}`));
     describir(cg, "Proyectos por grupo en cada corte semanal", s.map((x, i) => `${labels[i]}: A ${x.grupos.A}, B ${x.grupos.B}, C ${x.grupos.C}`));
+    const u = s.length - 1;
+    const hint = document.getElementById("chart-evol-cambio");
+    if (hint) {
+      const dif = (k) => {
+        const d = s[u][k] - s[0][k];
+        return `${d < 0 ? "−" : "+"}${Math.abs(d).toFixed(1)}`;
+      };
+      const hay = u > 0 && [s[0], s[u]].every((x) => x.parque !== null && x.lt !== null);
+      hint.textContent = hay ? `Desde el ${labels[0]}: Parque ${dif("parque")} y LT ${dif("lt")} puntos` : "";
+    }
+    const serie = (label, k, color) => ({
+      label,
+      data: s.map((x) => x[k]),
+      borderColor: color,
+      backgroundColor: color,
+      borderWidth: 2,
+      // Puntos solo al inicio y al final; los demás salen al tocar la línea.
+      pointRadius: (c) => (c.dataIndex === 0 || c.dataIndex === u ? 4 : 0),
+      pointHoverRadius: 5,
+      pointBorderColor: "#ffffff",
+      pointBorderWidth: 2,
+    });
+    const indice = { mode: "index", intersect: false };
     instances[avanceId] = new Chart(ca, {
       type: "line",
+      plugins: [guia],
       // (espacio a la derecha para la etiqueta del último corte)
       data: {
         labels,
         datasets: [
-          { label: "Parque", data: s.map((x) => x.parque), borderColor: "#2e534f", backgroundColor: "#2e534f", pointRadius: 3, tension: 0.25 },
-          { label: "LT", data: s.map((x) => x.lt), borderColor: "#b6893a", backgroundColor: "#b6893a", pointRadius: 3, tension: 0.25 },
+          serie("Parque", "parque", "#2e534f"),
+          serie("LT", "lt", "#4a86c5"),
         ],
       },
       options: {
         maintainAspectRatio: false,
-        layout: { padding: { right: 40, top: 6 } },
+        interaction: indice,
+        layout: { padding: { right: 62, top: 6 } },
         plugins: {
-          legend: { display: true, position: "bottom", labels: { boxWidth: 12, font: { size: 11 } } },
+          legend: { display: false },
           tooltip: { callbacks: { label: (item) => `${item.dataset.label}: ${formatPct(item.raw)}`, footer: (items) => proyectos(s[items[0].dataIndex].n) } },
-          datalabels: { display: (c) => c.dataIndex === s.length - 1, align: "top", color: (c) => c.dataset.borderColor, font: { weight: "700", size: 10.5 }, formatter: (v) => formatPct(v) },
+// El nombre y el valor van al final de cada línea (no hace falta leyenda).
+          datalabels: {
+            display: (c) => c.dataIndex === u,
+            align: "right",
+            offset: 6,
+            clip: false,
+            textAlign: "left",
+            color: "#1a2422",
+            font: { weight: "700", size: 11.5 },
+            formatter: (v, c) => `${c.dataset.label}\n${v === null ? "" : `${v.toFixed(1)}%`}`,
+          },
         },
         scales: {
-          x: { grid: { display: false }, ticks: { font: { size: 10.5 }, maxRotation: 0, autoSkip: true } },
+          x: { grid: { display: false }, ticks: { font: { size: 11 }, maxRotation: 0, autoSkip: true } },
           y: { grid: { color: "#eef1f0" }, ticks: { callback: (v) => `${v}%` }, suggestedMin: 40, suggestedMax: 100 },
         },
       },
@@ -382,17 +384,18 @@
       type: "bar",
       data: {
         labels,
-        datasets: ["A", "B", "C"].map((g) => ({ label: `Grupo ${g}`, data: s.map((x) => x.grupos[g]), backgroundColor: GRUPO_INFO[g].color, stack: "g", maxBarThickness: 26 })),
+        datasets: ["A", "B", "C"].map((g) => ({ label: `Grupo ${g}`, data: s.map((x) => x.grupos[g]), backgroundColor: GRUPO_INFO[g].color, stack: "g", maxBarThickness: 28, categoryPercentage: 0.92, barPercentage: 0.92, borderColor: "#ffffff", borderWidth: { top: 2 }, borderSkipped: false, borderRadius: 3 })),
       },
       options: {
         maintainAspectRatio: false,
+        interaction: indice,
         plugins: {
-          legend: { display: true, position: "bottom", labels: { boxWidth: 12, font: { size: 11 } } },
-          datalabels: { color: "#ffffff", font: { weight: "700", size: 10 }, formatter: (v) => (v >= 2 ? v : "") },
+          legend: LEYENDA,
+          datalabels: { color: "#ffffff", font: { weight: "700", size: 11 }, formatter: (v) => (s[u] && v / s[u].n >= 0.1 ? v : "") },
         },
         scales: {
-          x: { stacked: true, grid: { display: false }, ticks: { font: { size: 10.5 }, maxRotation: 0, autoSkip: true } },
-          y: { stacked: true, beginAtZero: true, ticks: { precision: 0 }, grid: { color: "#eef1f0" } },
+          x: { stacked: true, grid: { display: false }, ticks: { font: { size: 11 }, maxRotation: 0, autoSkip: true } },
+          y: { stacked: true, display: false, max: Math.max(1, ...s.map((x) => x.n)) },
         },
       },
     });
