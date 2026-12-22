@@ -9,6 +9,7 @@
     "data": "node scripts/build-data.js",
     "data:check": "node scripts/build-data.js --check",
     "presentacion": "node scripts/presentacion/generar.js",
+    "presentacion:pruebas": "node --test tests/presentacion-pptx.js",
     "presentacion:revisar": "node scripts/presentacion/render.js",
     "test:e2e": "playwright test",
     "regiones": "node scripts/regiones.js"

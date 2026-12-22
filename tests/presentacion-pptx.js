@@ -1,5 +1,7 @@
 // Presentación en PowerPoint (scripts/presentacion/): casos mínimo, promedio
 // y extenso, y que la revisión sí detecta lo que debe.
+// Tarda ~15 s: no corre con "npm test" (por eso no termina en .test.js), sino
+// con "npm run presentacion:pruebas" y en el flujo manual presentacion.yml.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const { DOMParser } = require("@xmldom/xmldom");

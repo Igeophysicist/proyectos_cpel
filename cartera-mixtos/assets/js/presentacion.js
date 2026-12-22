@@ -319,7 +319,7 @@
     tituloEl.textContent = fuente.titulo;
     info.textContent = fuente.sub;
     descargar.setAttribute("download", fuente.nombre);
-    if (pptx) pptx.hidden = fuente !== PRESENTACION;
+    if (pptx) pptx.hidden = !global.AppPowerPoint || fuente !== PRESENTACION; // ver ACTIVO en powerpoint.js
     etiqueta("Descargar PDF");
     global.Dialog.open(panel, { onClose: limpiar });
     estado.hidden = false;

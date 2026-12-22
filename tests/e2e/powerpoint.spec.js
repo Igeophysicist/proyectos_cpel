@@ -1,8 +1,13 @@
 // Mixtos: presentación en PowerPoint (powerpoint.js) — completa y de un proyecto.
+// Los botones están ocultos en la app (ACTIVO en powerpoint.js): estas pruebas
+// no corren solas. Para correrlas:
+//   PRESENTACION=1 npx playwright test powerpoint
 const fs = require("fs");
 const JSZip = require("jszip");
 const { test, expect } = require("./ayuda.js");
 const indice = require("../../cartera-mixtos/presentacion/proyectos_mixtos.json");
+
+test.beforeEach(({ page }) => page.addInitScript(() => (window.MIXTOS_POWERPOINT = true)));
 
 test("descarga la ficha de un solo proyecto, con una diapositiva y sin rastros de las demás", async ({ page }) => {
   const ficha = indice.proyectos[Math.floor(indice.proyectos.length / 2)];

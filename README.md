@@ -132,7 +132,18 @@ diapositiva por diapositiva, con el botón **Descargar PDF**. Con zoom
 
 ### Presentación editable en PowerPoint (Mixtos)
 
-Se genera sola a partir del Excel: una diapositiva por proyecto, todo
+> **Oculta por ahora.** Los botones no aparecen en la app y la
+> presentación no se regenera sola, para no gastar tiempo de cómputo en
+> cada PR o merge.
+> - **Generarla con los datos actuales:** pestaña Actions →
+>   "Presentación PowerPoint" → Run workflow (~2 min). Queda en
+>   `cartera-mixtos/presentacion/proyectos_mixtos.pptx`.
+> - **Mostrar los botones:** `ACTIVO = true` en
+>   `cartera-mixtos/assets/js/powerpoint.js` (genera antes la presentación).
+> - **Probarla:** `npm run presentacion:pruebas` y
+>   `PRESENTACION=1 npx playwright test powerpoint`.
+
+Se genera a partir del Excel: una diapositiva por proyecto, todo
 texto, tabla y formas de PowerPoint (nada de imágenes pegadas).
 
 - **Todos los proyectos:** ventana Presentación → **PowerPoint**.
@@ -163,12 +174,12 @@ generador los busca por nombre y, si falta alguno, avisa y no publica.
 Los rellenos deben ser colores sólidos y la letra, Noto Sans (con otra,
 las medidas de `scripts/presentacion/noto-sans.json` no corresponden).
 
-**Cómo se genera.** La Action "Datos", después de publicar los JSON, corre
+**Cómo se genera.** La Action "Presentación PowerPoint" corre
 `npm run presentacion` (`scripts/presentacion/`: `modelo.js` datos,
 `distribucion.js` acomodo del texto, `dibujo.js` PowerPoint, `revisar.js`
 revisión del archivo) y `npm run presentacion:revisar` (`render.js`:
 convierte con LibreOffice y busca textos encimados o fuera). Si algo
-falla, se queda la presentación anterior; los datos no se detienen. Las
+falla, se queda la presentación anterior. Las
 imágenes de cada diapositiva quedan en "Artifacts" de esa ejecución.
 
 ## Curva de avance (cortes semanales)

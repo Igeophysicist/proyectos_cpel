@@ -9,8 +9,15 @@
  * baja ese archivo y se quitan las demás diapositivas aquí mismo, así la
  * ficha suelta nunca difiere de la completa. JSZip (~100 KB) se descarga
  * solo al usar ese botón.
+ *
+ * OCULTO POR AHORA: con ACTIVO = false no aparece ningún botón. Para
+ * mostrarlos, cambiarlo a true.
  */
 (function (global) {
+  const ACTIVO = false;
+  // MIXTOS_POWERPOINT solo lo ponen las pruebas (tests/e2e/powerpoint.spec.js).
+  if (!ACTIVO && !global.MIXTOS_POWERPOINT) return;
+
   const RUTA = "presentacion/proyectos_mixtos.pptx";
   const INDICE = "presentacion/proyectos_mixtos.json";
   const TIPO = "application/vnd.openxmlformats-officedocument.presentationml.presentation";
