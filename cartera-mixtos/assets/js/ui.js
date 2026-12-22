@@ -110,6 +110,7 @@
   const EVO_ICON = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 3v18h18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M7 15l4-4 3 3 6-7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   const MAPA_ICON = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 4v14M15 6v14" stroke="currentColor" stroke-width="2"/></svg>`;
   const TRAM_ICON = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5h11M9 12h11M9 19h11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M3.5 5l1.2 1.2L7 4M3.5 12l1.2 1.2L7 11M3.5 19l1.2 1.2L7 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const PPTX_ICON = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   const tieneEvolucion = (p) => global.AppEvolucion && global.AppEvolucion.tieneDatos(p);
 
   // Etiqueta de la columna PRIORI en la tarjeta: ★ Prioritario, CIM pendiente o 2da ronda.
@@ -331,6 +332,7 @@
       p.geo ? `<button class="detail__mapbtn" data-view-on-map="${esc(p.id)}" aria-label="Ver en el mapa">${MAPA_ICON}Mapa</button>` : "",
       tieneEvolucion(p) ? `<button class="detail__mapbtn" data-open-evolucion>${EVO_ICON}Evolución</button>` : "",
       p.tramites ? `<button class="detail__mapbtn" data-open-tramites>${TRAM_ICON}Trámites</button>` : "",
+      global.AppPowerPoint ? `<button class="detail__mapbtn" data-pptx aria-label="Descargar ficha en PowerPoint">${PPTX_ICON}<span>PowerPoint</span></button>` : "",
     ].join("");
     const sections = DETAIL_FIELDS.map((sec) => {
       const fields = sec.items.map(([key, label]) => detailField(p, key, label)).filter(Boolean).join("");

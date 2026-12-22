@@ -15,7 +15,7 @@
  *     que el archivo de esa ruta nunca cambia; para actualizar una
  *     librería se copia en una carpeta nueva y se cambia la ruta.
  *   - Datos (todo lo que esté en una carpeta /data/: Excel, KML, JSON)
- *     y PDFs (la presentación de Mixtos, que pesa varios MB):
+ *     y la presentación de Mixtos (PDF y PowerPoint, que pesan mucho):
  *     NUNCA se guardan; siempre van directo a la red.
  *   - Imágenes de los mapas (Esri, OpenStreetMap) y pantalla de
  *     contraseña (/__login, /__logout): no se tocan.
@@ -117,7 +117,7 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(request.url);
 
   if (url.origin === self.location.origin) {
-    if (url.pathname.includes("/data/") || /\.pdf$/i.test(url.pathname) || /\/__(login|logout)$/.test(url.pathname)) return;
+    if (url.pathname.includes("/data/") || /\.(pdf|pptx)$/i.test(url.pathname) || url.pathname.endsWith("/proyectos_mixtos.json") || /\/__(login|logout)$/.test(url.pathname)) return;
     event.respondWith(LIBRERIA.test(url.pathname) ? cacheFirst(event) : networkFirst(event));
     return;
   }

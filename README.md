@@ -130,6 +130,47 @@ diapositiva por diapositiva, con el botón **Descargar PDF**. Con zoom
   ventana, no con el resto de Mixtos. El modo app no guarda el PDF
   (`sw.js`): verlo pide conexión; descargarlo lo deja en el dispositivo.
 
+### Presentación editable en PowerPoint (Mixtos)
+
+Se genera sola a partir del Excel: una diapositiva por proyecto, todo
+texto, tabla y formas de PowerPoint (nada de imágenes pegadas).
+
+- **Todos los proyectos:** ventana Presentación → **PowerPoint**.
+- **Un proyecto:** su detalle → **PowerPoint**.
+
+**De dónde sale cada dato.** Capacidad, socio, fechas de inversión y COD,
+estatus y observaciones: hoja `CAPEX`. Lo que CAPEX no tiene está en dos
+hojas del mismo `DATOS_MIXTOS.xlsx`:
+
+| Hoja | Contenido |
+|---|---|
+| `FICHA` | Una fila por proyecto: plazas, ruta crítica, superficie, plazo, longitud de la LT, nombre del trámite ambiental y social, nota |
+| `TRAMITES` | Una fila por proyecto, trámite y lado: fecha de inicio, inicio previsto, fecha de obtención y observación corta (opcional) |
+
+- Edita siempre a partir del Excel del repositorio: si se sube uno sin esas
+  hojas, la presentación sigue con los datos anteriores y se avisa.
+- Las fechas pueden ser incompletas (`2025`, `ene-2027`).
+- **Observación corta:** solo se usa si la completa no cabe en la
+  diapositiva. Si la de CAPEX cambia, la corta deja de usarse y se avisa.
+  Sin observación corta, el generador quita frases completas de la más
+  larga, lo marca con `[…]` y avisa.
+
+**Cambiar el diseño.** Abre `cartera-mixtos/plantillas/ficha_mixtos.pptx`
+en PowerPoint (1 = portada, 2 = separador, 3 = ficha), cambia colores,
+letra, posición o tamaño y súbela con el mismo nombre. No borres ni
+renombres los objetos (Inicio → Organizar → Panel de selección): el
+generador los busca por nombre y, si falta alguno, avisa y no publica.
+Los rellenos deben ser colores sólidos y la letra, Noto Sans (con otra,
+las medidas de `scripts/presentacion/noto-sans.json` no corresponden).
+
+**Cómo se genera.** La Action "Datos", después de publicar los JSON, corre
+`npm run presentacion` (`scripts/presentacion/`: `modelo.js` datos,
+`distribucion.js` acomodo del texto, `dibujo.js` PowerPoint, `revisar.js`
+revisión del archivo) y `npm run presentacion:revisar` (`render.js`:
+convierte con LibreOffice y busca textos encimados o fuera). Si algo
+falla, se queda la presentación anterior; los datos no se detienen. Las
+imágenes de cada diapositiva quedan en "Artifacts" de esa ejecución.
+
 ## Curva de avance (cortes semanales)
 
 - **Cartera CPEL:** botón **Curva de avance** (junto a Ficha técnica y

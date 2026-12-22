@@ -34,6 +34,10 @@
  * (varias hojas, ver scripts/anteproyectos.js) -> data/anteproyectos.json,
  * con su corte semanal (jueves, como Cartera CPEL) para la curva de avance.
  *
+ * FICHAS DE MIXTOS: hojas FICHA y TRAMITES de DATOS_MIXTOS.xlsx (ver
+ * scripts/fichas.js) -> data/fichas.json, para la presentación en
+ * PowerPoint (scripts/presentacion/).
+ *
  * MIXTOS 2DA RONDA: cartera-mixtos-2/data/DATOS_MIXTOS_2.xlsx (hoja
  * BASE_DE_DATOS, ver scripts/mixtos2.js) -> data/DATOS_MIXTOS_2.json, con
  * su corte semanal (domingo, como Mixtos) para la evolución.
@@ -48,6 +52,7 @@ const { slugify } = require("../assets/js/shared/text-utils.js");
 const { leerHitos } = require("./hitos.js");
 const { leerAnteproyectos, snapshotAnteproyectos } = require("./anteproyectos.js");
 const { leerMixtos2 } = require("./mixtos2.js");
+const { leerFichas } = require("./fichas.js");
 
 const ROOT = path.resolve(__dirname, "..");
 
@@ -77,6 +82,8 @@ const DATASETS = [
     // Cada subida con cambios de Parque, para "Esta semana" del portal.
     actualizaciones: "data/actualizaciones.json",
     nombre: (r) => String(r["TÍTULO 2"] || r["TÍTULO 1"] || "").trim(),
+    // Hojas FICHA y TRAMITES: datos de la presentación en PowerPoint (scripts/fichas.js).
+    fichas: "data/fichas.json",
     kml: ["data/ENTRADA_PROYECTOS.kml", "data/AREAS_REFERENCIA.kml"],
     // Hoja "CAPEX", texto tal como se ve en Excel.
     read: (wb) => ({ sheetName: wb.SheetNames.includes(MIXTOS_SHEET) ? MIXTOS_SHEET : null, options: { raw: false, defval: "" } }),
@@ -225,6 +232,16 @@ function buildDataset(ds) {
   const publicado = readJson(path.join(dir, ds.json));
   const anterior = checkExcelAnterior(data.excelModificado, publicado && publicado.excelModificado);
   if (anterior) errors.push(anterior);
+  // Hojas de la presentación: sin ellas se conservan las fichas ya publicadas.
+  let fichas = null;
+  if (ds.fichas) {
+    const fichasPath = path.join(dir, ds.fichas);
+    const previas = readJson(fichasPath);
+    const r = leerFichas(wb, XLSX, data.proyectos, previas);
+    errors.push(...r.errors);
+    warnings.push(...r.warnings);
+    fichas = [fichasPath, toJson(r.datos || previas || { fichas: {} })];
+  }
   // Corte semanal para la curva de avance (solo si el Excel trae su fecha de guardado).
   if (!data.excelModificado) warnings.push("El Excel no tiene fecha de guardado: no se registró el corte en la curva de avance.");
   return {
@@ -232,6 +249,7 @@ function buildDataset(ds) {
     warnings,
     json: toJson(data),
     jsonPath: path.join(dir, ds.json),
+    fichas,
     corte: data.excelModificado ? { excel: data.excelModificado, proyectos: ds.snapshot(rows) } : null,
     regla: ds.regla,
     historialPath: path.join(dir, ds.historial),
@@ -399,6 +417,7 @@ async function main() {
   } else {
     const outputs = results.flatMap((r) => [
       [r.jsonPath, r.json],
+      ...(r.fichas ? [r.fichas] : []),
       // Antes que el historial: compara contra el último corte guardado.
       ...(r.actualizacionesPath ? [[r.actualizacionesPath, toJson(actualizacionesWithExcel(r))]] : []),
       ...(r.historialPath ? [[r.historialPath, toJson(historialWithCorte(r))]] : []),

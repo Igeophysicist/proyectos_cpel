@@ -1,0 +1,205 @@
+{
+  "corte": "2026-12-22",
+  "proyectos": [
+    {
+      "id": "pv-sandom-solar",
+      "nombre": "PV SANDOM SOLAR",
+      "diapositiva": 3
+    },
+    {
+      "id": "viento-de-bella-union",
+      "nombre": "VIENTO DE BELLA UNIÓN",
+      "diapositiva": 4
+    },
+    {
+      "id": "dalia-3-pv-castamay",
+      "nombre": "DALIA 3 PV (CASTAMAY)",
+      "diapositiva": 5
+    },
+    {
+      "id": "parque-fv-energias-renovables-de-tamaulipas",
+      "nombre": "PARQUE FV ENERGÍAS RENOVABLES DE TAMAULIPAS",
+      "diapositiva": 6
+    },
+    {
+      "id": "san-pedro-solar",
+      "nombre": "SAN PEDRO SOLAR",
+      "diapositiva": 7
+    },
+    {
+      "id": "planta-solar-haab-kiin",
+      "nombre": "PLANTA SOLAR HAAB KIIN",
+      "diapositiva": 8
+    },
+    {
+      "id": "san-simon-solar",
+      "nombre": "SAN SIMÓN SOLAR",
+      "diapositiva": 9
+    },
+    {
+      "id": "alvaro-obregon",
+      "nombre": "ÁLVARO OBREGÓN",
+      "diapositiva": 10
+    },
+    {
+      "id": "don-humberto",
+      "nombre": "DON HUMBERTO",
+      "diapositiva": 11
+    },
+    {
+      "id": "selka-power-plant-i",
+      "nombre": "SELKA POWER PLANT I",
+      "diapositiva": 12
+    },
+    {
+      "id": "energeo-los-molinos",
+      "nombre": "ENERGEO LOS MOLINOS",
+      "diapositiva": 13
+    },
+    {
+      "id": "sol-de-sonora-70",
+      "nombre": "SOL DE SONORA - 70",
+      "diapositiva": 14
+    },
+    {
+      "id": "pv-moquel-solar",
+      "nombre": "PV MOQUEL SOLAR",
+      "diapositiva": 16
+    },
+    {
+      "id": "global-solar-3-campeche",
+      "nombre": "GLOBAL SOLAR 3 CAMPECHE",
+      "diapositiva": 17
+    },
+    {
+      "id": "fresnillo-pv-atocha",
+      "nombre": "FRESNILLO (PV ATOCHA)",
+      "diapositiva": 18
+    },
+    {
+      "id": "concepcion-mendizabal-mendoza-fase-i",
+      "nombre": "CONCEPCIÓN MENDIZÁBAL MENDOZA FASE I",
+      "diapositiva": 19
+    },
+    {
+      "id": "concepcion-mendizabal-mendoza-fase-ii",
+      "nombre": "CONCEPCIÓN MENDIZÁBAL MENDOZA FASE II",
+      "diapositiva": 20
+    },
+    {
+      "id": "concepcion-mendizabal-mendoza-fase-iii",
+      "nombre": "CONCEPCIÓN MENDIZÁBAL MENDOZA FASE III",
+      "diapositiva": 21
+    },
+    {
+      "id": "parque-fv-energias-renovables-de-mexico-tres",
+      "nombre": "PARQUE FV ENERGÍAS RENOVABLES DE MÉXICO TRES",
+      "diapositiva": 22
+    },
+    {
+      "id": "energia-limpia-el-mezquite",
+      "nombre": "ENERGÍA LIMPIA EL MEZQUITE",
+      "diapositiva": 23
+    },
+    {
+      "id": "parque-fv-energias-renovables-saas-peto",
+      "nombre": "PARQUE FV ENERGÍAS RENOVABLES SAAS (PETO)",
+      "diapositiva": 24
+    },
+    {
+      "id": "parque-fv-energias-renovables-kiin-tekax",
+      "nombre": "PARQUE FV ENERGÍAS RENOVABLES KIIN (TEKAX)",
+      "diapositiva": 25
+    },
+    {
+      "id": "el-palmar",
+      "nombre": "EL PALMAR",
+      "diapositiva": 26
+    },
+    {
+      "id": "la-pasion",
+      "nombre": "LA PASIÓN",
+      "diapositiva": 27
+    },
+    {
+      "id": "tikinmul",
+      "nombre": "TIKINMUL",
+      "diapositiva": 28
+    },
+    {
+      "id": "planta-solar-cerro-colorado",
+      "nombre": "PLANTA SOLAR CERRO COLORADO",
+      "diapositiva": 29
+    },
+    {
+      "id": "proyecto-eolico-region-noreste-la-noria",
+      "nombre": "PROYECTO EÓLICO REGIÓN NORESTE (LA NORIA)",
+      "diapositiva": 30
+    },
+    {
+      "id": "solitario",
+      "nombre": "SOLITARIO",
+      "diapositiva": 31
+    },
+    {
+      "id": "cfv-las-garzas",
+      "nombre": "CFV LAS GARZAS",
+      "diapositiva": 32
+    },
+    {
+      "id": "los-girasoles",
+      "nombre": "LOS GIRASOLES",
+      "diapositiva": 33
+    },
+    {
+      "id": "solar-energia-tres-hermanos",
+      "nombre": "SOLAR ENERGÍA TRES HERMANOS",
+      "diapositiva": 34
+    },
+    {
+      "id": "central-fotovoltaica-quasara",
+      "nombre": "CENTRAL FOTOVOLTAICA QUASARA",
+      "diapositiva": 35
+    },
+    {
+      "id": "el-guajillo",
+      "nombre": "EL GUAJILLO",
+      "diapositiva": 36
+    },
+    {
+      "id": "montecristo",
+      "nombre": "MONTECRISTO",
+      "diapositiva": 37
+    },
+    {
+      "id": "santa-gertrudis",
+      "nombre": "SANTA GERTRUDIS",
+      "diapositiva": 38
+    },
+    {
+      "id": "cimarron-solar",
+      "nombre": "CIMARRÓN SOLAR",
+      "diapositiva": 40
+    },
+    {
+      "id": "la-poza-solar",
+      "nombre": "LA POZA SOLAR",
+      "diapositiva": 41
+    },
+    {
+      "id": "sunora",
+      "nombre": "SUNORA",
+      "diapositiva": 42
+    },
+    {
+      "id": "sierra-madre-el-chorro-2da-ronda",
+      "nombre": "SIERRA MADRE [EL CHORRO] (2DA RONDA)",
+      "diapositiva": 44
+    },
+    {
+      "id": "delaro-2da-ronda",
+      "nombre": "DELARO (2DA RONDA)",
+      "diapositiva": 45
+    }
+  ]
+}

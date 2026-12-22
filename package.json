@@ -8,15 +8,20 @@
     "check": "npm run lint && npm test",
     "data": "node scripts/build-data.js",
     "data:check": "node scripts/build-data.js --check",
+    "presentacion": "node scripts/presentacion/generar.js",
+    "presentacion:revisar": "node scripts/presentacion/render.js",
     "test:e2e": "playwright test",
     "regiones": "node scripts/regiones.js"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.0",
     "@playwright/test": "1.56.1",
+    "@xmldom/xmldom": "0.9.12",
     "axe-core": "4.13.0",
     "eslint": "^9.39.0",
     "globals": "^16.5.0",
+    "jszip": "3.10.2",
+    "pptx-automizer": "0.9.4",
     "sharp": "^0.35.6",
     "wrangler": "4.171.0",
     "xlsx": "file:vendor/xlsx-0.20.3.tgz"

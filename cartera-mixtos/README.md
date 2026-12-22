@@ -36,13 +36,20 @@ cartera-mixtos/
 │       ├── charts.js          gráficos Chart.js
 │       ├── filters.js         estado y lógica de filtros
 │       ├── kpis.js            totales del Resumen (sin proyectos de 2da ronda)
+│       ├── powerpoint.js      ficha de un proyecto en PowerPoint (.pptx)
 │       ├── ui.js              KPIs, tarjetas, panel de detalle
 │       ├── orden.js           "Ordenar por" del listado
 │       ├── url-state.js       vista actual <-> dirección (enlaces directos)
 │       └── app.js             orquestador (conecta todo)
+├── plantillas/
+│   └── ficha_mixtos.pptx      diseño de la presentación (se edita en PowerPoint)
+├── presentacion/
+│   ├── proyectos_mixtos.pptx  presentación editable (generada; no editar)
+│   └── proyectos_mixtos.json  en qué diapositiva está cada proyecto (generado)
 └── data/
     ├── DATOS_MIXTOS.xlsx      fuente de datos ejecutiva (única fuente de verdad)
     ├── DATOS_MIXTOS.json      generado y validado desde el Excel (no editar a mano)
+    ├── fichas.json            hojas FICHA y TRAMITES, para la presentación (generado)
     ├── historial.json         cortes semanales para la evolución (generado)
     ├── actualizaciones.json   cambios de Parque o grupo por día, para el portal (generado)
     ├── ENTRADA_PROYECTOS.kml  puntos de ubicación de cada proyecto

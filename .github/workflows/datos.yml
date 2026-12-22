@@ -8,6 +8,10 @@
 # - Si hay errores, NO se actualizan los JSON (el sitio sigue con los
 #   datos anteriores) y el commit queda en rojo: la lista de errores, con
 #   fila y columna del Excel, aparece en el resumen de esta ejecución.
+# - Después, en un trabajo aparte ("presentacion"), genera la presentación
+#   editable de Mixtos (.pptx) con esos datos y la revisa en imagen. Si
+#   falla, los datos ya quedaron publicados y la app sigue con la
+#   presentación anterior.
 # - En pull requests solo valida.
 name: Datos
 
@@ -16,6 +20,7 @@ on:
     paths:
       - "cartera-cpel/data/**"
       - "cartera-mixtos/data/**"
+      - "cartera-mixtos/plantillas/**"
       - "cartera-anteproyectos/data/**"
       - "cartera-mixtos-2/data/**"
       - "scripts/**"
@@ -30,6 +35,7 @@ on:
     paths:
       - "cartera-cpel/data/**"
       - "cartera-mixtos/data/**"
+      - "cartera-mixtos/plantillas/**"
       - "cartera-anteproyectos/data/**"
       - "cartera-mixtos-2/data/**"
       - "scripts/**"
@@ -79,5 +85,52 @@ jobs:
             mensaje="Actualiza datos (JSON) desde Excel y optimiza imágenes"
           fi
           git commit -m "$mensaje"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+
+  presentacion:
+    needs: datos
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # La punta de la rama: incluye los JSON que acaba de subir "datos".
+          ref: ${{ github.event_name != 'pull_request' && github.ref_name || '' }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Instalar LibreOffice y la letra Noto Sans
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends libreoffice-impress poppler-utils fonts-noto-core
+      - name: Generar la presentación
+        run: |
+          npm run data
+          npm run presentacion
+      - name: Revisar la imagen de cada diapositiva
+        run: npm run presentacion:revisar -- --imagenes "$RUNNER_TEMP/diapositivas"
+      - name: Guardar las imágenes
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: diapositivas
+          path: ${{ runner.temp }}/diapositivas
+          retention-days: 14
+          if-no-files-found: ignore
+      - name: Subir la presentación
+        if: github.event_name != 'pull_request'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add cartera-mixtos/presentacion/proyectos_mixtos.pptx cartera-mixtos/presentacion/proyectos_mixtos.json
+          if git diff --cached --quiet; then
+            echo "La presentación ya estaba al día."
+            exit 0
+          fi
+          git commit -m "Actualiza la presentación de Mixtos (PowerPoint)"
+          git stash --include-untracked --quiet || true
           git pull --rebase origin "${GITHUB_REF_NAME}"
           git push origin "HEAD:${GITHUB_REF_NAME}"

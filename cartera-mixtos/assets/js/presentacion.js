@@ -62,6 +62,7 @@
     url: null, // se busca entre CANDIDATOS
   };
   let fuente = PRESENTACION;
+  const pptx = $("presentacion-pptx"); // null en las páginas sin fichas en PowerPoint
 
   let libPromise = null;
   let doc = null; // documento ya abierto (se reutiliza al volver a abrir el mismo)
@@ -318,6 +319,7 @@
     tituloEl.textContent = fuente.titulo;
     info.textContent = fuente.sub;
     descargar.setAttribute("download", fuente.nombre);
+    if (pptx) pptx.hidden = fuente !== PRESENTACION;
     etiqueta("Descargar PDF");
     global.Dialog.open(panel, { onClose: limpiar });
     estado.hidden = false;
