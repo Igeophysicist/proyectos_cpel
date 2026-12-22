@@ -174,33 +174,38 @@
     return top.length;
   }
 
-  // ------------------------------------------------ MW (ruedas)
-  const mw = (n) => `${Math.round(n).toLocaleString("es-MX")} MW`;
+  // ------------------------------------------------ MW y CAPEX (ruedas)
+  // Qué suma cada par de ruedas: MW, o CAPEX en millones de dólares.
+  const MEDIDAS = {
+    mw: { titulo: "Capacidad (MW)", unidad: "MW", hueco: "62%", valor: (p) => p.capacidadNum },
+    capex: { titulo: "CAPEX (millones de dólares)", unidad: "M USD", hueco: "54%", valor: (p) => (p.capexNum === null ? NaN : p.capexNum / 1e6) },
+  };
+  const conUnidad = (n, medida) => `${Math.round(n).toLocaleString("es-MX")} ${medida.unidad}`;
   const COLORES_TEC = ["#2e534f", "#b6893a", "#6f9fd8", "#9b6bb5", "#d96b6b", "#7fae4f"];
 
-  /** Rueda de MW con leyenda propia en una fila ("■ A · 3,120 MW"). */
-  function ruedaMw(canvasId, titulo, partes) {
+  /** Rueda de MW o CAPEX: valor dentro, total al centro y porcentaje en la leyenda ("■ A · 31%"). */
+  function rueda(canvasId, titulo, partes, medida) {
     const ctx = document.getElementById(canvasId);
     if (!ctx) return;
     destroy(canvasId);
-    const total = partes.reduce((s, x) => s + x.mw, 0);
-    describir(ctx, titulo, partes.map((x) => `${x.nombre}, ${mw(x.mw)} (${proyectos(x.n)})`));
+    const total = partes.reduce((s, x) => s + x.valor, 0);
+    describir(ctx, titulo, partes.map((x) => `${x.nombre}, ${conUnidad(x.valor, medida)} (${proyectos(x.n)})`));
     instances[canvasId] = new Chart(ctx, {
       type: "doughnut",
       data: {
         labels: partes.map((x) => x.nombre),
-        datasets: [{ data: partes.map((x) => x.mw), backgroundColor: partes.map((x) => x.color), borderWidth: 0 }],
+        datasets: [{ data: partes.map((x) => x.valor), backgroundColor: partes.map((x) => x.color), borderWidth: 0 }],
       },
       options: {
         maintainAspectRatio: false,
-        cutout: "62%",
+        cutout: medida.hueco,
         plugins: {
           legend: { display: false },
-          tooltip: { callbacks: { label: (item) => `${mw(item.raw)} · ${proyectos(partes[item.dataIndex].n)}` } },
+          tooltip: { callbacks: { label: (item) => `${conUnidad(item.raw, medida)} · ${proyectos(partes[item.dataIndex].n)}` } },
           datalabels: {
             color: "#ffffff",
             font: { weight: "700", size: 11 },
-            // MW dentro del segmento (si cabe); el porcentaje va en la leyenda.
+            // Valor dentro del segmento (si cabe); el porcentaje va en la leyenda.
             formatter: (v) => (total && v / total >= 0.07 ? Math.round(v).toLocaleString("es-MX") : ""),
           },
         },
@@ -217,7 +222,7 @@
             c.fillText(Math.round(total).toLocaleString("es-MX"), (a.left + a.right) / 2, (a.top + a.bottom) / 2 + 2);
             c.fillStyle = "#6b7a77";
             c.font = "600 10.5px Inter, system-ui, sans-serif";
-            c.fillText("MW", (a.left + a.right) / 2, (a.top + a.bottom) / 2 + 16);
+            c.fillText(medida.unidad, (a.left + a.right) / 2, (a.top + a.bottom) / 2 + 16);
             c.restore();
           },
         },
@@ -232,33 +237,55 @@
       wrap.after(el);
     }
     const pct = (v) => (total ? `${Math.round((v / total) * 100)}%` : "—");
-    el.innerHTML = partes.map((x) => `<span class="dona-leyenda__item"><i style="background:${x.color}"></i>${esc(x.corto || x.nombre)} · ${pct(x.mw)}</span>`).join("");
+    el.innerHTML = partes.map((x) => `<span class="dona-leyenda__item"><i style="background:${x.color}"></i>${esc(x.corto || x.nombre)} · ${pct(x.valor)}</span>`).join("");
   }
 
-  function renderMwCharts(grupoId, tecId, projects) {
-    const con = projects.filter((p) => Number.isFinite(p.capacidadNum));
+  /** Ruedas de una medida por grupo y por tecnología. Devuelve { total, n } de los proyectos con dato. */
+  function ruedasDe(medida, grupoId, tecId, projects) {
+    const con = projects.filter((p) => Number.isFinite(medida.valor(p)));
+    const suma = (l) => l.reduce((s, p) => s + medida.valor(p), 0);
     const porGrupo = ["A", "B", "C"].map((g) => {
       const l = con.filter((p) => p.grupo === g);
-      return { nombre: `Grupo ${g}`, corto: g, color: GRUPO_INFO[g].color, mw: l.reduce((s, p) => s + p.capacidadNum, 0), n: l.length };
+      return { nombre: `Grupo ${g}`, corto: g, color: GRUPO_INFO[g].color, valor: suma(l), n: l.length };
     });
     const tecs = new Map();
     con.forEach((p) => {
       const k = p.tecnologia || "Sin dato";
-      const x = tecs.get(k) || { mw: 0, n: 0 };
-      x.mw += p.capacidadNum;
-      x.n++;
-      tecs.set(k, x);
+      tecs.set(k, [...(tecs.get(k) || []), p]);
     });
-    const porTec = Array.from(tecs.entries())
-      .sort((a, b) => b[1].mw - a[1].mw)
-      .map(([k, x], i) => ({ nombre: k, corto: corto(k), color: COLORES_TEC[i % COLORES_TEC.length], ...x }));
-    ruedaMw(grupoId, "Capacidad (MW) por grupo de atención", porGrupo.filter((x) => x.n));
-    ruedaMw(tecId, "Capacidad (MW) por tecnología", porTec);
+    const porTec = Array.from(tecs, ([k, l]) => ({ nombre: k, corto: corto(k), valor: suma(l), n: l.length }))
+      .sort((a, b) => b.valor - a.valor)
+      .map((x, i) => ({ ...x, color: COLORES_TEC[i % COLORES_TEC.length] }));
+    rueda(grupoId, `${medida.titulo} por grupo de atención`, porGrupo.filter((x) => x.n), medida);
+    rueda(tecId, `${medida.titulo} por tecnología`, porTec, medida);
+    return { total: suma(con), n: con.length };
+  }
+
+  function renderMwCharts(grupoId, tecId, projects) {
+    const { total, n } = ruedasDe(MEDIDAS.mw, grupoId, tecId, projects);
     const hint = document.getElementById("chart-mw-total");
-    if (hint) {
-      const total = con.reduce((s, p) => s + p.capacidadNum, 0);
-      hint.textContent = `${mw(total)} en ${proyectos(con.length)} (sin 2da ronda)`;
+    if (hint) hint.textContent = `${conUnidad(total, MEDIDAS.mw)} en ${proyectos(n)} (sin 2da ronda)`;
+  }
+
+  /**
+   * CAPEX. "VER FASE II" en el Excel = el monto está completo en esa fase:
+   * cuenta en el grupo de esa fase y se avisa en la nota, igual que los
+   * proyectos sin dato.
+   */
+  function renderCapexCharts(grupoId, tecId, projects) {
+    if (!document.getElementById(grupoId)) return;
+    const { total } = ruedasDe(MEDIDAS.capex, grupoId, tecId, projects);
+    const enOtra = projects.filter((p) => p.capexNum === null && /^ver\s+fase/i.test(String(p.capex).trim()));
+    const sinDato = projects.filter((p) => p.capexNum === null).length - enOtra.length;
+    const nDato = projects.length - sinDato;
+    document.getElementById("chart-capex-total").textContent = `${conUnidad(total, MEDIDAS.capex)} en ${proyectos(nDato)} (sin 2da ronda)`;
+    const notas = [];
+    if (sinDato) notas.push(`${proyectos(sinDato)} sin dato de CAPEX no se ${sinDato === 1 ? "suma" : "suman"}.`);
+    if (enOtra.length) {
+      const fase = String(enOtra[0].capex).trim().split(/\s+/).pop().toUpperCase();
+      notas.push(`El monto de todas las fases de Concepción Mendizábal está en la Fase ${fase} y cuenta en el grupo de esa fase.`);
     }
+    document.getElementById("chart-capex-nota").textContent = notas.join(" ");
   }
 
   // ------------------------------------------------ estatus de trámites
@@ -398,5 +425,5 @@
     });
   }
 
-  global.AppCharts = { renderGrupoChart, renderTecnologiaChart, renderRanking, renderMwCharts, renderTramitesChart, renderEvolucionCharts, serieEvolucion };
+  global.AppCharts = { renderGrupoChart, renderTecnologiaChart, renderRanking, renderMwCharts, renderCapexCharts, renderTramitesChart, renderEvolucionCharts, serieEvolucion };
 })(window);

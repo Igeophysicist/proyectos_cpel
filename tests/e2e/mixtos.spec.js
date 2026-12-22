@@ -454,10 +454,18 @@ test("Resumen: MW por grupo y por tecnología, estatus de trámites y evolución
   await page.goto("/cartera-mixtos/?tab=resumen");
   await cargado(page);
   const { mixtos } = datos();
-  for (const id of ["chart-mw-grupo", "chart-mw-tecnologia", "chart-tramites", "chart-evol-avance", "chart-evol-grupos"]) {
+  for (const id of ["chart-mw-grupo", "chart-mw-tecnologia", "chart-capex-grupo", "chart-capex-tecnologia", "chart-tramites", "chart-evol-avance", "chart-evol-grupos"]) {
     await expect(page.locator(`#${id}`)).toHaveAttribute("aria-label", /\S/);
   }
   await expect(page.locator("#chart-mw-grupo")).toHaveAttribute("aria-label", /Grupo A, [\d,]+ MW/);
+  // CAPEX: mismo total que el indicador; avisa lo que falta o está en otra fase.
+  const capex = mixtos.filter((r) => !/2\s*DA\.?\s+RONDA/i.test(r.nombre)).map((r) => String(r.CAPEX || ""));
+  const totalCapex = capex.reduce((s, c) => s + (parseFloat(c.replace(/[$,]/g, "")) || 0), 0) / 1e6;
+  await expect(page.locator("#chart-capex-total")).toContainText(`${Math.round(totalCapex).toLocaleString("es-MX")} M USD`);
+  if (capex.some((c) => /^ver fase/i.test(c))) await expect(page.locator("#chart-capex-nota")).toContainText("Fase II");
+  // El ranking va después de la evolución semanal.
+  const titulos = await page.locator("#group-resumen .section__title").allTextContents();
+  expect(titulos.indexOf("Ranking de proyectos prioritarios")).toBe(titulos.indexOf("Evolución semanal") + 1);
   const ronda2 = (r) => /\(\s*2\s*DA\.?\s+RONDA\s*\)/i.test(r.nombre); // no cuentan
   await expect(page.locator("#chart-mw-total")).toContainText(`en ${mixtos.filter((r) => !ronda2(r)).length} proyectos`);
   // Con un filtro de grupo, se redibujan con menos proyectos.

@@ -72,15 +72,6 @@
       <!-- Resumen: KPIs + analítica -->
       <div class="tabgroup" id="group-resumen">
 
-        <section class="section">
-          <div class="section__head">
-            <h2 class="section__title">Ranking de proyectos prioritarios</h2>
-            <span class="section__hint" id="ranking-hint"></span>
-          </div>
-          <ul class="ranking" id="ranking"></ul>
-        </section>
-
-        
         <!-- Una sola tarjeta: grupo de atención a la izquierda, tecnología a la derecha -->
         <section class="section">
           <div class="section__head">
@@ -117,6 +108,24 @@
 
         <section class="section">
           <div class="section__head">
+            <h2 class="section__title">CAPEX (millones USD)</h2>
+            <span class="section__hint" id="chart-capex-total"></span>
+          </div>
+          <div class="chart-pair">
+            <div class="chart-pair__item">
+              <h3 class="chart-pair__title">Por grupo de atención</h3>
+              <div class="chart-wrap chart-wrap--dona"><canvas id="chart-capex-grupo"></canvas></div>
+            </div>
+            <div class="chart-pair__item">
+              <h3 class="chart-pair__title">Por tecnología</h3>
+              <div class="chart-wrap chart-wrap--dona"><canvas id="chart-capex-tecnologia"></canvas></div>
+            </div>
+          </div>
+          <p class="chart-nota chart-nota--pie" id="chart-capex-nota"></p>
+        </section>
+
+        <section class="section">
+          <div class="section__head">
             <h2 class="section__title">Estatus de trámites (central)</h2>
           </div>
           <p class="chart-nota">Proyectos por estatus en cada trámite de la central. Toca un tramo para ver esos proyectos en la Consulta.</p>
@@ -137,6 +146,14 @@
               <div class="chart-wrap"><canvas id="chart-evol-grupos"></canvas></div>
             </div>
           </div>
+        </section>
+
+        <section class="section">
+          <div class="section__head">
+            <h2 class="section__title">Ranking de proyectos prioritarios</h2>
+            <span class="section__hint" id="ranking-hint"></span>
+          </div>
+          <ul class="ranking" id="ranking"></ul>
         </section>
 
         <div class="kpis" id="kpis"></div>
