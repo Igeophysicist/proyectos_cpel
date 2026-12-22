@@ -2965,8 +2965,8 @@
     },
     {
       "semana": "2026-12-20",
-      "fecha": "2026-12-21",
-      "excel": "2026-12-21T18:00:00.000Z",
+      "fecha": "2026-12-22",
+      "excel": "2026-12-22T16:32:52.000Z",
       "proyectos": {
         "pv-moquel-solar": {
           "parque": 87.5,
@@ -2994,14 +2994,14 @@
         },
         "dalia-3-pv-castamay": {
           "parque": 91,
-          "lt": 48,
-          "global": 82.4,
+          "lt": 50.5,
+          "global": 82.9,
           "grupo": "A"
         },
         "fresnillo-pv-atocha": {
-          "parque": 63.5,
-          "lt": 41.5,
-          "global": 59.1,
+          "parque": 68,
+          "lt": 44,
+          "global": 63.2,
           "grupo": "C"
         },
         "concepcion-mendizabal-mendoza-fase-i": {
@@ -3071,9 +3071,9 @@
           "grupo": "B"
         },
         "san-pedro-solar": {
-          "parque": 92,
-          "lt": 73,
-          "global": 88.2,
+          "parque": 91,
+          "lt": 72,
+          "global": 87.2,
           "grupo": "A"
         },
         "el-palmar": {
@@ -3113,10 +3113,10 @@
           "grupo": "A"
         },
         "proyecto-eolico-region-noreste-la-noria": {
-          "parque": 67.5,
-          "lt": 65.5,
-          "global": 67.1,
-          "grupo": "C"
+          "parque": 78.5,
+          "lt": 76.5,
+          "global": 78.1,
+          "grupo": "B"
         },
         "solitario": {
           "parque": 83.5,
@@ -3185,9 +3185,9 @@
           "grupo": "C"
         },
         "energeo-los-molinos": {
-          "parque": 90.5,
-          "lt": 90.5,
-          "global": 90.5,
+          "parque": 94.5,
+          "lt": 94.5,
+          "global": 94.5,
           "grupo": "A"
         },
         "montecristo": {
@@ -3203,9 +3203,9 @@
           "grupo": "C"
         },
         "sol-de-sonora-70": {
-          "parque": 87.5,
-          "lt": 87.5,
-          "global": 87.5,
+          "parque": 91.5,
+          "lt": 91.5,
+          "global": 91.5,
           "grupo": "A"
         }
       }
