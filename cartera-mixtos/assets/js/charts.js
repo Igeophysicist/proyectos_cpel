@@ -110,14 +110,17 @@
             const { ctx: c, chartArea: a } = chart;
             const x = (a.left + a.right) / 2;
             const y = (a.top + a.bottom) / 2;
+            // En ruedas chicas (celular angosto) el texto se reduce para caber.
+            const arco = chart.getDatasetMeta(0).data[0];
+            const k = arco ? Math.min(1, arco.innerRadius / 34) : 1;
             c.save();
             c.textAlign = "center";
             c.fillStyle = "#1a2422";
-            c.font = `700 19px ${Chart.defaults.font.family}`;
-            c.fillText(entero(total), x, y + 3);
+            c.font = `700 ${19 * k}px ${Chart.defaults.font.family}`;
+            c.fillText(entero(total), x, y + 3 * k);
             c.fillStyle = "#5f6966";
-            c.font = `600 11px ${Chart.defaults.font.family}`;
-            c.fillText(unidad, x, y + 18);
+            c.font = `600 ${11 * k}px ${Chart.defaults.font.family}`;
+            c.fillText(unidad, x, y + 18 * k);
             c.restore();
           },
         },
