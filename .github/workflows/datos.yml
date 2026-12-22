@@ -91,7 +91,7 @@ jobs:
   presentacion:
     needs: datos
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 60 # el servidor de paquetes de Ubuntu a veces va muy lento
     steps:
       - uses: actions/checkout@v4
         with:
@@ -102,10 +102,19 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # Los paquetes descargados se guardan entre ejecuciones (~150 MB).
+      - uses: actions/cache@v4
+        with:
+          path: ~/paquetes
+          key: libreoffice-ubuntu-24.04-v1
       - name: Instalar LibreOffice y la letra Noto Sans
         run: |
-          sudo apt-get update -q
-          sudo apt-get install -y -q --no-install-recommends libreoffice-impress poppler-utils fonts-noto-core
+          mkdir -p ~/paquetes/partial
+          sudo apt-get update -q -o Acquire::Retries=3
+          sudo apt-get install -y -q --no-install-recommends -o Acquire::Retries=3 -o APT::Keep-Downloaded-Packages=true \
+            -o Dir::Cache::Archives="$HOME/paquetes" libreoffice-impress poppler-utils fonts-noto-core
+          sudo rm -rf ~/paquetes/partial ~/paquetes/lock
+          sudo chown -R "$USER" ~/paquetes
       - name: Generar la presentación
         run: |
           npm run data
