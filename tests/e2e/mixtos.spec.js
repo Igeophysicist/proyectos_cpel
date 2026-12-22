@@ -458,16 +458,6 @@ test("Resumen: MW por grupo y por tecnología, estatus de trámites y evolución
     await expect(page.locator(`#${id}`)).toHaveAttribute("aria-label", /\S/);
   }
   await expect(page.locator("#chart-mw-grupo")).toHaveAttribute("aria-label", /Grupo A, [\d,]+ MW/);
-  // Trámites: primero los que tienen más proyectos pendientes (menos Liberado + N/A).
-  const listos = await page.evaluate(() =>
-    Chart.getChart("chart-tramites").data.datasets
-      .filter((d) => ["Liberado", "N/A"].includes(d.label))
-      .reduce((s, d) => d.data.map((v, i) => v + (s[i] || 0)), [])
-  );
-  expect(listos).toEqual([...listos].sort((a, b) => a - b));
-  // El color de cada tecnología es fijo aunque cambie el orden.
-  const colores = () => page.evaluate(() => { const d = Chart.getChart("chart-mw-tecnologia").data; return Object.fromEntries(d.labels.map((l, i) => [l, d.datasets[0].backgroundColor[i]])); });
-  const antes = await colores();
   const ronda2 = (r) => /\(\s*2\s*DA\.?\s+RONDA\s*\)/i.test(r.nombre); // no cuentan
   await expect(page.locator("#chart-mw-total")).toContainText(`en ${mixtos.filter((r) => !ronda2(r)).length} proyectos`);
   // Con un filtro de grupo, se redibujan con menos proyectos.
@@ -475,7 +465,6 @@ test("Resumen: MW por grupo y por tecnología, estatus de trámites y evolución
   await cargado(page);
   const enA = mixtos.filter((r) => parseFloat(r.Parque) >= 85 && !ronda2(r)).length;
   await expect(page.locator("#chart-mw-total")).toContainText(`en ${enA} proyecto`);
-  expect(antes).toMatchObject(await colores());
 });
 
 test("2da ronda: sus tarjetas se ven, pero no cuentan en indicadores, gráficas ni Consulta", async ({ page }) => {

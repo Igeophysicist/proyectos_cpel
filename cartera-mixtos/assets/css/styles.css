@@ -166,19 +166,18 @@ a{color:inherit;}
 .section__hint{font-size:12px; color:var(--ink-500);}
 .chart-wrap{position:relative; height:220px;}
 /* Dos gráficas en una tarjeta, lado a lado (también en celular). */
-.chart-pair{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:0;}
-.chart-pair__item:first-child{padding-right:var(--space-3);}
+.chart-pair{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:var(--space-3);}
 .chart-pair__item + .chart-pair__item{border-left:1px solid var(--border); padding-left:var(--space-3);}
 .chart-pair__title{font-size:12.5px; font-weight:700; color:var(--ink-700); text-align:center; margin:0 0 var(--space-2);}
 .chart-pair .chart-wrap{height:200px;}
 /* Rueda por grupo: leyenda propia en una sola fila (charts.js) */
-.chart-pair .chart-wrap--dona{height:184px;}
-.dona-leyenda{display:flex; flex-wrap:wrap; justify-content:center; gap:4px 8px; margin-top:8px; font-size:11.5px; font-weight:600; color:var(--ink-700); white-space:nowrap;}
+.chart-pair .chart-wrap--dona{height:176px;}
+.dona-leyenda{display:flex; flex-wrap:nowrap; justify-content:center; gap:10px; margin-top:8px; font-size:11px; font-weight:600; color:var(--ink-700); white-space:nowrap;}
 .dona-leyenda__item{display:inline-flex; align-items:center; gap:4px;}
+.dona-leyenda--mw{flex-wrap:wrap; row-gap:4px;}
 .dona-leyenda i{width:9px; height:9px; border-radius:2px; flex:none;}
 .dona-leyenda__g{display:none;}
 @media (min-width:900px){ .dona-leyenda__g{display:inline;} }
-@media (max-width:599px){ .dona-leyenda{column-gap:5px; font-size:11px; letter-spacing:-.02em; margin-inline:calc(var(--space-3) * -.6);} .dona-leyenda__item{gap:3px;} .dona-leyenda i{width:8px; height:8px;} }
 
 /* Ranking */
 .ranking{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:0;}
@@ -790,5 +789,5 @@ html.dialogo-abierto{overflow:hidden;}
 .chart-nota{font-size:12px; color:var(--ink-500); margin:0 0 var(--space-2);}
 .chart-nota--pie{margin:var(--space-2) 0 0;}
 .chart-nota:empty{display:none;}
-.chart-wrap--tramites{height:360px;}
-@media (max-width:599px){ .chart-pair--evol{grid-template-columns:1fr; gap:var(--space-3);} .chart-pair--evol .chart-pair__item:first-child{padding-right:0;} .chart-pair--evol .chart-pair__item + .chart-pair__item{border-left:0; padding-left:0; border-top:1px solid var(--border); padding-top:var(--space-3);} }
+.chart-wrap--tramites{height:300px;}
+@media (max-width:599px){ .chart-pair--evol{grid-template-columns:1fr;} .chart-pair--evol .chart-pair__item + .chart-pair__item{border-left:0; padding-left:0; border-top:1px solid var(--border); padding-top:var(--space-3);} }
