@@ -37,7 +37,10 @@ a{color:inherit;}
 }
 .topbar__brand{display:flex; align-items:center; gap:var(--space-2); min-width:0;}
 .topbar__title{font-size:15px; font-weight:700; letter-spacing:.1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
-.topbar__subtitle{font-size:11px; color:#bcd0cb; white-space:nowrap;}
+.topbar__subtitle{font-size:11px; color:#bcd0cb; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+/* Si falta espacio, el título y la fecha se recortan en vez de encimarse. */
+.topbar__brand > div{min-width:0;}
+@media (max-width:389px){ .topbar{gap:var(--space-2); padding:0 var(--space-3);} }
 .topbar__search{
   flex:1; display:flex; align-items:center; gap:var(--space-2);
   background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.16);
@@ -92,7 +95,8 @@ a{color:inherit;}
   cursor:pointer;
 }
 .topbar__presbtn{display:none;}
-/* Reporte (PDF): solo el ícono en celular; con texto en computadora. */
+/* Reporte y Consulta: con texto en computadora. En celular, Consulta es
+   solo el ícono y Reporte va en la barra de abajo (.tabbar__rep). */
 .topbar__repbtn{
   flex:none; width:36px; height:36px; padding:0;
   background:rgba(255,255,255,.1); color:#fff; border:1px solid rgba(255,255,255,.16); border-radius:var(--radius-m);
@@ -100,6 +104,7 @@ a{color:inherit;}
   cursor:pointer;
 }
 .topbar__repbtn span{display:none;}
+@media (max-width:899px){ .topbar__repbtn--pc{display:none;} }
 .topbar__repbtn:hover{background:rgba(255,255,255,.18);}
 .topbar__repbtn:disabled{opacity:.6; cursor:progress;}
 /* Mientras se genera el PDF: un círculo girando en lugar del ícono */
@@ -276,9 +281,11 @@ a{color:inherit;}
 .leaflet-tooltip.region-label::before{display:none;}
 
 /* ---------- Lista de proyectos ---------- */
-.list-toolbar{display:flex; align-items:center; justify-content:space-between; gap:var(--space-2); margin-bottom:var(--space-3);}
-.list-toolbar__orden{display:flex; align-items:center; justify-content:flex-end; gap:6px; flex:1; min-width:0; font-size:12.5px; color:var(--ink-500); white-space:nowrap;}
+/* Si no caben en un renglón (celular), "Ordenar por" baja al siguiente. */
+.list-toolbar{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--space-2); margin-bottom:var(--space-3);}
+.list-toolbar__orden{display:flex; align-items:center; justify-content:flex-end; gap:6px; flex:1 1 230px; min-width:0; font-size:12.5px; color:var(--ink-500); white-space:nowrap;}
 .list-toolbar__orden .sortsel{min-width:0; max-width:240px; flex:0 1 auto; text-overflow:ellipsis; font-family:var(--font); font-weight:600; color:var(--teal-800); cursor:pointer;}
+.solo-lector{position:absolute; width:1px; height:1px; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap;}
 .list-toolbar__count{font-size:13px; color:var(--ink-500); white-space:nowrap;}
 .sortsel{
   font-size:13px; border:1px solid var(--border); border-radius:var(--radius-s);
@@ -433,11 +440,14 @@ a{color:inherit;}
   flex:1; background:none; border:0; display:flex; flex-direction:column; align-items:center;
   justify-content:center; gap:2px; color:var(--ink-500); font-size:11px; font-weight:600; cursor:pointer;
 }
+/* Cinco botones: en pantallas angostas cada uno ocupa según su texto. */
+@media (max-width:389px){ .tabbar__btn{flex:1 1 auto; padding:0 2px;} }
 .tabbar__btn svg{opacity:.75;}
 .tabbar__btn.is-active{color:var(--teal-800);}
 .tabbar__btn.is-active svg{opacity:1;}
-/* Presentación: el ícono en una pastilla plateada con un destello gris
-   claro que la cruza cada 4 s, para distinguirla de las pestañas. */
+/* Presentación y Reporte: el ícono en una pastilla plateada con un
+   destello gris claro que la cruza cada 4 s, para distinguirlos de las
+   pestañas. */
 .tabbar__pres{color:var(--teal-800);}
 .tabbar__pres-icono{
   position:relative; overflow:hidden; display:flex; align-items:center; justify-content:center;
@@ -455,6 +465,15 @@ a{color:inherit;}
 @keyframes pres-destello{
   0%{background-position:150% 0;}
   30%, 100%{background-position:-50% 0;}
+}
+
+/* Reporte: mientras se genera el PDF, un círculo girando en lugar del ícono */
+.tabbar__rep:disabled{cursor:progress;}
+.tabbar__rep.is-generando svg{display:none;}
+.tabbar__rep .tabbar__pres-icono::after{animation-delay:2s;} /* alterna con el de Presentación */
+.tabbar__rep.is-generando .tabbar__pres-icono::before{
+  content:""; flex:none; box-sizing:border-box; width:14px; height:14px; border-radius:50%;
+  border:2px solid var(--border-strong); border-top-color:var(--teal-800); animation:spin .8s linear infinite;
 }
 
 /* ---------- Panel de filtros (bottom sheet / drawer) ---------- */

@@ -454,10 +454,18 @@ test("Resumen: MW por grupo y por tecnología, estatus de trámites y evolución
   await page.goto("/cartera-mixtos/?tab=resumen");
   await cargado(page);
   const { mixtos } = datos();
-  for (const id of ["chart-mw-grupo", "chart-mw-tecnologia", "chart-tramites", "chart-evol-avance", "chart-evol-grupos"]) {
+  for (const id of ["chart-mw-grupo", "chart-mw-tecnologia", "chart-capex-grupo", "chart-capex-tecnologia", "chart-tramites", "chart-evol-avance", "chart-evol-grupos"]) {
     await expect(page.locator(`#${id}`)).toHaveAttribute("aria-label", /\S/);
   }
   await expect(page.locator("#chart-mw-grupo")).toHaveAttribute("aria-label", /Grupo A, [\d,]+ MW/);
+  // CAPEX: mismo total que el indicador; avisa lo que falta o está en otra fase.
+  const capex = mixtos.filter((r) => !/2\s*DA\.?\s+RONDA/i.test(r.nombre)).map((r) => String(r.CAPEX || ""));
+  const totalCapex = capex.reduce((s, c) => s + (parseFloat(c.replace(/[$,]/g, "")) || 0), 0) / 1e6;
+  await expect(page.locator("#chart-capex-total")).toContainText(`${Math.round(totalCapex).toLocaleString("es-MX")} M USD`);
+  if (capex.some((c) => /^ver fase/i.test(c))) await expect(page.locator("#chart-capex-nota")).toContainText("Fase II");
+  // El ranking va después de la evolución semanal.
+  const titulos = await page.locator("#group-resumen .section__title").allTextContents();
+  expect(titulos.indexOf("Ranking de proyectos prioritarios")).toBe(titulos.indexOf("Evolución semanal") + 1);
   const ronda2 = (r) => /\(\s*2\s*DA\.?\s+RONDA\s*\)/i.test(r.nombre); // no cuentan
   await expect(page.locator("#chart-mw-total")).toContainText(`en ${mixtos.filter((r) => !ronda2(r)).length} proyectos`);
   // Con un filtro de grupo, se redibujan con menos proyectos.
@@ -477,9 +485,36 @@ test("2da ronda: sus tarjetas se ven, pero no cuentan en indicadores, gráficas 
   // Se ven en la lista…
   await expect(page.locator("#project-list .pcard")).toHaveCount(mixtos.length);
   await expect(page.locator("#list-count")).toHaveText(`${cuentan} proyectos + ${ronda2.length} de 2da ronda (no cuentan)`);
+  // Ese conteo es solo para lectores de pantalla: no ocupa lugar junto a "Ordenar por".
+  expect((await page.locator("#list-count").boundingBox()).width).toBeLessThanOrEqual(1);
   // …pero no cuentan.
   await expect(page.locator(".kpi").first().locator(".kpi__value")).toHaveText(String(cuentan));
   await expect(page.locator("#chart-mw-total")).toContainText(`en ${cuentan} proyectos`);
   await page.locator("#consulta-btn").click();
   await expect(page.locator("#cq-total")).toContainText(`de ${cuentan} proyectos`);
+});
+
+test("celular: con un filtro puesto, la fecha no se encima con los botones de arriba", async ({ page }) => {
+  for (const width of [360, 390, 402]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto("/cartera-mixtos/?tab=resumen&grupo=A");
+    await cargado(page);
+    await expect(page.locator("#filter-count")).toBeVisible();
+    const fecha = await page.locator("#data-date").boundingBox();
+    const buscar = await page.locator(".topbar__search").boundingBox();
+    expect(fecha.x + fecha.width).toBeLessThanOrEqual(buscar.x);
+    // Y se lee completa, sin recortarse.
+    expect(await page.locator("#data-date").evaluate((e) => e.scrollWidth <= e.clientWidth)).toBe(true);
+  }
+});
+
+test("celular: el selector de orden no se aplasta junto al conteo de proyectos", async ({ page }) => {
+  for (const width of [320, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto("/cartera-mixtos/?tab=proyectos");
+    await cargado(page);
+    const orden = await page.locator("#sort-select").boundingBox();
+    expect(orden.width).toBeGreaterThan(140);
+    expect(orden.x + orden.width).toBeLessThanOrEqual(width);
+  }
 });

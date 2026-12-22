@@ -4,7 +4,8 @@ const { test, expect } = require("./ayuda.js");
 test("el botón Reporte muestra el PDF de trámites y se puede descargar", async ({ page }, info) => {
   await page.goto("/cartera-mixtos/");
   await expect(page.locator("#loader")).toHaveClass(/is-hidden/, { timeout: 20_000 });
-  const btn = page.locator("#reporte-btn");
+  const btn = page.locator("[data-reporte]:visible"); // arriba en computadora, abajo en celular
+  await expect(btn).toHaveCount(1);
   await expect(btn).toBeEnabled();
   await btn.click();
   // Primero se ve en el visor (el mismo de la presentación)…
@@ -43,7 +44,7 @@ test("en celular, Descargar PDF del reporte abre el menú de compartir", async (
   });
   await page.goto("/cartera-mixtos/");
   await expect(page.locator("#loader")).toHaveClass(/is-hidden/, { timeout: 20_000 });
-  await page.locator("#reporte-btn").click();
+  await page.locator(".tabbar [data-reporte]").click();
   await expect(page.locator("#presentacion .pres__hoja.is-lista").first()).toBeVisible({ timeout: 30_000 });
   await page.click("#presentacion .pres__descargar");
   await expect.poll(() => page.evaluate(() => window.__compartido), { timeout: 30_000 }).not.toBeNull();
@@ -56,5 +57,5 @@ test("en celular, Descargar PDF del reporte abre el menú de compartir", async (
 test("Mixtos 2da Ronda no tiene botón Reporte", async ({ page }) => {
   await page.goto("/cartera-mixtos-2/");
   await expect(page.locator("#loader")).toHaveClass(/is-hidden/, { timeout: 20_000 });
-  await expect(page.locator("#reporte-btn")).toHaveCount(0);
+  await expect(page.locator("[data-reporte]")).toHaveCount(0);
 });

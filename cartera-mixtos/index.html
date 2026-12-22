@@ -52,7 +52,7 @@
       Presentación
     </button>
     <!-- Reporte "Estado de trámites y permisos" en PDF (ver reporte.js) -->
-    <button class="topbar__repbtn" id="reporte-btn" disabled aria-label="Reporte de trámites en PDF" title="Reporte de trámites en PDF">
+    <button class="topbar__repbtn topbar__repbtn--pc" id="reporte-btn" data-reporte disabled aria-label="Reporte de trámites en PDF" title="Reporte de trámites en PDF">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg>
       <span>Reporte</span>
     </button>
@@ -72,15 +72,6 @@
       <!-- Resumen: KPIs + analítica -->
       <div class="tabgroup" id="group-resumen">
 
-        <section class="section">
-          <div class="section__head">
-            <h2 class="section__title">Ranking de proyectos prioritarios</h2>
-            <span class="section__hint" id="ranking-hint"></span>
-          </div>
-          <ul class="ranking" id="ranking"></ul>
-        </section>
-
-        
         <!-- Una sola tarjeta: grupo de atención a la izquierda, tecnología a la derecha -->
         <section class="section">
           <div class="section__head">
@@ -117,6 +108,24 @@
 
         <section class="section">
           <div class="section__head">
+            <h2 class="section__title">CAPEX (millones USD)</h2>
+            <span class="section__hint" id="chart-capex-total"></span>
+          </div>
+          <div class="chart-pair">
+            <div class="chart-pair__item">
+              <h3 class="chart-pair__title">Por grupo de atención</h3>
+              <div class="chart-wrap chart-wrap--dona"><canvas id="chart-capex-grupo"></canvas></div>
+            </div>
+            <div class="chart-pair__item">
+              <h3 class="chart-pair__title">Por tecnología</h3>
+              <div class="chart-wrap chart-wrap--dona"><canvas id="chart-capex-tecnologia"></canvas></div>
+            </div>
+          </div>
+          <p class="chart-nota chart-nota--pie" id="chart-capex-nota"></p>
+        </section>
+
+        <section class="section">
+          <div class="section__head">
             <h2 class="section__title">Estatus de trámites (central)</h2>
           </div>
           <p class="chart-nota">Proyectos por estatus en cada trámite de la central. Toca un tramo para ver esos proyectos en la Consulta.</p>
@@ -137,6 +146,14 @@
               <div class="chart-wrap"><canvas id="chart-evol-grupos"></canvas></div>
             </div>
           </div>
+        </section>
+
+        <section class="section">
+          <div class="section__head">
+            <h2 class="section__title">Ranking de proyectos prioritarios</h2>
+            <span class="section__hint" id="ranking-hint"></span>
+          </div>
+          <ul class="ranking" id="ranking"></ul>
         </section>
 
         <div class="kpis" id="kpis"></div>
@@ -175,7 +192,8 @@
       <!-- Listado de proyectos -->
       <div class="tabgroup is-active" id="group-proyectos">
         <div class="list-toolbar">
-          <span class="list-toolbar__count" id="list-count" role="status"></span>
+          <!-- El conteo no se ve: solo lo anuncian los lectores de pantalla al filtrar -->
+          <span class="solo-lector" id="list-count" role="status"></span>
           <!-- Orden de las tarjetas (ver orden.js) -->
           <label class="list-toolbar__orden">
             <span>Ordenar por</span>
@@ -228,6 +246,13 @@
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12.5" rx="2"/><path d="M12 16.5V20M8.5 20h7"/><path d="M10.5 7.75v5l4-2.5z" fill="currentColor"/></svg>
       </span>
       Presentación
+    </button>
+    <!-- Tampoco es pestaña: genera el reporte en PDF (ver reporte.js) -->
+    <button class="tabbar__btn tabbar__pres tabbar__rep" data-reporte disabled aria-label="Reporte de trámites en PDF">
+      <span class="tabbar__pres-icono">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg>
+      </span>
+      <span>Reporte</span>
     </button>
     <button class="tabbar__btn" data-tab="resumen">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>
