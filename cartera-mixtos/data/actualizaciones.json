@@ -2195,6 +2195,72 @@
           }
         }
       ]
+    },
+    {
+      "excel": "2026-12-22T16:32:52.000Z",
+      "fecha": "2026-12-22",
+      "cambios": [
+        {
+          "slug": "fresnillo-pv-atocha",
+          "nombre": "FRESNILLO (PV ATOCHA)",
+          "antes": {
+            "parque": 63.5,
+            "grupo": "C"
+          },
+          "ahora": {
+            "parque": 68,
+            "grupo": "C"
+          }
+        },
+        {
+          "slug": "san-pedro-solar",
+          "nombre": "SAN PEDRO SOLAR",
+          "antes": {
+            "parque": 92,
+            "grupo": "A"
+          },
+          "ahora": {
+            "parque": 91,
+            "grupo": "A"
+          }
+        },
+        {
+          "slug": "proyecto-eolico-region-noreste-la-noria",
+          "nombre": "PROYECTO EÓLICO REGIÓN NORESTE (LA NORIA)",
+          "antes": {
+            "parque": 67.5,
+            "grupo": "C"
+          },
+          "ahora": {
+            "parque": 78.5,
+            "grupo": "B"
+          }
+        },
+        {
+          "slug": "energeo-los-molinos",
+          "nombre": "ENERGEO LOS MOLINOS",
+          "antes": {
+            "parque": 90.5,
+            "grupo": "A"
+          },
+          "ahora": {
+            "parque": 94.5,
+            "grupo": "A"
+          }
+        },
+        {
+          "slug": "sol-de-sonora-70",
+          "nombre": "SOL DE SONORA - 70",
+          "antes": {
+            "parque": 87.5,
+            "grupo": "A"
+          },
+          "ahora": {
+            "parque": 91.5,
+            "grupo": "A"
+          }
+        }
+      ]
     }
   ]
 }
