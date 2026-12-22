@@ -505,3 +505,14 @@ test("celular: con un filtro puesto, la fecha no se encima con los botones de ar
     expect(await page.locator("#data-date").evaluate((e) => e.scrollWidth <= e.clientWidth)).toBe(true);
   }
 });
+
+test("celular: el selector de orden no se aplasta junto al conteo de proyectos", async ({ page }) => {
+  for (const width of [320, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto("/cartera-mixtos/?tab=proyectos");
+    await cargado(page);
+    const orden = await page.locator("#sort-select").boundingBox();
+    expect(orden.width).toBeGreaterThan(140);
+    expect(orden.x + orden.width).toBeLessThanOrEqual(width);
+  }
+});

@@ -510,7 +510,7 @@
       botones.forEach((b) => {
         b.disabled = si;
         b.classList.toggle("is-generando", si); // el ícono se vuelve un círculo girando
-        b.querySelector("span").textContent = si ? "Generando…" : "Reporte";
+        b.querySelector("span:last-child").textContent = si ? "Generando…" : "Reporte";
       });
     const generar = async () => {
       generando(true);

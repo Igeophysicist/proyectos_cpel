@@ -281,8 +281,9 @@ a{color:inherit;}
 .leaflet-tooltip.region-label::before{display:none;}
 
 /* ---------- Lista de proyectos ---------- */
-.list-toolbar{display:flex; align-items:center; justify-content:space-between; gap:var(--space-2); margin-bottom:var(--space-3);}
-.list-toolbar__orden{display:flex; align-items:center; justify-content:flex-end; gap:6px; flex:1; min-width:0; font-size:12.5px; color:var(--ink-500); white-space:nowrap;}
+/* Si no caben en un renglón (celular), "Ordenar por" baja al siguiente. */
+.list-toolbar{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--space-2); margin-bottom:var(--space-3);}
+.list-toolbar__orden{display:flex; align-items:center; justify-content:flex-end; gap:6px; flex:1 1 230px; min-width:0; font-size:12.5px; color:var(--ink-500); white-space:nowrap;}
 .list-toolbar__orden .sortsel{min-width:0; max-width:240px; flex:0 1 auto; text-overflow:ellipsis; font-family:var(--font); font-weight:600; color:var(--teal-800); cursor:pointer;}
 .list-toolbar__count{font-size:13px; color:var(--ink-500); white-space:nowrap;}
 .sortsel{
@@ -443,8 +444,9 @@ a{color:inherit;}
 .tabbar__btn svg{opacity:.75;}
 .tabbar__btn.is-active{color:var(--teal-800);}
 .tabbar__btn.is-active svg{opacity:1;}
-/* Presentación: el ícono en una pastilla plateada con un destello gris
-   claro que la cruza cada 4 s, para distinguirla de las pestañas. */
+/* Presentación y Reporte: el ícono en una pastilla plateada con un
+   destello gris claro que la cruza cada 4 s, para distinguirlos de las
+   pestañas. */
 .tabbar__pres{color:var(--teal-800);}
 .tabbar__pres-icono{
   position:relative; overflow:hidden; display:flex; align-items:center; justify-content:center;
@@ -467,8 +469,9 @@ a{color:inherit;}
 /* Reporte: mientras se genera el PDF, un círculo girando en lugar del ícono */
 .tabbar__rep:disabled{cursor:progress;}
 .tabbar__rep.is-generando svg{display:none;}
-.tabbar__rep.is-generando::before{
-  content:""; flex:none; width:16px; height:16px; margin:2px; border-radius:50%;
+.tabbar__rep .tabbar__pres-icono::after{animation-delay:2s;} /* alterna con el de Presentación */
+.tabbar__rep.is-generando .tabbar__pres-icono::before{
+  content:""; flex:none; box-sizing:border-box; width:14px; height:14px; border-radius:50%;
   border:2px solid var(--border-strong); border-top-color:var(--teal-800); animation:spin .8s linear infinite;
 }
 
