@@ -2197,7 +2197,7 @@
       ]
     },
     {
-      "excel": "2026-12-22T16:32:52.000Z",
+      "excel": "2026-12-22T23:30:00.000Z",
       "fecha": "2026-12-22",
       "cambios": [
         {
@@ -2232,7 +2232,7 @@
             "grupo": "C"
           },
           "ahora": {
-            "parque": 78.5,
+            "parque": 80.5,
             "grupo": "B"
           }
         },
@@ -2258,6 +2258,114 @@
           "ahora": {
             "parque": 91.5,
             "grupo": "A"
+          }
+        },
+        {
+          "slug": "concepcion-mendizabal-mendoza-fase-i",
+          "nombre": "CONCEPCIÓN MENDIZÁBAL MENDOZA FASE I",
+          "antes": {
+            "parque": 85.25,
+            "grupo": "A"
+          },
+          "ahora": {
+            "parque": 87.5,
+            "grupo": "A"
+          }
+        },
+        {
+          "slug": "concepcion-mendizabal-mendoza-fase-ii",
+          "nombre": "CONCEPCIÓN MENDIZÁBAL MENDOZA FASE II",
+          "antes": {
+            "parque": 83.75,
+            "grupo": "B"
+          },
+          "ahora": {
+            "parque": 86,
+            "grupo": "A"
+          }
+        },
+        {
+          "slug": "concepcion-mendizabal-mendoza-fase-iii",
+          "nombre": "CONCEPCIÓN MENDIZÁBAL MENDOZA FASE III",
+          "antes": {
+            "parque": 81.5,
+            "grupo": "B"
+          },
+          "ahora": {
+            "parque": 83.5,
+            "grupo": "B"
+          }
+        },
+        {
+          "slug": "energia-limpia-el-mezquite",
+          "nombre": "ENERGÍA LIMPIA EL MEZQUITE",
+          "antes": {
+            "parque": 58,
+            "grupo": "C"
+          },
+          "ahora": {
+            "parque": 57,
+            "grupo": "C"
+          }
+        },
+        {
+          "slug": "el-palmar",
+          "nombre": "EL PALMAR",
+          "antes": {
+            "parque": 62.5,
+            "grupo": "C"
+          },
+          "ahora": {
+            "parque": 61.5,
+            "grupo": "C"
+          }
+        },
+        {
+          "slug": "tikinmul",
+          "nombre": "TIKINMUL",
+          "antes": {
+            "parque": 49.5,
+            "grupo": "C"
+          },
+          "ahora": {
+            "parque": 52,
+            "grupo": "C"
+          }
+        },
+        {
+          "slug": "planta-solar-cerro-colorado",
+          "nombre": "PLANTA SOLAR CERRO COLORADO",
+          "antes": {
+            "parque": 91,
+            "grupo": "A"
+          },
+          "ahora": {
+            "parque": 91.5,
+            "grupo": "A"
+          }
+        },
+        {
+          "slug": "alvaro-obregon",
+          "nombre": "ÁLVARO OBREGÓN",
+          "antes": {
+            "parque": 93.5,
+            "grupo": "A"
+          },
+          "ahora": {
+            "parque": 92.5,
+            "grupo": "A"
+          }
+        },
+        {
+          "slug": "montecristo",
+          "nombre": "MONTECRISTO",
+          "antes": {
+            "parque": 62,
+            "grupo": "C"
+          },
+          "ahora": {
+            "parque": 64,
+            "grupo": "C"
           }
         }
       ]
