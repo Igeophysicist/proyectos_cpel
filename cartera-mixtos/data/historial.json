@@ -2966,7 +2966,7 @@
     {
       "semana": "2026-12-20",
       "fecha": "2026-12-22",
-      "excel": "2026-12-22T23:30:00.000Z",
+      "excel": "2026-12-22T23:45:00.000Z",
       "proyectos": {
         "pv-moquel-solar": {
           "parque": 87.5,
@@ -3203,9 +3203,9 @@
           "grupo": "C"
         },
         "sol-de-sonora-70": {
-          "parque": 91.5,
-          "lt": 91.5,
-          "global": 91.5,
+          "parque": 89.5,
+          "lt": 89.5,
+          "global": 89.5,
           "grupo": "A"
         }
       }
