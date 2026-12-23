@@ -231,8 +231,8 @@
         "DI_P": {},
         "DI_LT": {
           "corta": {
-            "texto": "LT (18.9 km): en proceso los derechos de vía (carretera federal Campeche-Hopelchén), con predios ubicados. El 11 de diciembre el socio presentará a la SICT el 13% restante por autorizar, con 3 km subterráneos. El 22 de diciembre se reunirá con el ejido Castamay por ese trazo. Hay un cruce con el Tren Maya sin definir; CPTT apoyará (adenda al contrato en proceso).",
-            "base": "LT (18.9 km) está en proceso la obtención de los derechos de vía (carretera federal Campeche-Hopelchen). Se tienen ubicados los predios. El socio informa que, el 11 de diciembre presentará el proyecto ante la SICT, por el 13% restante que falta por autorizar, el cual una parte (3 km) será vía subterránea (3 km) mediante barrenación direccionada. Asimismo, el 22 de diciembre el socio realizará una reunión con comunidad de Castamay (ejido) de manera que puedan realizar el trazo subterráneo. El socio informa que hay un cruce (no está definido) con el Tren Maya, CPTT de CFE apoyará con este tema. Asimismo, el socio informa que CPTT-CFE apoyará (está en proceso la adenda en el contrato)."
+            "texto": "LT (18.9 km): en proceso los derechos de vía (carretera federal Campeche-Hopelchén), con predios ubicados. El 08 de diciembre se liberó el 100 % del trazo y el 17 de diciembre se ingresará la autorización final de uso del derecho de vía. El 22 de diciembre habrá reunión con el ejido Castamay por el trazo subterráneo. Hay un cruce con el Tren Maya sin definir; CPTT apoyará.",
+            "base": "LT (18.9 km): está en proceso la obtención de los derechos de vía (carretera federal Campeche-Hopelchén). Se tienen ubicados los predios. El 12 de noviembre el socio solicitó la autorización del 13 % del trazo faltante y el 08 de diciembre recibieron la liberación del 100 % del trazo. El 17 de diciembre ingresarán la solicitud de autorización final para oficializar el uso del derecho de vía. El 22 de diciembre el socio realizará una reunión con la comunidad de Castamay (ejido) para poder realizar el trazo subterráneo. Hay un cruce (no está definido) con el Tren Maya; CPTT de CFE apoyará con este tema (está en proceso la adenda en el contrato)."
           }
         },
         "A_MIA_P": {
@@ -363,10 +363,10 @@
           "obtencion": "2025-08-22"
         },
         "PEMEX_C": {
-          "previsto": "2026-12-18"
+          "inicio": "2026-12-18"
         },
         "PEMEX_LT": {
-          "previsto": "2026-12-18"
+          "inicio": "2026-12-18"
         },
         "CONA_C": {
           "obtencion": "2026-11-27"
@@ -418,10 +418,10 @@
           "obtencion": "2025-08-22"
         },
         "PEMEX_C": {
-          "previsto": "2026-12-18"
+          "inicio": "2026-12-18"
         },
         "PEMEX_LT": {
-          "previsto": "2026-12-18"
+          "inicio": "2026-12-18"
         },
         "CONA_C": {},
         "CONA_LT": {},
@@ -477,10 +477,10 @@
           "obtencion": "2026-03-19"
         },
         "PEMEX_C": {
-          "previsto": "2026-12-18"
+          "inicio": "2026-12-18"
         },
         "PEMEX_LT": {
-          "previsto": "2026-12-18"
+          "inicio": "2026-12-18"
         },
         "CONA_C": {
           "obtencion": "2026-11-27"
@@ -679,15 +679,15 @@
         "PEMEX_C": {
           "inicio": "2026-08-27",
           "corta": {
-            "texto": "El trámite se ingresó el 27 de agosto; PEMEX lo compartió con campo Altamira, sin respuesta. Con Ductos Madero habrá reunión y el 04 de diciembre se ingresará la información del requerimiento (finales de diciembre). CENAGAS dio más tiempo para subsanar; el socio entregará a más tardar el 11 de diciembre. Está en trámite una póliza.",
-            "base": "El socio informa que el 27 de agosto se ingresó el trámite ante PEMEX. A su vez PEMEX compartió la información con campo Altamira (PEMEX), de la cual no se ha obtenido respuesta. El socio menciona que con Ductos Madero se tendrá una reunión e ingresará el 04 de diciembre la información para subsanar el requerimiento. Finales de diciembre. Respecto a CENAGAS, se llevó a cabo la reunión con CENAGAS donde la autoridad les otorgó más tiempo para subsanar la información solicitada. El socio entregará la información a más tardar el 11 de diciembre. Está en trámite una póliza."
+            "texto": "Se ingresó el 27 de agosto; la autoridad informó la existencia de infraestructura. CENAGAS: información adicional entregada el 11 de diciembre. Ductos Madero: requerimiento entregado el 18 de diciembre.",
+            "base": "El 27 de agosto se ingresó el trámite para central y LT; la autoridad emitió escrito informando la existencia de infraestructura. CENAGAS: el 11 de diciembre el socio entregó información adicional. Ductos Madero: el 18 de diciembre el socio entregó el requerimiento de información adicional."
           }
         },
         "PEMEX_LT": {
           "inicio": "2026-08-27",
           "corta": {
-            "texto": "El trámite se ingresó el 27 de agosto; PEMEX lo compartió con campo Altamira, sin respuesta. Ductos Madero (21 de octubre) pidió un estudio de interferencia eléctrica y CENAGAS (29 de octubre), la memoria de cálculo de la cimentación de las torres; el socio los considera parte de la Ingeniería de Detalle y pedirá reuniones, con apoyo de CPEL. Faltan las solicitudes de cruce con líneas de transmisión (CPTT presentará propuestas).",
-            "base": "El socio informa que el 27 de agosto se ingresó el trámite ante PEMEX. A su vez PEMEX compartió la información con campo Altamira (PEMEX), de la cual no se ha obtenido respuesta. El socio menciona que, el 21 de octubre recibió por parte de Ductos Madero, un requerimiento adicional, un estudio de interferencia eléctrica. De este tema, el socio menciona que corresponde a su ingeniería de detalle. Respecto a CENAGAS, el 29 de octubre recibió el socio la solicitud respecto a la memoria de cálculo de la cimentación de las torres. De este tema, el socio menciona que corresponde a su ingeniería de detalle. En este sentido, el socio solicitará reuniones con CENAGAS y Ductos Madero para revisar los requerimientos que están solicitando, los cuales corresponden a la Ingeniería de Detalle. CPEL de CFE apoyará con los temas. También el socio informa que requiere realizar solicitudes para cruzamientos con líneas de transmisión. Se informa que CPTT de CFE presentará propuestas al socio previo a su solicitud."
+            "texto": "Se ingresó el 27 de agosto; la autoridad informó la existencia de infraestructura. CENAGAS: información adicional entregada el 11 de diciembre. Ductos Madero: requerimiento entregado el 18 de diciembre.",
+            "base": "El 27 de agosto se ingresó el trámite para central y LT; la autoridad emitió escrito informando la existencia de infraestructura. CENAGAS: el 11 de diciembre el socio entregó información adicional. Ductos Madero: el 18 de diciembre el socio entregó el requerimiento de información adicional."
           }
         },
         "CONA_C": {
@@ -1502,9 +1502,7 @@
         "A_MIA_LT": {
           "previsto": "2027-01-31"
         },
-        "A_ETJ_P": {
-          "previsto": "2026-12-15"
-        },
+        "A_ETJ_P": {},
         "A_ETJ_LT": {
           "previsto": "2027-02-26"
         },
@@ -1704,9 +1702,7 @@
         "AFAC_C": {
           "previsto": "ene-2027"
         },
-        "AFAC_LT": {
-          "previsto": "2026-12-18"
-        }
+        "AFAC_LT": {}
       },
       "plazas": "150",
       "ruta": "Consulta indígena, INAH, definición del trazo de la LT y trámites relativos a la LT. Licencia de Construcción.",
@@ -2089,10 +2085,10 @@
           "inicio": "2026-11-25"
         },
         "A_ETJ_P": {
-          "previsto": "2026-12-18"
+          "previsto": "ene-2027"
         },
         "A_ETJ_LT": {
-          "previsto": "2026-12-18"
+          "previsto": "ene-2027"
         },
         "S_MISSE_C": {
           "obtencion": "2026-12-16"
