@@ -2197,7 +2197,7 @@
       ]
     },
     {
-      "excel": "2026-12-22T23:45:00.000Z",
+      "excel": "2026-12-22T16:32:52.000Z",
       "fecha": "2026-12-22",
       "cambios": [
         {
@@ -2232,7 +2232,7 @@
             "grupo": "C"
           },
           "ahora": {
-            "parque": 80.5,
+            "parque": 78.5,
             "grupo": "B"
           }
         },
@@ -2256,10 +2256,16 @@
             "grupo": "A"
           },
           "ahora": {
-            "parque": 89.5,
+            "parque": 91.5,
             "grupo": "A"
           }
-        },
+        }
+      ]
+    },
+    {
+      "excel": "2026-12-23T16:00:00.000Z",
+      "fecha": "2026-12-23",
+      "cambios": [
         {
           "slug": "concepcion-mendizabal-mendoza-fase-i",
           "nombre": "CONCEPCIÓN MENDIZÁBAL MENDOZA FASE I",
@@ -2345,6 +2351,18 @@
           }
         },
         {
+          "slug": "proyecto-eolico-region-noreste-la-noria",
+          "nombre": "PROYECTO EÓLICO REGIÓN NORESTE (LA NORIA)",
+          "antes": {
+            "parque": 78.5,
+            "grupo": "B"
+          },
+          "ahora": {
+            "parque": 80.5,
+            "grupo": "B"
+          }
+        },
+        {
           "slug": "alvaro-obregon",
           "nombre": "ÁLVARO OBREGÓN",
           "antes": {
@@ -2366,6 +2384,18 @@
           "ahora": {
             "parque": 64,
             "grupo": "C"
+          }
+        },
+        {
+          "slug": "sol-de-sonora-70",
+          "nombre": "SOL DE SONORA - 70",
+          "antes": {
+            "parque": 91.5,
+            "grupo": "A"
+          },
+          "ahora": {
+            "parque": 89.5,
+            "grupo": "A"
           }
         }
       ]
