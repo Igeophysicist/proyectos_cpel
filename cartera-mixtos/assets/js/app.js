@@ -47,7 +47,7 @@
     const filtered = window.AppFilters.apply(allProjects);
 
     window.AppUI.renderKPIs("kpis", filtered);
-    // Gráficas sin los proyectos de 2da ronda (siguen en la lista y el mapa).
+    // Gráficas solo con los de CIM firmado (los demás siguen en la lista y el mapa).
     const cuentan = window.AppKpis.cuentan(filtered);
     window.AppCharts.renderGrupoChart("chart-grupo", cuentan);
     window.AppCharts.renderTecnologiaChart("chart-tecnologia", cuentan);
@@ -259,10 +259,10 @@
 
       // Botón "Reporte" (solo Mixtos I carga reporte.js).
       // El Reporte quita por su cuenta los de CIM pendiente y 2da ronda; la Consulta, solo los de 2da ronda.
-      const cuentan = () => window.AppKpis.cuentan(allProjects);
+      const consultables = () => window.AppKpis.sinSegundaRonda(allProjects);
       if (window.AppReporte) window.AppReporte.init({ proyectos: () => allProjects, fecha: dataDate });
       // Consulta de trámites (solo Mixtos I la carga).
-      if (window.AppConsulta) window.AppConsulta.init({ proyectos: cuentan, fecha: dataDate });
+      if (window.AppConsulta) window.AppConsulta.init({ proyectos: consultables, fecha: dataDate });
 
       const view = applyUrlState();
       render();

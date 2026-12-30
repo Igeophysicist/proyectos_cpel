@@ -2401,7 +2401,7 @@
       ]
     },
     {
-      "excel": "2026-12-30T16:00:00.000Z",
+      "excel": "2026-12-30T19:30:00.000Z",
       "fecha": "2026-12-30",
       "cambios": [
         {
@@ -2449,18 +2449,6 @@
           },
           "ahora": {
             "parque": 87.5,
-            "grupo": "A"
-          }
-        },
-        {
-          "slug": "don-humberto",
-          "nombre": "DON HUMBERTO",
-          "antes": {
-            "parque": 89,
-            "grupo": "A"
-          },
-          "ahora": {
-            "parque": 90.5,
             "grupo": "A"
           }
         }
