@@ -380,7 +380,6 @@ a{color:inherit;}
 .pcard__logos-fila{display:flex; align-items:center; justify-content:center; gap:6px; width:100%;}
 .pcard__logo--socio{height:auto; width:52%; max-height:32px; object-fit:contain;}
 .pcard__logo--dipi{height:auto; width:42%; max-height:58px; object-fit:contain;}
-.detail__fin{margin-bottom:6px;}
 .detail__badge--fin{background:#c9a800; color:#1a1a00;}
 .kpi--fin .kpi__value{color:#8a6d00;}
 /* Foco visible para quien navega con teclado (tarjetas y ranking son activables con Enter). */
@@ -532,12 +531,16 @@ a{color:inherit;}
   position:absolute; top:12px; right:12px; width:30px; height:30px; border-radius:50%;
   background:rgba(255,255,255,.16); border:0; color:#fff; font-size:16px; cursor:pointer;
 }
-.detail__badge{box-shadow:inset 0 1px 0 rgba(255,255,255,.8), inset 0 -2px 2px rgba(20,40,36,.1), 0 2px 5px rgba(0,0,0,.35); display:inline-flex; font-size:11px; font-weight:700; border-radius:99px; padding:3px 10px; margin-bottom:8px;}
-.detail__badge--prio{background:#fff; color:var(--teal-800); margin-left:4px;}
+.detail__badge{box-shadow:inset 0 1px 0 rgba(255,255,255,.8), inset 0 -2px 2px rgba(20,40,36,.1), 0 2px 5px rgba(0,0,0,.35); display:inline-flex; font-size:11px; font-weight:700; border-radius:99px; padding:2px 9px;}
+.detail__badge--prio{background:#fff; color:var(--teal-800);}
 .detail__badge--cimp{color:#5b3f8f;}
 .detail__badge--2rda{color:#2c4f86;}
-.detail__title{font-size:18px; font-weight:800; line-height:1.25; padding-right:34px;}
+.detail__title{font-size:16px; font-weight:800; line-height:1.25; padding-right:38px;}
 .detail__sub{font-size:12.5px; color:#bcd0cb; margin-top:4px;}
+/* Ficha: etiquetas y socio · ubicación en el mismo renglón, si caben. */
+.detail__linea{display:flex; flex-wrap:wrap; align-items:center; gap:5px 8px; margin-top:7px;}
+.detail__linea .detail__sub{margin-top:0;}
+#detail .detail__body{padding-top:14px;}
 .detail__body{padding:var(--space-4); overflow-y:auto; flex:1; min-height:0;}
 /* Celular: la ficha y el panel de Trámites siempre con la misma altura
    (no toda la pantalla), así se sigue viendo arriba la lista de la que
@@ -629,10 +632,12 @@ html.dialogo-abierto{overflow:hidden;}
 .tram-falta{font-size:11.5px; color:var(--ink-700); margin-top:8px; line-height:1.4; padding:8px 10px; border-radius:var(--radius-m); background:var(--surface-sunken); box-shadow:var(--relieve-surco);}
 .tram-list + .tram-falta{margin-top:var(--space-4);}
 .tram-falta b{color:var(--ink-900);}
-.detail-progress{display:flex; flex-direction:column; gap:10px; margin-top:2px;}
-/* Barras de la ficha: mismo diseño que el Avance General de Cartera CPEL. */
-.dprog__info{display:flex; justify-content:space-between; font-size:12.5px; font-weight:700; color:var(--teal-800); margin-bottom:3px;}
-.dprog__track{display:block; height:10px; border-radius:99px; box-shadow:var(--relieve-surco); background:var(--surface-sunken); overflow:hidden;}
+.detail-progress{display:flex; flex-direction:column; gap:9px;}
+/* Barras de la ficha: nombre, barra y porcentaje en un solo renglón. */
+.dprog{display:grid; grid-template-columns:46px minmax(0,1fr) auto; align-items:center; gap:10px;}
+.dprog__info{display:contents; font-size:12.5px; font-weight:700; color:var(--teal-800); line-height:1.2;}
+.dprog__info > .tabular{grid-column:3; min-width:52px; text-align:right;}
+.dprog__track{grid-column:2; grid-row:1; display:block; height:10px; border-radius:99px; box-shadow:var(--relieve-surco); background:var(--surface-sunken); overflow:hidden;}
 .dprog__fill{display:block; height:100%; border-radius:99px; box-shadow:var(--relieve-volumen); background:var(--teal-700); width:var(--pct,0%); animation:bar-grow .7s ease-out;}
 .dprog--a .dprog__fill{background:var(--status-a);} .dprog--a .dprog__info{color:var(--status-a);}
 .dprog--b .dprog__fill{background:var(--status-b);} .dprog--b .dprog__info{color:var(--status-b-ink);}

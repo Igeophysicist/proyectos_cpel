@@ -170,7 +170,7 @@
 
     try {
       await loadChartJs();
-      chart = PC.render(body.querySelector("canvas"), { series, end });
+      chart = PC.render(body.querySelector("canvas"), { series, end, relieve: true });
     } catch {
       body.querySelector(".curva-chart").innerHTML =
         `<div class="state-msg">No se pudo cargar la gráfica (revisa tu conexión). Los datos están abajo.</div>`;
