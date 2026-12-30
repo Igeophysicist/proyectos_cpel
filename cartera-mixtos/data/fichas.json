@@ -265,7 +265,8 @@
           "obtencion": "2024-08-29"
         },
         "PEMEX_LT": {
-          "inicio": "2026-12-17"
+          "inicio": "2026-12-17",
+          "obtencion": "2026-12-28"
         },
         "CONA_C": {
           "obtencion": "jun-2023"
@@ -363,10 +364,12 @@
           "obtencion": "2025-08-22"
         },
         "PEMEX_C": {
-          "inicio": "2026-12-18"
+          "inicio": "2026-12-18",
+          "obtencion": "2026-12-28"
         },
         "PEMEX_LT": {
-          "inicio": "2026-12-18"
+          "inicio": "2026-12-18",
+          "obtencion": "2026-12-28"
         },
         "CONA_C": {
           "obtencion": "2026-11-27"
@@ -418,10 +421,12 @@
           "obtencion": "2025-08-22"
         },
         "PEMEX_C": {
-          "inicio": "2026-12-18"
+          "inicio": "2026-12-18",
+          "obtencion": "2026-12-28"
         },
         "PEMEX_LT": {
-          "inicio": "2026-12-18"
+          "inicio": "2026-12-18",
+          "obtencion": "2026-12-28"
         },
         "CONA_C": {},
         "CONA_LT": {},
@@ -477,10 +482,12 @@
           "obtencion": "2026-03-19"
         },
         "PEMEX_C": {
-          "inicio": "2026-12-18"
+          "inicio": "2026-12-18",
+          "obtencion": "2026-12-28"
         },
         "PEMEX_LT": {
-          "inicio": "2026-12-18"
+          "inicio": "2026-12-18",
+          "obtencion": "2026-12-28"
         },
         "CONA_C": {
           "obtencion": "2026-11-27"
@@ -864,10 +871,12 @@
           "obtencion": "2024-10-30"
         },
         "AFAC_C": {
-          "inicio": "2026-12-15"
+          "inicio": "2026-12-15",
+          "obtencion": "2026-12-18"
         },
         "AFAC_LT": {
-          "inicio": "2026-12-15"
+          "inicio": "2026-12-15",
+          "obtencion": "2026-12-18"
         }
       },
       "plazas": "100",
