@@ -105,7 +105,12 @@
     return delta(v);
   }
 
-  /** Tabla de Cartera CPEL o Cartera Anteproyectos (con su nivel de estudio). */
+  /**
+   * Tabla de Cartera CPEL o Cartera Anteproyectos (con su nivel de estudio).
+   * Con nivel, en celular el nombre va arriba a todo el ancho y debajo, en una
+   * línea, el nivel y los números (landing.css). Los "role" conservan la tabla
+   * para los lectores de pantalla aunque el CSS cambie el acomodo.
+   */
   function htmlCartera(r, { base, titulo }) {
     const corte = r.esJueves ? fecha(r.fecha, { weekday: "long", day: "numeric", month: "short" }) : fCorta(r.fecha);
     const sub = `Corte del ${corte}` + (r.desde ? ` · cambio vs. ${fCorta(r.desde)}` : "");
@@ -115,18 +120,18 @@
         <div class="semana-card__sub">${sub}</div>
       </div>
       <div class="semana-tabla__wrap" tabindex="0" role="region" aria-label="${titulo}: avance por proyecto">
-      <table class="semana-tabla">
-        <thead><tr><th scope="col">Proyecto</th><th scope="col">Real</th><th scope="col">Prog.</th>${r.desde ? '<th scope="col">Cambio</th>' : ""}</tr></thead>
-        <tbody>${r.filas
+      <table role="table" class="semana-tabla${r.filas.some((f) => f.nivel) ? " semana-tabla--nivel" : ""}${r.desde ? " semana-tabla--cambio" : ""}">
+        <thead role="rowgroup"><tr role="row">${["Proyecto", "Real", "Prog.", ...(r.desde ? ["Cambio"] : [])].map((t) => `<th role="columnheader" scope="col">${t}</th>`).join("")}</tr></thead>
+        <tbody role="rowgroup">${r.filas
           .map(
             (f) => `
-          <tr>
-            <td><a class="semana-item__nombre" href="${base}?proyecto=${encodeURIComponent(f.slug)}">${esc(f.nombre)}</a>${
+          <tr role="row">
+            <td role="cell"><a class="semana-item__nombre" href="${base}?proyecto=${encodeURIComponent(f.slug)}">${esc(f.nombre)}</a>${
               f.nivel ? `<span class="semana-nivel${f.nivelNum ? " nivel-" + f.nivelNum : ""}">${esc(f.nivel)}</span>` : ""
             }</td>
-            <td class="semana-real">${fmtPct(f.real)}</td>
-            <td>${fmtPct(f.prog)}</td>
-            ${r.desde ? `<td>${flecha(f.cambio)}</td>` : ""}
+            <td role="cell" class="semana-real">${fmtPct(f.real)}</td>
+            <td role="cell">${fmtPct(f.prog)}</td>
+            ${r.desde ? `<td role="cell">${flecha(f.cambio)}</td>` : ""}
           </tr>`
           )
           .join("")}</tbody>
