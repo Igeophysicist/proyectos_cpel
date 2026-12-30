@@ -28,7 +28,7 @@
   // tramites.js y grupo.js (en Node, las pruebas los ponen en globalThis).
   const T = () => global.AppTramites;
 
-  const REV = 4;
+  const REV = 5;
 
   const JSPDF = {
     src: "../assets/vendor/jspdf@2.5.2/dist/jspdf.umd.min.js",
