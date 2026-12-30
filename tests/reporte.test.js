@@ -23,12 +23,12 @@ test("reporte: municipio, estado y fechas", () => {
 test("reporte: solo grupos A y B, de mayor a menor Parque, con el color del estatus", () => {
   const p = (nombre, parquePct, grupo, raw = {}) => ({
     nombre, parquePct, grupo, socio: "S", tecnologia: "Eólica", ubicacion: "M, E",
-    capacidad: "100 MW", bess: "30 MW", raw: { name_BD: nombre, ...raw },
+    capacidad: "100 MW", bess: "30 MW", ltPct: 52.5, raw: { name_BD: nombre, ...raw },
   });
   const filas = Reporte.filas([
     p("Bajo", 70, "C"),
     p("Medio", 80, "B", { DI_P_ESTATUS: "En elaboración" }),
-    p("Alto", 90, "A", { DI_P_ESTATUS: "Liberado", S_CONS_ESTATUS: "Concluida" }),
+    p("Alto", 90, "A", { DI_P_ESTATUS: "Liberado", DI_LT_ESTATUS: "En elaboración", S_CONS_ESTATUS: "Concluida" }),
   ]);
   assert.deepEqual(filas.map((f) => [f.n, f.proyecto, f.grupo]), [[1, "Alto", "A"], [2, "Medio", "B"]]);
   assert.equal(filas[0].tramites.length, 10);
@@ -36,4 +36,9 @@ test("reporte: solo grupos A y B, de mayor a menor Parque, con el color del esta
   assert.equal(filas[0].tramites[5].nombre, "Concluida");
   assert.equal(filas[0].tramites[1], null);
   assert.equal(filas[1].tramites[0].color, "#E79999");
+  // Segunda hoja: los de la LT (la Consulta Indígena es la misma para los dos).
+  assert.equal(filas[0].tramitesLt.length, 10);
+  assert.equal(filas[0].tramitesLt[0].nombre, "En elaboración");
+  assert.equal(filas[0].tramitesLt[5].nombre, "Concluida");
+  assert.equal(filas[0].avanceLt, "52.50%");
 });

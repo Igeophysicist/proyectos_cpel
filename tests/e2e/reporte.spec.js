@@ -13,7 +13,7 @@ test("el botón Reporte muestra el PDF de trámites y se puede descargar", async
   await expect(visor).toBeVisible();
   await expect(page.locator("#presentacion-title")).toHaveText("Estado de trámites y permisos");
   await expect(visor.locator(".pres__hoja.is-lista").first()).toBeVisible({ timeout: 30_000 });
-  await expect(page.locator("#presentacion-info")).toHaveText(/^\d+ páginas?$/);
+  await expect(page.locator("#presentacion-info")).toHaveText("2 páginas"); // central y LT
   // …y "Descargar PDF" entrega el archivo con su nombre.
   const enlace = visor.locator(".pres__descargar");
   await expect(enlace).toHaveAttribute("download", /^Estado_Tramites_Mixtos_Rev\d+_\d{4}-\d{2}-\d{2}\.pdf$/);

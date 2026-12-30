@@ -7,7 +7,9 @@
  *  - Hoja oficio horizontal (1008 x 612 pt), dibujada directamente con
  *    jsPDF (texto y tablas en vector, no una captura de pantalla).
  *  - Solo proyectos de los grupos A y B, de mayor a menor avance de Parque.
- *  - Trámites del Parque con el color de su estatus (COLORES_MIXTOS de
+ *  - Dos hojas con los mismos proyectos y orden: la 1 con los trámites del
+ *    Parque (central) y la 2 con los de la LT y su avance.
+ *  - Trámites con el color de su estatus (COLORES_MIXTOS de
  *    tramites.js, los mismos de la ficha).
  *  - Las marcas (*) y (**) ya vienen en el nombre del proyecto (name_BD).
  *
@@ -49,6 +51,9 @@
     { titulo: "CONAGUA", col: "CONA_C", nota: "Comisión Nacional del Agua" },
     { titulo: "AFAC", col: "AFAC_C", nota: "Agencia Federal de Aviación Civil" },
   ];
+
+  /** Columna de la LT del mismo trámite (Consulta e Interconexión son una sola para los dos). */
+  const colLt = (col) => T().TRAMITES.find((t) => t.parque === col).lt;
 
   const COLOR_GRUPO = { A: "#00B050", B: "#FFFF00", C: "#FF0000" };
   const GRIS = "#808080";
@@ -115,6 +120,8 @@
           inicio: fechaCorta(p.inicioInversionFecha, p.inicioInversion),
           cod: fechaCorta(p.finConstruccionFecha, p.finConstruccion),
           tramites: TRAMITES.map((t) => T().estatusMostrado(raw[T().colEstatus(t.col)], "mixtos")),
+          tramitesLt: TRAMITES.map((t) => T().estatusMostrado(raw[T().colEstatus(colLt(t.col))], "mixtos")),
+          avanceLt: Number.isFinite(p.ltPct) ? `${p.ltPct.toFixed(2)}%` : "",
           grupo,
         };
       });
@@ -136,6 +143,12 @@
   ];
   const ANCHO_GRUPO = 34;
   const SEPARACION_GRUPO = 4;
+  const ANCHO_AVANCE = 30; // columna "Avance LT" (solo en la hoja de la LT)
+  // Lo que cambia entre las dos hojas.
+  const HOJAS = {
+    parque: { clave: "tramites", encabezado: "Trámites y Permisos del Parque", titulo: "", avance: 0 },
+    lt: { clave: "tramitesLt", encabezado: "Trámites y Permisos de la Línea de Transmisión (LT)", titulo: " (LÍNEA DE TRANSMISIÓN)", avance: ANCHO_AVANCE },
+  };
 
   function rgb(hex) {
     const n = parseInt(hex.slice(1), 16);
@@ -190,7 +203,7 @@
     return { relleno, caja, texto, parrafo };
   }
 
-  function encabezado(pdf, d, { x, y, w, logo, fecha, anchoLogo }) {
+  function encabezado(pdf, d, { x, y, w, logo, fecha, anchoLogo, hoja }) {
     const h = 54;
     const anchoRev = 44;
     const barra = 13;
@@ -207,7 +220,7 @@
       (t, i) => d.texto(t, cx, y + 4 + i * 11, cw, 11, { size: 8, bold: true, alinear: "center" })
     );
     d.relleno(cx, y + h - barra, cw, barra, GRIS);
-    d.texto("ESTADO DE TRÁMITES Y PERMISOS DE PROYECTOS MIXTOS, PRIMERA RONDA", cx, y + h - barra, cw, barra, {
+    d.texto(`ESTADO DE TRÁMITES Y PERMISOS DE PROYECTOS MIXTOS, PRIMERA RONDA${hoja.titulo}`, cx, y + h - barra, cw, barra, {
       size: 8,
       bold: true,
       alinear: "center",
@@ -228,10 +241,11 @@
   }
 
   /** Dibuja la tabla; devuelve el alto usado. */
-  function tabla(pdf, d, filasReporte, { x, y, anchoTramite, altoFila }) {
+  function tabla(pdf, d, filasReporte, { x, y, w, altoFila, hoja }) {
     const anchoFijo = COLS.reduce((s, c) => s + c.w, 0);
-    const anchoTramites = anchoTramite * TRAMITES.length;
-    const xGrupo = x + anchoFijo + anchoTramites + SEPARACION_GRUPO;
+    const anchoTramites = w - anchoFijo - hoja.avance - ANCHO_GRUPO - SEPARACION_GRUPO;
+    const anchoTramite = anchoTramites / TRAMITES.length;
+    const xGrupo = x + w - ANCHO_GRUPO;
     const h1 = 13;
     const h2 = 18;
     const hEnc = h1 + h2;
@@ -244,12 +258,16 @@
       cx += c.w;
     });
     d.relleno(cx, y, anchoTramites, h1, GRIS, "#FFFFFF");
-    d.parrafo("Trámites y Permisos del Parque", cx, y, anchoTramites, h1, { size: 6.5 });
+    d.parrafo(hoja.encabezado, cx, y, anchoTramites, h1, { size: 6.5 });
     TRAMITES.forEach((t, i) => {
       const tx = cx + i * anchoTramite;
       d.relleno(tx, y + h1, anchoTramite, h2, GRIS, "#FFFFFF");
       d.parrafo(t.titulo, tx, y + h1, anchoTramite, h2, { size: 5.6 });
     });
+    if (hoja.avance) {
+      d.relleno(cx + anchoTramites, y, hoja.avance, hEnc, GRIS, "#FFFFFF");
+      d.parrafo("Avance LT", cx + anchoTramites, y, hoja.avance, hEnc, { size: 6.2 });
+    }
     d.relleno(xGrupo, y, ANCHO_GRUPO, hEnc, GRIS, "#FFFFFF");
     d.parrafo("Grupo de Atención", xGrupo, y, ANCHO_GRUPO, hEnc, { size: 6.2 });
 
@@ -266,19 +284,24 @@
         });
         fx += c.w;
       });
-      f.tramites.forEach((e, j) => {
+      f[hoja.clave].forEach((e, j) => {
         const tx = fx + j * anchoTramite;
         if (e) d.relleno(tx, fy, anchoTramite, altoFila, e.color);
         d.caja(tx, fy, anchoTramite, altoFila);
-        if (e) d.texto(e.nombre, tx, fy, anchoTramite, altoFila, { size: tam, alinear: "center", pad: 1.5 });
+        if (e) d.texto(e.nombre, tx, fy, anchoTramite, altoFila, { size: tam, min: 4.3, alinear: "center", pad: 1 });
       });
+      if (hoja.avance) {
+        const ax = fx + anchoTramites;
+        d.caja(ax, fy, hoja.avance, altoFila);
+        d.texto(f.avanceLt, ax, fy, hoja.avance, altoFila, { size: tam, bold: true, alinear: "center" });
+      }
       d.relleno(xGrupo, fy, ANCHO_GRUPO, altoFila, COLOR_GRUPO[f.grupo] || "#FFFFFF");
       d.caja(xGrupo, fy, ANCHO_GRUPO, altoFila);
       d.texto(f.grupo, xGrupo, fy, ANCHO_GRUPO, altoFila, { size: tam + 0.5, bold: true, alinear: "center" });
     });
     const alto = hEnc + filasReporte.length * altoFila;
     // Marco exterior de la tabla y de la columna de grupo
-    d.caja(x, y, anchoFijo + anchoTramites, alto, "#000000", 1);
+    d.caja(x, y, anchoFijo + anchoTramites + hoja.avance, alto, "#000000", 1);
     d.caja(xGrupo, y, ANCHO_GRUPO, alto, "#000000", 1);
     return alto;
   }
@@ -406,33 +429,32 @@
     const d = dibujante(pdf);
     const x = PAGE.m;
     const w = PAGE.w - 2 * PAGE.m;
-    const anchoFijo = COLS.reduce((s, c) => s + c.w, 0);
-    const anchoTramite = (w - anchoFijo - ANCHO_GRUPO - SEPARACION_GRUPO) / TRAMITES.length;
-
-    let y = PAGE.m;
-    y += encabezado(pdf, d, { x, y, w, logo, fecha: fechaEncabezado(fecha), anchoLogo: COLS.slice(0, 3).reduce((s, c) => s + c.w, 0) });
-    y += 8;
-
-    // Alto de fila: el que quepa con las notas en la misma hoja (entre 8 y 13 pt);
-    // si son demasiados proyectos, las notas pasan a una segunda hoja.
-    const hEnc = 31;
-    const libre = PAGE.h - PAGE.m - y - hEnc - 10 - ALTO_NOTAS;
+    const anchoLogo = COLS.slice(0, 3).reduce((s, c) => s + c.w, 0);
     const n = Math.max(1, filasReporte.length);
-    let altoFila = Math.min(13, libre / n);
+    const hEnc = 31;
     let notasAparte = false;
-    if (altoFila < 8) {
-      notasAparte = true;
-      altoFila = Math.min(13, Math.max(7, (PAGE.h - PAGE.m - y - hEnc) / n));
-    }
-    y += tabla(pdf, d, filasReporte, { x, y, anchoTramite, altoFila });
 
+    [HOJAS.parque, HOJAS.lt].forEach((hoja, i) => {
+      if (i) pdf.addPage("legal", "landscape");
+      let y = PAGE.m;
+      y += encabezado(pdf, d, { x, y, w, logo, fecha: fechaEncabezado(fecha), anchoLogo, hoja });
+      y += 8;
+
+      // Alto de fila: el que quepa con las notas en la misma hoja (entre 8 y 13 pt);
+      // si son demasiados proyectos, las notas pasan a una hoja aparte, al final.
+      const libre = PAGE.h - PAGE.m - y - hEnc - 10 - ALTO_NOTAS;
+      let altoFila = Math.min(13, libre / n);
+      if (altoFila < 8) {
+        notasAparte = true;
+        altoFila = Math.min(13, Math.max(7, (PAGE.h - PAGE.m - y - hEnc) / n));
+      }
+      y += tabla(pdf, d, filasReporte, { x, y, w, altoFila, hoja });
+      if (!notasAparte) notas(pdf, d, { x, y: y + 10, w });
+    });
     if (notasAparte) {
       pdf.addPage("legal", "landscape");
-      y = PAGE.m;
-    } else {
-      y += 10;
+      notas(pdf, d, { x, y: PAGE.m, w });
     }
-    notas(pdf, d, { x, y, w });
     return pdf;
   }
 
