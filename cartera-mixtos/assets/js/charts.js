@@ -39,6 +39,107 @@
   }
   const proyectos = (n) => `${n} proyecto${n === 1 ? "" : "s"}`;
 
+  // ------------------------------------------------ estilo "relieve"
+  // Degradado, sombra debajo y centro elevado: lo comparten todas las
+  // gráficas del Resumen.
+  const FUENTE = "Inter, system-ui, sans-serif";
+  /** Acerca un color #rrggbb a blanco (hacia = 255) o a negro (hacia = 0). */
+  function mezcla(hex, k, hacia) {
+    const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+    return `rgb(${c.map((v) => Math.round(v + (hacia - v) * k)).join(",")})`;
+  }
+  /** Color de cada segmento de una rueda: oscuro hacia el centro, claro hacia afuera. */
+  const radial = (colores) => (c) => {
+    const color = colores[c.dataIndex];
+    const a = c.chart.chartArea;
+    if (!color || !a) return color;
+    const x = (a.left + a.right) / 2;
+    const y = (a.top + a.bottom) / 2;
+    const r = Math.max(1, Math.min(a.right - a.left, a.bottom - a.top) / 2);
+    const g = c.chart.ctx.createRadialGradient(x, y, r * 0.5, x, y, r);
+    g.addColorStop(0, mezcla(color, 0.2, 0));
+    g.addColorStop(0.45, color);
+    g.addColorStop(1, mezcla(color, 0.16, 255));
+    return g;
+  };
+  /** Sombra debajo de cada serie (las sombras del canvas no escalan solas con la pantalla). */
+  const sombra = (opacidad, difuso, baja) => ({
+    id: "sombra",
+    beforeDatasetDraw(chart) {
+      const c = chart.ctx;
+      const dpr = chart.currentDevicePixelRatio || 1;
+      c.save();
+      c.shadowColor = `rgba(20,40,36,${opacidad})`;
+      c.shadowBlur = difuso * dpr;
+      c.shadowOffsetY = baja * dpr;
+    },
+    afterDatasetDraw(chart) {
+      chart.ctx.restore();
+    },
+  });
+  /** Brillo de las barras: claro en un borde y oscuro en el otro, a lo grueso de la barra. */
+  const brilloBarras = {
+    id: "brilloBarras",
+    afterDatasetDraw(chart, args) {
+      const c = chart.ctx;
+      args.meta.data.forEach((b) => {
+        const { x, y, base, width, height, horizontal } = b.getProps(["x", "y", "base", "width", "height", "horizontal"]);
+        const [l, t, w, h] = horizontal ? [Math.min(x, base), y - height / 2, Math.abs(x - base), height] : [x - width / 2, Math.min(y, base), width, Math.abs(y - base)];
+        if (!(w > 1 && h > 1)) return;
+        const g = horizontal ? c.createLinearGradient(0, t, 0, t + h) : c.createLinearGradient(l, 0, l + w, 0);
+        g.addColorStop(0, "rgba(255,255,255,.26)");
+        g.addColorStop(0.5, "rgba(255,255,255,0)");
+        g.addColorStop(1, "rgba(0,0,0,.16)");
+        c.save();
+        c.fillStyle = g;
+        c.beginPath();
+        if (c.roundRect) c.roundRect(l, t, w, h, Math.min(RADIO_BARRA, w / 2, h / 2));
+        else c.rect(l, t, w, h);
+        c.fill();
+        c.restore();
+      });
+    },
+  };
+  const RADIO_BARRA = 4;
+  const RELIEVE_BARRAS = { borderRadius: RADIO_BARRA, borderSkipped: false };
+  const RELIEVE_RUEDA = { borderWidth: 0, spacing: 3, borderRadius: 5 };
+  const HUECO_RUEDA = "48%";
+  const MARGEN_RUEDA = { top: 6, left: 9, right: 9, bottom: 14 }; // para que la sombra no se corte
+
+  /** Disco blanco elevado al centro de la rueda, con el total. */
+  const centro = (total, unidad) => ({
+    id: "centro",
+    beforeDraw(chart) {
+      const arco = chart.getDatasetMeta(0).data[0];
+      if (!arco || !(arco.innerRadius > 6)) return;
+      const { ctx: c, chartArea: a } = chart;
+      const dpr = chart.currentDevicePixelRatio || 1;
+      c.save();
+      c.beginPath();
+      c.arc((a.left + a.right) / 2, (a.top + a.bottom) / 2, arco.innerRadius - 5, 0, Math.PI * 2);
+      c.fillStyle = "#ffffff";
+      c.shadowColor = "rgba(20,40,36,.2)";
+      c.shadowBlur = 9 * dpr;
+      c.shadowOffsetY = 2 * dpr;
+      c.fill();
+      c.restore();
+    },
+    afterDraw(chart) {
+      const { ctx: c, chartArea: a } = chart;
+      const x = (a.left + a.right) / 2;
+      const y = (a.top + a.bottom) / 2;
+      c.save();
+      c.textAlign = "center";
+      c.fillStyle = "#1d2a27";
+      c.font = `800 15px ${FUENTE}`;
+      c.fillText(Math.round(total).toLocaleString("es-MX"), x, y + 3);
+      c.fillStyle = "#5f6966";
+      c.font = `600 10.5px ${FUENTE}`;
+      c.fillText(unidad, x, y + 17);
+      c.restore();
+    },
+  });
+
   function renderGrupoChart(canvasId, projects) {
     destroy(canvasId);
     const counts = { A: 0, B: 0, C: 0 };
@@ -54,14 +155,15 @@
         datasets: [
           {
             data: [counts.A, counts.B, counts.C],
-            backgroundColor: [GRUPO_INFO.A.color, GRUPO_INFO.B.color, GRUPO_INFO.C.color],
-            borderWidth: 0,
+            backgroundColor: radial(["A", "B", "C"].map((g) => GRUPO_INFO[g].color)),
+            ...RELIEVE_RUEDA,
           },
         ],
       },
       options: {
         maintainAspectRatio: false,
-        cutout: "68%",
+        cutout: HUECO_RUEDA,
+        layout: { padding: MARGEN_RUEDA },
         plugins: {
           legend: { display: false }, // leyenda propia en una sola fila (abajo)
           // Muestra el número dentro de cada segmento de forma permanente.
@@ -72,6 +174,7 @@
           },
         },
       },
+      plugins: [sombra(0.38, 12, 5), centro(counts.A + counts.B + counts.C, "proy.")],
     });
     leyendaGrupos(ctx, counts);
   }
@@ -109,8 +212,9 @@
       type: "bar",
       data: {
         labels: labels.map(corto),
-        datasets: [{ data, backgroundColor: "#2e534f", borderRadius: 4, maxBarThickness: 34 }],
+        datasets: [{ data, backgroundColor: "#2e534f", ...RELIEVE_BARRAS, maxBarThickness: 34 }],
       },
+      plugins: [sombra(0.32, 8, 3), brilloBarras],
       options: {
         maintainAspectRatio: false,
         layout: { padding: { top: 18 } },
@@ -177,8 +281,8 @@
   // ------------------------------------------------ MW y CAPEX (ruedas)
   // Qué suma cada par de ruedas: MW, o CAPEX en millones de dólares.
   const MEDIDAS = {
-    mw: { titulo: "Capacidad (MW)", unidad: "MW", hueco: "62%", valor: (p) => p.capacidadNum },
-    capex: { titulo: "CAPEX (millones de dólares)", unidad: "M USD", hueco: "54%", valor: (p) => (p.capexNum === null ? NaN : p.capexNum / 1e6) },
+    mw: { titulo: "Capacidad (MW)", unidad: "MW", valor: (p) => p.capacidadNum },
+    capex: { titulo: "CAPEX (millones de dólares)", unidad: "M USD", valor: (p) => (p.capexNum === null ? NaN : p.capexNum / 1e6) },
   };
   const conUnidad = (n, medida) => `${Math.round(n).toLocaleString("es-MX")} ${medida.unidad}`;
   const COLORES_TEC = ["#2e534f", "#b6893a", "#6f9fd8", "#9b6bb5", "#d96b6b", "#7fae4f"];
@@ -194,39 +298,24 @@
       type: "doughnut",
       data: {
         labels: partes.map((x) => x.nombre),
-        datasets: [{ data: partes.map((x) => x.valor), backgroundColor: partes.map((x) => x.color), borderWidth: 0 }],
+        datasets: [{ data: partes.map((x) => x.valor), backgroundColor: radial(partes.map((x) => x.color)), ...RELIEVE_RUEDA }],
       },
       options: {
         maintainAspectRatio: false,
-        cutout: medida.hueco,
+        cutout: HUECO_RUEDA,
+        layout: { padding: MARGEN_RUEDA },
         plugins: {
           legend: { display: false },
           tooltip: { callbacks: { label: (item) => `${conUnidad(item.raw, medida)} · ${proyectos(partes[item.dataIndex].n)}` } },
           datalabels: {
             color: "#ffffff",
-            font: { weight: "700", size: 11 },
+            font: { weight: "700", size: 10.5 },
             // Valor dentro del segmento (si cabe); el porcentaje va en la leyenda.
             formatter: (v) => (total && v / total >= 0.07 ? Math.round(v).toLocaleString("es-MX") : ""),
           },
         },
       },
-      plugins: [
-        {
-          id: "totalCentro",
-          afterDraw(chart) {
-            const { ctx: c, chartArea: a } = chart;
-            c.save();
-            c.textAlign = "center";
-            c.fillStyle = "#1d2a27";
-            c.font = "800 15px Inter, system-ui, sans-serif";
-            c.fillText(Math.round(total).toLocaleString("es-MX"), (a.left + a.right) / 2, (a.top + a.bottom) / 2 + 2);
-            c.fillStyle = "#6b7a77";
-            c.font = "600 10.5px Inter, system-ui, sans-serif";
-            c.fillText(medida.unidad, (a.left + a.right) / 2, (a.top + a.bottom) / 2 + 16);
-            c.restore();
-          },
-        },
-      ],
+      plugins: [sombra(0.38, 12, 5), centro(total, medida.unidad)],
     });
     const wrap = ctx.parentElement;
     let el = wrap.nextElementSibling;
@@ -321,8 +410,9 @@
       type: "bar",
       data: {
         labels: T.map((t) => t.nombre),
-        datasets: usados.map((e) => ({ label: e.nombre, data: conteo.map((c) => c[e.id]), backgroundColor: e.color, stack: "t", barThickness: 18, estatus: e.id })),
+        datasets: usados.map((e) => ({ label: e.nombre, data: conteo.map((c) => c[e.id]), backgroundColor: e.color, ...RELIEVE_BARRAS, stack: "t", barThickness: 18, estatus: e.id })),
       },
+      plugins: [sombra(0.24, 5, 2), brilloBarras],
       options: {
         indexAxis: "y",
         maintainAspectRatio: false,
@@ -371,6 +461,24 @@
   }
   const fechaCorte = (t) => new Date(t).toLocaleDateString("es-MX", { day: "numeric", month: "short" }).replace(/\./g, "");
 
+  /** Línea con puntos blancos y relleno transparente que se desvanece hacia abajo. */
+  const area = (color) => ({
+    backgroundColor: (c) => {
+      const a = c.chart.chartArea;
+      if (!a) return "transparent";
+      const g = c.chart.ctx.createLinearGradient(0, a.top, 0, a.bottom);
+      g.addColorStop(0, `${color}38`);
+      g.addColorStop(1, `${color}00`);
+      return g;
+    },
+    fill: "start",
+    borderWidth: 2.5,
+    pointRadius: 3,
+    pointBackgroundColor: "#ffffff",
+    pointBorderWidth: 2,
+    tension: 0.25,
+  });
+
   function renderEvolucionCharts(avanceId, gruposId, projects) {
     const ca = document.getElementById(avanceId);
     const cg = document.getElementById(gruposId);
@@ -387,15 +495,16 @@
       data: {
         labels,
         datasets: [
-          { label: "Parque", data: s.map((x) => x.parque), borderColor: "#2e534f", backgroundColor: "#2e534f", pointRadius: 3, tension: 0.25 },
-          { label: "LT", data: s.map((x) => x.lt), borderColor: "#b6893a", backgroundColor: "#b6893a", pointRadius: 3, tension: 0.25 },
+          { label: "Parque", data: s.map((x) => x.parque), borderColor: "#2e534f", ...area("#2e534f") },
+          { label: "LT", data: s.map((x) => x.lt), borderColor: "#b6893a", ...area("#b6893a") },
         ],
       },
+      plugins: [sombra(0.3, 6, 3)],
       options: {
         maintainAspectRatio: false,
         layout: { padding: { right: 40, top: 6 } },
         plugins: {
-          legend: { display: true, position: "bottom", labels: { boxWidth: 12, font: { size: 11 } } },
+          legend: { display: true, position: "bottom", labels: { usePointStyle: true, pointStyle: "line", font: { size: 11 } } },
           tooltip: { callbacks: { label: (item) => `${item.dataset.label}: ${formatPct(item.raw)}`, footer: (items) => proyectos(s[items[0].dataIndex].n) } },
           datalabels: { display: (c) => c.dataIndex === s.length - 1, align: "top", color: (c) => c.dataset.borderColor, font: { weight: "700", size: 10.5 }, formatter: (v) => formatPct(v) },
         },
@@ -409,8 +518,9 @@
       type: "bar",
       data: {
         labels,
-        datasets: ["A", "B", "C"].map((g) => ({ label: `Grupo ${g}`, data: s.map((x) => x.grupos[g]), backgroundColor: GRUPO_INFO[g].color, stack: "g", maxBarThickness: 26 })),
+        datasets: ["A", "B", "C"].map((g) => ({ label: `Grupo ${g}`, data: s.map((x) => x.grupos[g]), backgroundColor: GRUPO_INFO[g].color, ...RELIEVE_BARRAS, stack: "g", maxBarThickness: 26 })),
       },
+      plugins: [sombra(0.24, 5, 2), brilloBarras],
       options: {
         maintainAspectRatio: false,
         plugins: {

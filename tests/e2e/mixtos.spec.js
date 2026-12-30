@@ -463,6 +463,8 @@ test("Resumen: MW por grupo y por tecnología, estatus de trámites y evolución
   const totalCapex = capex.reduce((s, c) => s + (parseFloat(c.replace(/[$,]/g, "")) || 0), 0) / 1e6;
   await expect(page.locator("#chart-capex-total")).toContainText(`${Math.round(totalCapex).toLocaleString("es-MX")} M USD`);
   if (capex.some((c) => /^ver fase/i.test(c))) await expect(page.locator("#chart-capex-nota")).toContainText("Fase II");
+  // Los indicadores van hasta arriba del Resumen.
+  await expect(page.locator("#group-resumen > *").first()).toHaveId("kpis");
   // El ranking va después de la evolución semanal.
   const titulos = await page.locator("#group-resumen .section__title").allTextContents();
   expect(titulos.indexOf("Ranking de proyectos prioritarios")).toBe(titulos.indexOf("Evolución semanal") + 1);

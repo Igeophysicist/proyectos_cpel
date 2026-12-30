@@ -203,8 +203,8 @@ a{color:inherit;}
 .ranking li:nth-child(13){animation-delay:.38s;}
 .ranking__rank{width:20px; font-size:12px; color:var(--ink-500); font-weight:700; flex:none;}
 .ranking__name{flex:1; min-width:0; font-size:12.5px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
-.ranking__bar{width:64px; height:6px; border-radius:99px; background:var(--surface-sunken); overflow:hidden; flex:none;}
-.ranking__bar > span{display:block; height:100%; background:var(--teal-700); width:var(--pct,0%); animation:bar-grow .7s ease-out;}
+.ranking__bar{width:64px; height:8px; border-radius:99px; background:var(--surface-sunken); box-shadow:inset 0 1px 2px rgba(20,40,36,.18); overflow:hidden; flex:none;}
+.ranking__bar > span{display:block; height:100%; background:var(--teal-700); width:var(--pct,0%); border-radius:99px; box-shadow:inset 0 2px 1px rgba(255,255,255,.28), inset 0 -2px 2px rgba(0,0,0,.2); animation:bar-grow .7s ease-out;}
 .ranking__pct{width:54px; white-space:nowrap; text-align:right; font-size:12px; font-weight:700; color:var(--ink-700); flex:none;}
 /* Celular angosto: barra más corta para que el nombre tenga lugar junto al % con dos decimales */
 @media (max-width:420px){
@@ -810,4 +810,5 @@ html.dialogo-abierto{overflow:hidden;}
 .chart-nota--pie{margin:var(--space-2) 0 0;}
 .chart-nota:empty{display:none;}
 .chart-wrap--tramites{height:300px;}
+@media (max-width:899px){ .chart-wrap--tramites{height:370px;} } /* la leyenda ocupa varias filas: sin esto las barras se tocan */
 @media (max-width:599px){ .chart-pair--evol{grid-template-columns:1fr;} .chart-pair--evol .chart-pair__item + .chart-pair__item{border-left:0; padding-left:0; border-top:1px solid var(--border); padding-top:var(--space-3);} }
