@@ -72,6 +72,14 @@
   --space-6:32px;
   --shadow-card:0 1px 2px rgba(26,36,34,.06), 0 4px 16px rgba(26,36,34,.06);
   --shadow-float:0 8px 28px rgba(26,36,34,.18);
+  /* Estilo "relieve" (el de las gráficas del Resumen de Mixtos): sombra de
+     las tarjetas, volumen de lo que va en color y surco de las barras. */
+  --relieve-tarjeta:0 1px 2px rgba(20,40,36,.12), 0 9px 18px -5px rgba(20,40,36,.26);
+  --relieve-volumen:inset 0 1px 1px rgba(255,255,255,.38), inset 0 -2px 3px rgba(0,0,0,.2);
+  --relieve-boton:inset 0 1px 0 rgba(255,255,255,.9), 0 1px 1px rgba(20,40,36,.08), 0 4px 8px -2px rgba(20,40,36,.2);
+  --relieve-etiqueta:inset 0 1px 0 rgba(255,255,255,.7), 0 0 0 1px rgba(20,40,36,.06), 0 1px 3px rgba(20,40,36,.18);
+  --relieve-surco:inset 0 1px 2px rgba(20,40,36,.2);
+  --relieve-luz:linear-gradient(180deg, rgba(255,255,255,.6), rgba(255,255,255,0) 40%, rgba(20,40,36,.035));
 
   --font: -apple-system, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --topbar-h:56px;

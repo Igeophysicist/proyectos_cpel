@@ -86,3 +86,32 @@ test("colaboradores se abren desde el pie de página", async ({ page }) => {
   await page.keyboard.press("Escape");
   await expect(page.locator("#sheetColaboradores")).toBeHidden();
 });
+
+test("celular: las tablas de actualizaciones caben completas, con la columna Cambio a la vista", async ({ page }, info) => {
+  test.skip(info.project.name !== "celular", "solo en celular");
+  for (const width of [320, 340, 360, 375, 390, 402, 430]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto("/");
+    await expect(page.locator(".semana-tabla__wrap").first()).toBeVisible();
+    const sobra = await page.locator(".semana-tabla__wrap").evaluateAll((els) => els.map((e) => e.scrollWidth - e.clientWidth));
+    expect(sobra.every((n) => n <= 0), `a ${width} px sobran ${sobra}`).toBe(true);
+    // Anteproyectos: el nivel cabe en una línea y ningún nombre ocupa más de dos.
+    const lineas = await page.locator("#semanaAnteproyectos tbody tr").evaluateAll((filas) =>
+      filas.map((f) => {
+        const [a, n] = [f.querySelector(".semana-item__nombre"), f.querySelector(".semana-nivel")];
+        const alto = (e, extra) => Math.round((e.clientHeight - extra) / parseFloat(getComputedStyle(e).lineHeight));
+        return { nombre: alto(a, 20), nivel: n ? n.getClientRects().length && n.scrollWidth <= n.clientWidth && n.offsetHeight < 24 : true };
+      })
+    );
+    // …y los números no se tocan entre sí.
+    const separados = await page.locator("#semanaAnteproyectos tbody tr").evaluateAll((filas) =>
+      filas.every((f) => {
+        const caja = (nodo) => { const r = document.createRange(); r.selectNodeContents(nodo); return r.getBoundingClientRect(); };
+        const cajas = [caja(f.querySelector(".semana-nivel")), ...Array.from(f.cells).slice(1).filter((c) => c.textContent.trim()).map(caja)];
+        return cajas.every((c, i) => !i || c.left - cajas[i - 1].right >= 3);
+      })
+    );
+    expect(separados, `números pegados a ${width} px`).toBe(true);
+    expect(lineas.every((l) => l.nombre <= 2 && l.nivel), JSON.stringify(lineas)).toBe(true);
+  }
+});

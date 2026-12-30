@@ -8,8 +8,9 @@
  * Colores validados (contraste, croma y daltonismo) con la guía de
  * visualización del proyecto; ver COLORS.
  *
- * Expone: window.ProgressChart.render(canvas, { series, end }) -> Chart
+ * Expone: window.ProgressChart.render(canvas, { series, end, relieve }) -> Chart
  *   series: [{ label, color, points: [{ t, v }], dashed? }]
+ *   relieve: true = sombra bajo las líneas (estilo del Resumen de Mixtos)
  *   end:    instante (ms) hasta donde llega el eje X (p. ej. fin de la tendencia)
  */
 (function (global) {
@@ -30,13 +31,29 @@
   const fmtFull = (t) =>
     new Date(t).toLocaleDateString("es-MX", { day: "numeric", month: "short", year: "numeric" }).replace(/\./g, "");
 
+  /** Sombra bajo cada línea (las del canvas no escalan solas con la pantalla). */
+  const sombra = {
+    id: "sombraLineas",
+    beforeDatasetDraw(chart) {
+      const c = chart.ctx;
+      const dpr = chart.currentDevicePixelRatio || 1;
+      c.save();
+      c.shadowColor = "rgba(20,40,36,.32)";
+      c.shadowBlur = 5 * dpr;
+      c.shadowOffsetY = 3 * dpr;
+    },
+    afterDatasetDraw(chart) {
+      chart.ctx.restore();
+    },
+  };
+
   /** Máximo "redondo" del eje Y (10, 20, …, 100) según los datos. */
   function niceMax(series) {
     const max = Math.max(0, ...series.flatMap((s) => s.points.map((p) => p.v)).filter(Number.isFinite));
     return Math.min(100, Math.max(10, Math.ceil((max + 5) / 10) * 10));
   }
 
-  function render(canvas, { series, end }) {
+  function render(canvas, { series, end, relieve = false }) {
     const all = series.flatMap((s) => s.points.map((p) => p.t));
     const min = Math.min(...all) - 3 * DAY_MS;
     const max = Math.max(end || 0, ...all) + 3 * DAY_MS;
@@ -45,6 +62,7 @@
 
     return new Chart(canvas, {
       type: "line",
+      plugins: relieve ? [sombra] : [],
       data: {
         datasets: series.map((s) => ({
           label: s.label,
