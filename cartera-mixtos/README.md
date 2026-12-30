@@ -35,7 +35,7 @@ cartera-mixtos/
 │       ├── map.js             mapa Leaflet
 │       ├── charts.js          gráficos Chart.js
 │       ├── filters.js         estado y lógica de filtros
-│       ├── kpis.js            totales del Resumen (sin proyectos de 2da ronda)
+│       ├── kpis.js            totales del Resumen (solo proyectos con CIM firmado)
 │       ├── powerpoint.js      ficha de un proyecto en PowerPoint (.pptx)
 │       ├── ui.js              KPIs, tarjetas, panel de detalle
 │       ├── orden.js           "Ordenar por" del listado
@@ -186,11 +186,11 @@ límite. Para cambiar los límites se edita `LIMITES` en `grupo.js`.
 
 ## Resumen (indicadores)
 
-Los proyectos de **segunda ronda** (con "(2DA RONDA)" en el nombre) se
-muestran en el listado, el mapa y el conteo de proyectos, pero **no
-cuentan** en la capacidad total, el CAPEX total ni el avance global
-promedio (`assets/js/kpis.js`). Cuando alguno queda fuera, esos
-indicadores lo dicen ("sin 2da ronda").
+Los proyectos de **CIM pendiente** (`PRIORI` = "CIMP") y los de **segunda
+ronda** (con "(2DA RONDA)" en el nombre) se muestran en el listado y el
+mapa, pero **no cuentan** en los indicadores ni en las gráficas
+(`assets/js/kpis.js`). Cuando alguno queda fuera, los indicadores lo dicen
+("con CIM firmado"). La Consulta sí incluye los de CIM pendiente.
 
 ## Filtros
 

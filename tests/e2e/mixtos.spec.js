@@ -131,9 +131,9 @@ test("el grupo de cada tarjeta sale del avance de Parque (A ≥ 85, B ≥ 76, C 
   }
 });
 
-test("Resumen: capacidad, CAPEX y avance promedio no cuentan los proyectos de 2da ronda", async ({ page }) => {
+test("Resumen: capacidad, CAPEX y avance promedio no cuentan los proyectos de CIM pendiente ni 2da ronda", async ({ page }) => {
   const { parseNumber } = require("../../assets/js/shared/text-utils.js");
-  const cuentan = datos().mixtos.filter((r) => !/\(2DA RONDA\)/i.test(r.nombre));
+  const cuentan = datos().mixtos.filter((r) => !/\(2DA RONDA\)/i.test(r.nombre) && r.PRIORI !== "CIMP");
   const capacidad = cuentan.reduce((s, r) => s + (parseNumber(r.Capacidad) || 0), 0);
   const globales = cuentan.map((r) => parseNumber(r.Global)).filter((v) => v !== null);
   const promedio = globales.reduce((a, b) => a + b, 0) / globales.length;
@@ -147,7 +147,7 @@ test("Resumen: capacidad, CAPEX y avance promedio no cuentan los proyectos de 2d
   await expect(capexKpi.locator(".kpi__value")).toHaveText(
     `${new Intl.NumberFormat("es-MX", { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(capex / 1e6)} M`
   );
-  await expect(capexKpi).toContainText("sin 2da ronda");
+  await expect(capexKpi).toContainText("con CIM firmado");
 });
 
 test("Prioritarios (columna PRIORI): el ranking solo los lista, por avance de Parque, y sus tarjetas se distinguen", async ({ page }) => {
@@ -459,7 +459,7 @@ test("Resumen: MW por grupo y por tecnología, estatus de trámites y evolución
   }
   await expect(page.locator("#chart-mw-grupo")).toHaveAttribute("aria-label", /Grupo A, [\d,]+ MW/);
   // CAPEX: mismo total que el indicador; avisa lo que falta o está en otra fase.
-  const capex = mixtos.filter((r) => !/2\s*DA\.?\s+RONDA/i.test(r.nombre)).map((r) => String(r.CAPEX || ""));
+  const capex = mixtos.filter((r) => !/2\s*DA\.?\s+RONDA/i.test(r.nombre) && r.PRIORI !== "CIMP").map((r) => String(r.CAPEX || ""));
   const totalCapex = capex.reduce((s, c) => s + (parseFloat(c.replace(/[$,]/g, "")) || 0), 0) / 1e6;
   await expect(page.locator("#chart-capex-total")).toContainText(`${Math.round(totalCapex).toLocaleString("es-MX")} M USD`);
   if (capex.some((c) => /^ver fase/i.test(c))) await expect(page.locator("#chart-capex-nota")).toContainText("Fase II");
@@ -468,32 +468,35 @@ test("Resumen: MW por grupo y por tecnología, estatus de trámites y evolución
   // El ranking va después de la evolución semanal.
   const titulos = await page.locator("#group-resumen .section__title").allTextContents();
   expect(titulos.indexOf("Ranking de proyectos prioritarios")).toBe(titulos.indexOf("Evolución semanal") + 1);
-  const ronda2 = (r) => /\(\s*2\s*DA\.?\s+RONDA\s*\)/i.test(r.nombre); // no cuentan
-  await expect(page.locator("#chart-mw-total")).toContainText(`en ${mixtos.filter((r) => !ronda2(r)).length} proyectos`);
+  const fuera = (r) => /\(\s*2\s*DA\.?\s+RONDA\s*\)/i.test(r.nombre) || r.PRIORI === "CIMP"; // no cuentan
+  await expect(page.locator("#chart-mw-total")).toContainText(`en ${mixtos.filter((r) => !fuera(r)).length} proyectos`);
   // Con un filtro de grupo, se redibujan con menos proyectos.
   await page.goto("/cartera-mixtos/?tab=resumen&grupo=A");
   await cargado(page);
-  const enA = mixtos.filter((r) => parseFloat(r.Parque) >= 85 && !ronda2(r)).length;
+  const enA = mixtos.filter((r) => parseFloat(r.Parque) >= 85 && !fuera(r)).length;
   await expect(page.locator("#chart-mw-total")).toContainText(`en ${enA} proyecto`);
 });
 
-test("2da ronda: sus tarjetas se ven, pero no cuentan en indicadores, gráficas ni Consulta", async ({ page }) => {
+test("CIM pendiente y 2da ronda: sus tarjetas se ven, pero no cuentan en indicadores ni gráficas", async ({ page }) => {
   await page.goto("/cartera-mixtos/");
   await cargado(page);
   const { mixtos } = datos();
   const ronda2 = mixtos.filter((r) => /\(\s*2\s*DA\.?\s+RONDA\s*\)/i.test(r.nombre));
-  const cuentan = mixtos.length - ronda2.length;
+  const pendientes = mixtos.filter((r) => r.PRIORI === "CIMP");
+  const fuera = ronda2.length + pendientes.length;
+  const cuentan = mixtos.length - fuera;
   expect(ronda2.length).toBeGreaterThan(0);
   // Se ven en la lista…
   await expect(page.locator("#project-list .pcard")).toHaveCount(mixtos.length);
-  await expect(page.locator("#list-count")).toHaveText(`${cuentan} proyectos + ${ronda2.length} de 2da ronda (no cuentan)`);
+  await expect(page.locator("#list-count")).toHaveText(`${cuentan} proyectos + ${fuera} de CIM pendiente o 2da ronda (no cuentan)`);
   // Ese conteo es solo para lectores de pantalla: no ocupa lugar junto a "Ordenar por".
   expect((await page.locator("#list-count").boundingBox()).width).toBeLessThanOrEqual(1);
   // …pero no cuentan.
   await expect(page.locator(".kpi").first().locator(".kpi__value")).toHaveText(String(cuentan));
   await expect(page.locator("#chart-mw-total")).toContainText(`en ${cuentan} proyectos`);
   await page.locator("#consulta-btn").click();
-  await expect(page.locator("#cq-total")).toContainText(`de ${cuentan} proyectos`);
+  // La Consulta sí incluye los de CIM pendiente (tienen su filtro).
+  await expect(page.locator("#cq-total")).toContainText(`de ${mixtos.length - ronda2.length} proyectos`);
 });
 
 test("celular: con un filtro puesto, la fecha no se encima con los botones de arriba", async ({ page }) => {

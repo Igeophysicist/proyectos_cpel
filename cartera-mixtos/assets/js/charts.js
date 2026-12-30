@@ -353,7 +353,7 @@
   function renderMwCharts(grupoId, tecId, projects) {
     const { total, n } = ruedasDe(MEDIDAS.mw, grupoId, tecId, projects);
     const hint = document.getElementById("chart-mw-total");
-    if (hint) hint.textContent = `${conUnidad(total, MEDIDAS.mw)} en ${proyectos(n)} (sin 2da ronda)`;
+    if (hint) hint.textContent = `${conUnidad(total, MEDIDAS.mw)} en ${proyectos(n)} (con CIM firmado)`;
   }
 
   /**
@@ -367,7 +367,7 @@
     const enOtra = projects.filter((p) => p.capexNum === null && /^ver\s+fase/i.test(String(p.capex).trim()));
     const sinDato = projects.filter((p) => p.capexNum === null).length - enOtra.length;
     const nDato = projects.length - sinDato;
-    document.getElementById("chart-capex-total").textContent = `${conUnidad(total, MEDIDAS.capex)} en ${proyectos(nDato)} (sin 2da ronda)`;
+    document.getElementById("chart-capex-total").textContent = `${conUnidad(total, MEDIDAS.capex)} en ${proyectos(nDato)} (con CIM firmado)`;
     const notas = [];
     if (sinDato) notas.push(`${proyectos(sinDato)} sin dato de CAPEX no se ${sinDato === 1 ? "suma" : "suman"}.`);
     if (enOtra.length) {
@@ -420,7 +420,7 @@
           if (!els.length || !global.AppConsulta || !global.AppConsulta.abrirCon) return;
           const est = usados[els[0].datasetIndex].id;
           if (est === "otro") return;
-          global.AppConsulta.abrirCon({ t: [T[els[0].index].id], a: "central", e: [est] });
+          global.AppConsulta.abrirCon({ t: [T[els[0].index].id], a: "central", e: [est], p: ["P", "NoP"] }); // sin CIM pendiente, como la gráfica
         },
         onHover: (e, els) => (e.native.target.style.cursor = els.length && global.AppConsulta ? "pointer" : "default"),
         plugins: {
