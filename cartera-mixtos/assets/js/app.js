@@ -258,7 +258,7 @@
       document.getElementById("ranking").closest(".section").hidden = !projects.some((p) => p.prioritario);
 
       // Botón "Reporte" (solo Mixtos I carga reporte.js).
-      // El Reporte PDF sí lleva los de 2da ronda (es el formato del Excel); la Consulta no.
+      // El Reporte quita por su cuenta los de CIM pendiente y 2da ronda; la Consulta, solo los de 2da ronda.
       const cuentan = () => window.AppKpis.cuentan(allProjects);
       if (window.AppReporte) window.AppReporte.init({ proyectos: () => allProjects, fecha: dataDate });
       // Consulta de trámites (solo Mixtos I la carga).

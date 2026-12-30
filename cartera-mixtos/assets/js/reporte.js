@@ -6,12 +6,12 @@
  *
  *  - Hoja oficio horizontal (1008 x 612 pt), dibujada directamente con
  *    jsPDF (texto y tablas en vector, no una captura de pantalla).
- *  - Solo proyectos de los grupos A y B, de mayor a menor avance de Parque.
+ *  - Proyectos con contrato (CIM) firmado, de los tres grupos y de mayor a
+ *    menor avance de Parque. Fuera: CIM pendiente y 2da ronda (columna PRIORI).
  *  - Dos hojas con los mismos proyectos y orden: la 1 con los trámites del
  *    Parque (central) y la 2 con los de la LT y su avance.
  *  - Trámites con el color de su estatus (COLORES_MIXTOS de
  *    tramites.js, los mismos de la ficha).
- *  - Las marcas (*) y (**) ya vienen en el nombre del proyecto (name_BD).
  *
  * Lo que es fijo del formato está aquí: la revisión (REV; para una nueva
  * revisión solo se cambia el número), los títulos y las notas.
@@ -36,7 +36,7 @@
   };
   const LOGO = "assets/img/logo-gob-cfe.png"; // logos del Excel (594 x 97 px)
 
-  const GRUPOS = ["A", "B"]; // grupos que entran al reporte
+  const FUERA = ["CIMP", "2RDA"]; // prioridades (PRIORI) que no entran al reporte
 
   // Trámites del Parque, en el orden del formato.
   const TRAMITES = [
@@ -100,11 +100,11 @@
     return [t.slice(0, i).trim(), t.slice(i + 1).trim()];
   }
 
-  /** Filas del reporte: grupos A y B, de mayor a menor Parque. */
+  /** Filas del reporte: proyectos con CIM firmado, de mayor a menor Parque. */
   function filas(proyectos) {
     return proyectos
+      .filter((p) => !FUERA.includes(p.prioridad))
       .map((p) => ({ p, grupo: p.grupo || global.AppGrupo.grupoPorParque(p.parquePct) || "" }))
-      .filter((x) => GRUPOS.includes(x.grupo))
       .sort((a, b) => b.p.parquePct - a.p.parquePct) // sort estable: empates en el orden del Excel
       .map(({ p, grupo }, i) => {
         const raw = p.raw || {};
@@ -272,7 +272,7 @@
     d.parrafo("Grupo de Atención", xGrupo, y, ANCHO_GRUPO, hEnc, { size: 6.2 });
 
     // Filas
-    const tam = Math.min(6, Math.max(4.6, altoFila * 0.48));
+    const tam = Math.min(6, Math.max(4.6, altoFila * 0.6));
     filasReporte.forEach((f, i) => {
       const fy = y + hEnc + i * altoFila;
       let fx = x;
@@ -346,7 +346,7 @@
       });
     };
 
-    // Bloque 1: premisas, grupos y marcas
+    // Bloque 1: premisas, grupos y alcance
     let by = top;
     rotulo("Premisas y supuestos de análisis", x, by, 3 * linea);
     renglones(
@@ -368,17 +368,14 @@
       bloque1 - etiqueta
     );
     by += 3 * linea;
-    const altoMarcas = ALTO_NOTAS - barra - 6 * linea;
-    d.relleno(x, by, etiqueta, altoMarcas, GRIS);
-    d.texto("(*)", x, by, etiqueta, linea + 2, { size: 6.5, bold: true, alinear: "right", color: "#FFFFFF" });
-    d.texto("(**)", x, by + linea + 2, etiqueta, linea + 2, { size: 6.5, bold: true, alinear: "right", color: "#FFFFFF" });
-    d.texto("Proyecto en segunda ronda de Proyectos Mixtos", x + etiqueta, by, bloque1 - etiqueta, linea + 2, { size: 5.8 });
+    const altoAlcance = ALTO_NOTAS - barra - 6 * linea;
+    rotulo("Proyectos incluidos", x, by, altoAlcance);
     d.parrafo(
-      "Proyecto que no puede ser ingresado al SEN sin que entren obras de refuerzo por un tercero; según CENACE",
+      "Proyectos con contrato (CIM) firmado. No se incluyen los de CIM pendiente ni los que pasaron a segunda ronda.",
       x + etiqueta,
-      by + linea + 2,
+      by,
       bloque1 - etiqueta,
-      2 * linea,
+      altoAlcance,
       { size: 5.8, bold: false, color: "#000000", alinear: "left" }
     );
     d.caja(x, top, bloque1, ALTO_NOTAS - barra, "#000000", 0.8);
