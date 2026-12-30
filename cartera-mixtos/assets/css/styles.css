@@ -540,6 +540,7 @@ a{color:inherit;}
 /* Ficha: etiquetas y socio · ubicación en el mismo renglón, si caben. */
 .detail__linea{display:flex; flex-wrap:wrap; align-items:center; gap:5px 8px; margin-top:7px;}
 .detail__linea .detail__sub{margin-top:0;}
+#detail .detail__head{padding-bottom:12px;}
 #detail .detail__body{padding-top:14px;}
 .detail__body{padding:var(--space-4); overflow-y:auto; flex:1; min-height:0;}
 /* Celular: la ficha y el panel de Trámites siempre con la misma altura

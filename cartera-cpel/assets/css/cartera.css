@@ -774,6 +774,13 @@ body.modo-pdf{ --relieve-tarjeta: none; --relieve-volumen: none; --relieve-boton
 .spec td{ padding: 9px 12px; }
 .spec__val{ padding-left: 0; }
 
+body.modo-pdf .particular, body.modo-pdf .plazo-summary__item, body.modo-pdf .rta-spec{ background: var(--surface-sunken); }
+body.modo-pdf .plazo-summary__item, body.modo-pdf .rta-spec{ border: 0; }
+body.modo-pdf .hito3--actual{ box-shadow: inset 3px 0 0 var(--gold-500); }
+body.modo-pdf .bar--mini{ height: 6px; }
+body.modo-pdf .spec{ border: 0; background: none; }
+body.modo-pdf .spec td{ padding-left: 2px; padding-right: 2px; }
+
 /* ---------- Logos institucionales (pie de página) ---------- */
 .brand-footer{
   display:flex; align-items:center; justify-content:center; gap:18px;
