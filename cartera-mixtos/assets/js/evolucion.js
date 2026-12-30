@@ -81,7 +81,7 @@
     }
     box.querySelector(".pc-legend").innerHTML = PC.legendHtml(series);
     box.querySelector(".evolucion__resumen").innerHTML = h.global.length ? resumen(h.global) : "";
-    chart = PC.render(box.querySelector("canvas"), { series, end });
+    chart = PC.render(box.querySelector("canvas"), { series, end, relieve: true });
   }
 
   function destroy() {

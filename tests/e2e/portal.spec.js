@@ -86,3 +86,14 @@ test("colaboradores se abren desde el pie de página", async ({ page }) => {
   await page.keyboard.press("Escape");
   await expect(page.locator("#sheetColaboradores")).toBeHidden();
 });
+
+test("celular: las tablas de actualizaciones caben completas, con la columna Cambio a la vista", async ({ page }, info) => {
+  test.skip(info.project.name !== "celular", "solo en celular");
+  for (const width of [320, 375, 390, 402]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto("/");
+    await expect(page.locator(".semana-tabla__wrap").first()).toBeVisible();
+    const sobra = await page.locator(".semana-tabla__wrap").evaluateAll((els) => els.map((e) => e.scrollWidth - e.clientWidth));
+    expect(sobra.every((n) => n <= 0), `a ${width} px sobran ${sobra}`).toBe(true);
+  }
+});

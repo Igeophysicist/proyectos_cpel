@@ -185,7 +185,7 @@ b.semana-item__nota{color:var(--ink-900);}
 .semana-grupo--a{background:var(--status-a-bg); color:var(--status-a);}
 .semana-grupo--b{background:var(--status-b-bg); color:var(--status-b-ink);}
 .semana-grupo--c{background:var(--status-c-bg); color:var(--status-c);}
-.semana-grupo, .semana-nivel{box-shadow:inset 0 1px 0 rgba(255,255,255,.9), 0 0 0 1px rgba(20,40,36,.07), 0 1px 3px rgba(20,40,36,.14);}
+.semana-grupo, .semana-nivel{box-shadow:var(--relieve-etiqueta);}
 
 /* Cartera: tabla compacta, una fila por proyecto. Si en una pantalla muy
    angosta no cabe, se desliza dentro de la tarjeta (no se recorta). */
@@ -209,7 +209,7 @@ b.semana-item__nota{color:var(--ink-900);}
 .nivel-3{--nivel:var(--nivel-3); --nivel-bg:var(--nivel-3-bg);}
 .nivel-4{--nivel:var(--nivel-4); --nivel-bg:var(--nivel-4-bg);}
 .nivel-5{--nivel:var(--nivel-5); --nivel-bg:var(--nivel-5-bg);}
-.semana-nivel{display:flex; align-items:center; gap:5px; width:fit-content; max-width:100%; white-space:nowrap; margin-top:3px; padding:1px 8px; border-radius:999px; background:var(--nivel-bg, var(--teal-100)); color:var(--nivel, var(--teal-800)); font-size:12px; font-weight:700;}
+.semana-nivel{display:flex; align-items:center; gap:5px; width:fit-content; max-width:100%; white-space:nowrap; margin:3px 0 0 1px; padding:1px 8px; border-radius:999px; background:var(--nivel-bg, var(--teal-100)); color:var(--nivel, var(--teal-800)); font-size:12px; font-weight:700;}
 .semana-nivel::before{content:""; flex:none; width:6px; height:6px; border-radius:50%; background:currentColor;}
 /* Mixtos: primeros cambios y "Ver más" (shared/plegable.js) */
 .semana-entradas.plegable.is-plegado{
@@ -221,13 +221,23 @@ b.semana-item__nota{color:var(--ink-900);}
   font:inherit; font-size:12.5px; font-weight:700; color:var(--teal-800);
 }
 .semana-card .plegable__btn:focus-visible{outline:2px solid var(--gold-500); outline-offset:2px; border-radius:4px;}
+/* Celular: la tabla cabe completa, sin deslizar para ver "Cambio". */
 @media (max-width:420px){
   .semana-card{padding:var(--space-3);}
+  .semana-tabla th, .semana-tabla td{padding-left:5px;}
+  .semana-nivel{font-size:11px; gap:4px; padding:1px 6px;}
+}
+@media (max-width:389px){
+  .semana-nivel{white-space:normal;}
 }
 @media (max-width:360px){
   .semana-tabla th, .semana-tabla td{padding-left:4px;}
   .semana-tabla, .semana-tabla .semana-delta{font-size:12px;}
-  .semana-nivel{white-space:normal;}
+}
+@media (max-width:339px){
+  .semana-tabla, .semana-tabla .semana-delta, .semana-tabla th{font-size:11px;}
+  .semana-tabla th, .semana-tabla td{padding-left:3px;}
+  .semana-nivel{font-size:10.5px;} .semana-nivel::before{display:none;}
 }
 
 /* ---------- Títulos de sección ---------- */
