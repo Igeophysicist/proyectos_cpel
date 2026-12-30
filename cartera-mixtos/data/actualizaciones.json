@@ -2399,6 +2399,72 @@
           }
         }
       ]
+    },
+    {
+      "excel": "2026-12-30T16:00:00.000Z",
+      "fecha": "2026-12-30",
+      "cambios": [
+        {
+          "slug": "concepcion-mendizabal-mendoza-fase-i",
+          "nombre": "CONCEPCIÓN MENDIZÁBAL MENDOZA FASE I",
+          "antes": {
+            "parque": 87.5,
+            "grupo": "A"
+          },
+          "ahora": {
+            "parque": 90,
+            "grupo": "A"
+          }
+        },
+        {
+          "slug": "concepcion-mendizabal-mendoza-fase-ii",
+          "nombre": "CONCEPCIÓN MENDIZÁBAL MENDOZA FASE II",
+          "antes": {
+            "parque": 86,
+            "grupo": "A"
+          },
+          "ahora": {
+            "parque": 88.5,
+            "grupo": "A"
+          }
+        },
+        {
+          "slug": "concepcion-mendizabal-mendoza-fase-iii",
+          "nombre": "CONCEPCIÓN MENDIZÁBAL MENDOZA FASE III",
+          "antes": {
+            "parque": 83.5,
+            "grupo": "B"
+          },
+          "ahora": {
+            "parque": 86,
+            "grupo": "A"
+          }
+        },
+        {
+          "slug": "parque-fv-energias-renovables-saas-peto",
+          "nombre": "PARQUE FV ENERGÍAS RENOVABLES SAAS (PETO)",
+          "antes": {
+            "parque": 85,
+            "grupo": "A"
+          },
+          "ahora": {
+            "parque": 87.5,
+            "grupo": "A"
+          }
+        },
+        {
+          "slug": "don-humberto",
+          "nombre": "DON HUMBERTO",
+          "antes": {
+            "parque": 89,
+            "grupo": "A"
+          },
+          "ahora": {
+            "parque": 90.5,
+            "grupo": "A"
+          }
+        }
+      ]
     }
   ]
 }

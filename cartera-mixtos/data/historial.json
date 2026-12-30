@@ -3209,6 +3209,253 @@
           "grupo": "A"
         }
       }
+    },
+    {
+      "semana": "2026-12-27",
+      "fecha": "2026-12-30",
+      "excel": "2026-12-30T16:00:00.000Z",
+      "proyectos": {
+        "pv-moquel-solar": {
+          "parque": 87.5,
+          "lt": 72,
+          "global": 84.4,
+          "grupo": "A"
+        },
+        "pv-sandom-solar": {
+          "parque": 86.5,
+          "lt": 66,
+          "global": 82.4,
+          "grupo": "A"
+        },
+        "viento-de-bella-union": {
+          "parque": 84,
+          "lt": 84,
+          "global": 84,
+          "grupo": "B"
+        },
+        "global-solar-3-campeche": {
+          "parque": 87.5,
+          "lt": 68,
+          "global": 83.6,
+          "grupo": "A"
+        },
+        "dalia-3-pv-castamay": {
+          "parque": 91,
+          "lt": 55,
+          "global": 83.8,
+          "grupo": "A"
+        },
+        "fresnillo-pv-atocha": {
+          "parque": 68,
+          "lt": 44,
+          "global": 63.2,
+          "grupo": "C"
+        },
+        "concepcion-mendizabal-mendoza-fase-i": {
+          "parque": 90,
+          "lt": 90,
+          "global": 90,
+          "grupo": "A"
+        },
+        "concepcion-mendizabal-mendoza-fase-ii": {
+          "parque": 88.5,
+          "lt": 88.5,
+          "global": 88.5,
+          "grupo": "A"
+        },
+        "concepcion-mendizabal-mendoza-fase-iii": {
+          "parque": 86,
+          "lt": 86,
+          "global": 86,
+          "grupo": "A"
+        },
+        "cimarron-solar": {
+          "parque": 52.5,
+          "lt": 52.5,
+          "global": 52.5,
+          "grupo": "C"
+        },
+        "la-poza-solar": {
+          "parque": 52.5,
+          "lt": 52.5,
+          "global": 52.5,
+          "grupo": "C"
+        },
+        "sunora": {
+          "parque": 62,
+          "lt": 64,
+          "global": 62.4,
+          "grupo": "C"
+        },
+        "parque-fv-energias-renovables-de-tamaulipas": {
+          "parque": 96,
+          "lt": 93,
+          "global": 95.4,
+          "grupo": "A"
+        },
+        "parque-fv-energias-renovables-de-mexico-tres": {
+          "parque": 73,
+          "lt": 73,
+          "global": 73,
+          "grupo": "C"
+        },
+        "energia-limpia-el-mezquite": {
+          "parque": 57,
+          "lt": 39,
+          "global": 53.4,
+          "grupo": "C"
+        },
+        "parque-fv-energias-renovables-saas-peto": {
+          "parque": 87.5,
+          "lt": 77.5,
+          "global": 85.5,
+          "grupo": "A"
+        },
+        "parque-fv-energias-renovables-kiin-tekax": {
+          "parque": 79.5,
+          "lt": 74.5,
+          "global": 78.5,
+          "grupo": "B"
+        },
+        "san-pedro-solar": {
+          "parque": 91,
+          "lt": 72,
+          "global": 87.2,
+          "grupo": "A"
+        },
+        "el-palmar": {
+          "parque": 61.5,
+          "lt": 60.5,
+          "global": 61.3,
+          "grupo": "C"
+        },
+        "la-pasion": {
+          "parque": 62.5,
+          "lt": 62.5,
+          "global": 62.5,
+          "grupo": "C"
+        },
+        "tikinmul": {
+          "parque": 52,
+          "lt": 41,
+          "global": 49.8,
+          "grupo": "C"
+        },
+        "planta-solar-haab-kiin": {
+          "parque": 86,
+          "lt": 70.5,
+          "global": 82.9,
+          "grupo": "A"
+        },
+        "planta-solar-cerro-colorado": {
+          "parque": 91.5,
+          "lt": 67,
+          "global": 86.6,
+          "grupo": "A"
+        },
+        "san-simon-solar": {
+          "parque": 100,
+          "lt": 100,
+          "global": 100,
+          "grupo": "A"
+        },
+        "proyecto-eolico-region-noreste-la-noria": {
+          "parque": 80.5,
+          "lt": 78.5,
+          "global": 80.1,
+          "grupo": "B"
+        },
+        "solitario": {
+          "parque": 83.5,
+          "lt": 66,
+          "global": 80,
+          "grupo": "B"
+        },
+        "alvaro-obregon": {
+          "parque": 92.5,
+          "lt": 89.5,
+          "global": 91.9,
+          "grupo": "A"
+        },
+        "cfv-las-garzas": {
+          "parque": 64,
+          "lt": 30.5,
+          "global": 57.3,
+          "grupo": "C"
+        },
+        "don-humberto": {
+          "parque": 90.5,
+          "lt": 81.5,
+          "global": 88.7,
+          "grupo": "A"
+        },
+        "los-girasoles": {
+          "parque": 88,
+          "lt": 88,
+          "global": 88,
+          "grupo": "A"
+        },
+        "solar-energia-tres-hermanos": {
+          "parque": 82.5,
+          "lt": 44,
+          "global": 74.8,
+          "grupo": "B"
+        },
+        "selka-power-plant-i": {
+          "parque": 92,
+          "lt": 39,
+          "global": 81.4,
+          "grupo": "A"
+        },
+        "central-fotovoltaica-quasara": {
+          "parque": 70,
+          "lt": 41,
+          "global": 64.2,
+          "grupo": "C"
+        },
+        "sierra-madre-el-chorro-2da-ronda": {
+          "parque": 28,
+          "lt": 23,
+          "global": 27,
+          "grupo": "C"
+        },
+        "delaro-2da-ronda": {
+          "parque": 86.5,
+          "lt": 88.5,
+          "global": 86.9,
+          "grupo": "A"
+        },
+        "el-guajillo": {
+          "parque": 57.5,
+          "lt": 23,
+          "global": 50.6,
+          "grupo": "C"
+        },
+        "energeo-los-molinos": {
+          "parque": 94.5,
+          "lt": 94.5,
+          "global": 94.5,
+          "grupo": "A"
+        },
+        "montecristo": {
+          "parque": 64,
+          "lt": 23,
+          "global": 55.8,
+          "grupo": "C"
+        },
+        "santa-gertrudis": {
+          "parque": 62.5,
+          "lt": 23,
+          "global": 54.6,
+          "grupo": "C"
+        },
+        "sol-de-sonora-70": {
+          "parque": 89.5,
+          "lt": 89.5,
+          "global": 89.5,
+          "grupo": "A"
+        }
+      }
     }
   ]
 }
