@@ -730,6 +730,58 @@ body.modo-pdf .tl__punto::after{ display: none; }
   .hito3--actual::before{ display: none; }
 }
 
+/* ---------- Estilo "relieve" (variables --relieve-* de base.css) ----------
+   El mismo de Mixtos y del portal; lo toman Cartera CPEL y Anteproyectos.
+   En el PDF se apaga: ahí las tarjetas van planas. */
+body.modo-pdf{ --relieve-tarjeta: none; --relieve-volumen: none; --relieve-boton: none; --relieve-etiqueta: none; --relieve-surco: none; --relieve-luz: none; }
+/* Tarjetas */
+.vcard, .card, .hero-card{ --shadow-card: var(--relieve-tarjeta); }
+.vcard, .card{ background: var(--relieve-luz), var(--surface); }
+.vcard:hover{ box-shadow: var(--relieve-tarjeta); }
+.vcard:active{ box-shadow: 0 1px 2px rgba(20,40,36,.2); } /* se hunde al tocarla */
+.vcard__icono{ box-shadow: var(--relieve-boton); }
+/* Tarjetas pequeñas dentro de otra */
+.rs-kpi, .particular, .hito3, .plazo-summary__item{
+  background: var(--relieve-luz), var(--surface); border: 1px solid var(--border); box-shadow: var(--relieve-boton);
+}
+.hito3--actual{ border-color: var(--gold-500); box-shadow: inset 3px 0 0 var(--gold-500), 0 4px 10px -2px rgba(138,106,38,.3); }
+/* Barras: surco y relleno con volumen */
+.bar, .hitos-bar, .plazo-avance__barra, .tl__mini, .rs-tl__pista{ box-shadow: var(--relieve-surco); }
+.bar--mini{ height: 7px; }
+.bar__fill, .hitos-bar__pag, .hitos-bar__par, .plazo-avance__barra i, .tl__mini i, .rs-tl__tramo{ box-shadow: var(--relieve-volumen); }
+/* Botones */
+.hitos-ver, .actionbar__btn, .htab:not(.is-active){ background: linear-gradient(180deg, #fff 40%, #eef2f1); box-shadow: var(--relieve-boton); }
+.htab.is-active{ box-shadow: var(--relieve-volumen); }
+.hitos-ver:active, .actionbar__btn:active{ background: var(--surface-sunken); box-shadow: var(--relieve-surco); }
+/* Etiquetas */
+.rs-chip, .variance, .mini-dif, .hchip, .tl__estado{ box-shadow: var(--relieve-etiqueta); }
+.hero-card__tag{ box-shadow: var(--relieve-volumen), 0 2px 5px rgba(0,0,0,.35); }
+/* Anillos: sombra (el SVG va girado -90°, por eso "hacia abajo" es -x) y
+   disco blanco elevado al centro, como las ruedas del Resumen de Mixtos. */
+.rs-anillo svg{ filter: drop-shadow(-2px 0 2px rgba(20,40,36,.28)); overflow: visible; }
+.rs-anillo__centro{ isolation: isolate; }
+.rs-anillo__centro::before{
+  content: ""; position: absolute; z-index: -1; inset: 20%; border-radius: 50%;
+  background: #fff; box-shadow: 0 2px 7px rgba(20,40,36,.2);
+}
+.rs-dona::before{ /* oscuro hacia el centro, claro hacia afuera */
+  content: ""; position: absolute; z-index: 1; inset: 0; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, transparent 63.5%, rgba(0,0,0,.2) 64.5%, rgba(0,0,0,0) 80%, rgba(255,255,255,.2) 95%, transparent 96%);
+}
+.rs-dona .rs-anillo__centro{ z-index: 2; }
+/* Ficha técnica: cada grupo en su tarjeta */
+.spec{ border-collapse: separate; border-spacing: 0; border: 1px solid var(--border); border-radius: var(--radius-m); background: var(--relieve-luz), var(--surface); box-shadow: var(--relieve-boton); }
+.spec td{ padding: 9px 12px; }
+.spec__val{ padding-left: 0; }
+
+body.modo-pdf .particular, body.modo-pdf .plazo-summary__item, body.modo-pdf .rta-spec{ background: var(--surface-sunken); }
+body.modo-pdf .plazo-summary__item, body.modo-pdf .rta-spec{ border: 0; }
+/* Franja con borde: html2canvas dibuja la sombra interior como un marco grueso que tapa el texto. */
+body.modo-pdf .hito3--actual{ box-shadow: none; border-left-width: 4px; }
+body.modo-pdf .bar--mini{ height: 6px; }
+body.modo-pdf .spec{ border: 0; background: none; }
+body.modo-pdf .spec td{ padding-left: 2px; padding-right: 2px; }
+
 /* ---------- Logos institucionales (pie de página) ---------- */
 .brand-footer{
   display:flex; align-items:center; justify-content:center; gap:18px;

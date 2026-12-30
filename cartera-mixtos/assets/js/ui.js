@@ -341,15 +341,16 @@
     document.getElementById(elId).innerHTML = `
       <div class="detail__head">
         <button class="detail__close" data-close-detail aria-label="Cerrar">&times;</button>
-        ${p.finalizado ? `<div class="detail__fin"><span class="detail__badge detail__badge--fin">${FIN_ETIQUETA}</span></div>` : ""}
+        <div class="detail__title" id="detail-title">${esc(p.nombre)}</div>
+        <div class="detail__linea">
+        ${p.finalizado ? `<span class="detail__badge detail__badge--fin">${FIN_ETIQUETA}</span>` : ""}
         ${grupoInfo ? `<span class="detail__badge badge--${grupoInfo.css}">${grupoInfo.label}</span>` : ""}
         ${p.destacado ? `<span class="detail__badge detail__badge--prio${prioClase(p, "detail__badge")}">${esc(global.AppPrioridad.etiqueta(p.prioridad))}</span>` : ""}
-        <div class="detail__title" id="detail-title">${esc(p.nombre)}</div>
-        <div class="detail__sub">${esc([p.socio, p.ubicacion].filter(Boolean).join(" · "))}</div>
+        <span class="detail__sub">${esc([p.socio, p.ubicacion].filter(Boolean).join(" · "))}</span>
+        </div>
       </div>
       <div class="detail__body">
-        <div class="detail__section-title">Avance</div>
-        <div class="detail-progress">
+        <div class="detail-progress" role="group" aria-label="Avance">
           ${detailProgress("Parque", p.parquePct, p.grupo)}
           ${detailProgress("LT", p.ltPct)}
           ${detailProgress("Global", p.globalPct)}
