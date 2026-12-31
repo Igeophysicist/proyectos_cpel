@@ -132,7 +132,7 @@
       c.textAlign = "center";
       c.fillStyle = "#1d2a27";
       const texto = total.toLocaleString("es-MX", { maximumFractionDigits: dec });
-      c.font = `800 ${texto.length > 6 ? 13 : 15}px ${FUENTE}`;
+      c.font = `800 ${texto.length > 6 ? 12 : 15}px ${FUENTE}`;
       c.fillText(texto, x, y + 3);
       c.fillStyle = "#5f6966";
       c.font = `600 10.5px ${FUENTE}`;
@@ -316,7 +316,7 @@
               const a = c.chart.chartArea;
               const anillo = a ? (Math.min(a.right - a.left, a.bottom - a.top) / 2) * 0.52 : 40;
               const largo = Math.max(...partes.map((x) => cifra(x.valor, medida).length));
-              return { weight: "700", size: Math.max(8.5, Math.min(10.5, (anillo - 1) / (largo * 0.53))) };
+              return { weight: "700", size: Math.max(8.5, Math.min(10.5, (anillo - 1) / (largo * 0.57))) };
             },
             // Valor dentro del segmento (si cabe); el porcentaje va en la leyenda.
             formatter: (v) => (total && v / total >= 0.07 ? cifra(v, medida) : ""),
