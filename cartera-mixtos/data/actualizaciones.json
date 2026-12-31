@@ -2453,6 +2453,156 @@
           }
         }
       ]
+    },
+    {
+      "excel": "2026-12-31T14:27:00.000Z",
+      "fecha": "2026-12-31",
+      "cambios": [
+        {
+          "slug": "cimarron-solar",
+          "nombre": "CIMARRÓN SOLAR",
+          "antes": {
+            "parque": 52.5,
+            "grupo": "C"
+          },
+          "ahora": {
+            "parque": 53,
+            "grupo": "C"
+          }
+        },
+        {
+          "slug": "el-palmar",
+          "nombre": "EL PALMAR",
+          "antes": {
+            "parque": 61.5,
+            "grupo": "C"
+          },
+          "ahora": {
+            "parque": 62,
+            "grupo": "C"
+          }
+        },
+        {
+          "slug": "la-pasion",
+          "nombre": "LA PASIÓN",
+          "antes": {
+            "parque": 62.5,
+            "grupo": "C"
+          },
+          "ahora": {
+            "parque": 62,
+            "grupo": "C"
+          }
+        },
+        {
+          "slug": "planta-solar-cerro-colorado",
+          "nombre": "PLANTA SOLAR CERRO COLORADO",
+          "antes": {
+            "parque": 91.5,
+            "grupo": "A"
+          },
+          "ahora": {
+            "parque": 95,
+            "grupo": "A"
+          }
+        },
+        {
+          "slug": "cfv-las-garzas",
+          "nombre": "CFV LAS GARZAS",
+          "antes": {
+            "parque": 64,
+            "grupo": "C"
+          },
+          "ahora": {
+            "parque": 66,
+            "grupo": "C"
+          }
+        },
+        {
+          "slug": "don-humberto",
+          "nombre": "DON HUMBERTO",
+          "antes": {
+            "parque": 89,
+            "grupo": "A"
+          },
+          "ahora": {
+            "parque": 89.5,
+            "grupo": "A"
+          }
+        },
+        {
+          "slug": "los-girasoles",
+          "nombre": "LOS GIRASOLES",
+          "antes": {
+            "parque": 88,
+            "grupo": "A"
+          },
+          "ahora": {
+            "parque": 90.5,
+            "grupo": "A"
+          }
+        },
+        {
+          "slug": "selka-power-plant-i",
+          "nombre": "SELKA POWER PLANT I",
+          "antes": {
+            "parque": 92,
+            "grupo": "A"
+          },
+          "ahora": {
+            "parque": 91,
+            "grupo": "A"
+          }
+        },
+        {
+          "slug": "central-fotovoltaica-quasara",
+          "nombre": "CENTRAL FOTOVOLTAICA QUASARA",
+          "antes": {
+            "parque": 70,
+            "grupo": "C"
+          },
+          "ahora": {
+            "parque": 74,
+            "grupo": "C"
+          }
+        },
+        {
+          "slug": "energeo-los-molinos",
+          "nombre": "ENERGEO LOS MOLINOS",
+          "antes": {
+            "parque": 94.5,
+            "grupo": "A"
+          },
+          "ahora": {
+            "parque": 95,
+            "grupo": "A"
+          }
+        },
+        {
+          "slug": "santa-gertrudis",
+          "nombre": "SANTA GERTRUDIS",
+          "antes": {
+            "parque": 62.5,
+            "grupo": "C"
+          },
+          "ahora": {
+            "parque": 64.5,
+            "grupo": "C"
+          }
+        },
+        {
+          "slug": "sol-de-sonora-70",
+          "nombre": "SOL DE SONORA - 70",
+          "antes": {
+            "parque": 89.5,
+            "grupo": "A"
+          },
+          "ahora": {
+            "parque": 92,
+            "grupo": "A"
+          }
+        }
+      ]
     }
   ]
 }

@@ -96,6 +96,13 @@ test("Mixtos: datos correctos (con 'SIN DATO') pasan", () => {
   assert.deepEqual(mixtos([mixRow()]), { errors: [], warnings: [] });
 });
 
+test("Mixtos: un mes sin día solo se acepta con (POR CONFIRMAR)", () => {
+  const firma = (v) => mixtos([mixRow({ "Fecha firma de contrato": v })]).errors;
+  assert.deepEqual(firma("enero de 2027 (POR CONFIRMAR)"), []);
+  assert.ok(firma("enero de 2027").some((e) => /no es una fecha válida/.test(e)));
+  assert.ok(firma("enerro de 2027 (POR CONFIRMAR)").some((e) => /no es una fecha válida/.test(e)));
+});
+
 test("Mixtos: porcentaje y fecha inválidos son errores", () => {
   const { errors } = mixtos([mixRow({ Global: "150%", "Fin de Construcción": "diciembre 2028" })]);
   assert.equal(errors.length, 2);

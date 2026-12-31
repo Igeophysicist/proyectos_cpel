@@ -3212,8 +3212,8 @@
     },
     {
       "semana": "2026-12-27",
-      "fecha": "2026-12-30",
-      "excel": "2026-12-30T19:30:00.000Z",
+      "fecha": "2026-12-31",
+      "excel": "2026-12-31T14:27:00.000Z",
       "proyectos": {
         "pv-moquel-solar": {
           "parque": 87.5,
@@ -3270,9 +3270,9 @@
           "grupo": "A"
         },
         "cimarron-solar": {
-          "parque": 52.5,
-          "lt": 52.5,
-          "global": 52.5,
+          "parque": 53,
+          "lt": 53,
+          "global": 53,
           "grupo": "C"
         },
         "la-poza-solar": {
@@ -3324,15 +3324,15 @@
           "grupo": "A"
         },
         "el-palmar": {
-          "parque": 61.5,
-          "lt": 60.5,
-          "global": 61.3,
+          "parque": 62,
+          "lt": 61,
+          "global": 61.8,
           "grupo": "C"
         },
         "la-pasion": {
-          "parque": 62.5,
-          "lt": 62.5,
-          "global": 62.5,
+          "parque": 62,
+          "lt": 62,
+          "global": 62,
           "grupo": "C"
         },
         "tikinmul": {
@@ -3343,14 +3343,14 @@
         },
         "planta-solar-haab-kiin": {
           "parque": 86,
-          "lt": 70.5,
-          "global": 82.9,
+          "lt": 72.5,
+          "global": 83.3,
           "grupo": "A"
         },
         "planta-solar-cerro-colorado": {
-          "parque": 91.5,
-          "lt": 67,
-          "global": 86.6,
+          "parque": 95,
+          "lt": 72.5,
+          "global": 90.5,
           "grupo": "A"
         },
         "san-simon-solar": {
@@ -3378,21 +3378,21 @@
           "grupo": "A"
         },
         "cfv-las-garzas": {
-          "parque": 64,
-          "lt": 30.5,
-          "global": 57.3,
+          "parque": 66,
+          "lt": 40.5,
+          "global": 60.9,
           "grupo": "C"
         },
         "don-humberto": {
-          "parque": 89,
-          "lt": 80,
-          "global": 87.2,
+          "parque": 89.5,
+          "lt": 80.5,
+          "global": 87.7,
           "grupo": "A"
         },
         "los-girasoles": {
-          "parque": 88,
-          "lt": 88,
-          "global": 88,
+          "parque": 90.5,
+          "lt": 90.5,
+          "global": 90.5,
           "grupo": "A"
         },
         "solar-energia-tres-hermanos": {
@@ -3402,15 +3402,15 @@
           "grupo": "B"
         },
         "selka-power-plant-i": {
-          "parque": 92,
+          "parque": 91,
           "lt": 39,
-          "global": 81.4,
+          "global": 80.6,
           "grupo": "A"
         },
         "central-fotovoltaica-quasara": {
-          "parque": 70,
-          "lt": 41,
-          "global": 64.2,
+          "parque": 74,
+          "lt": 37.5,
+          "global": 66.7,
           "grupo": "C"
         },
         "sierra-madre-el-chorro-2da-ronda": {
@@ -3432,9 +3432,9 @@
           "grupo": "C"
         },
         "energeo-los-molinos": {
-          "parque": 94.5,
-          "lt": 94.5,
-          "global": 94.5,
+          "parque": 95,
+          "lt": 95,
+          "global": 95,
           "grupo": "A"
         },
         "montecristo": {
@@ -3444,15 +3444,15 @@
           "grupo": "C"
         },
         "santa-gertrudis": {
-          "parque": 62.5,
+          "parque": 64.5,
           "lt": 23,
-          "global": 54.6,
+          "global": 56.2,
           "grupo": "C"
         },
         "sol-de-sonora-70": {
-          "parque": 89.5,
-          "lt": 89.5,
-          "global": 89.5,
+          "parque": 92,
+          "lt": 92,
+          "global": 92,
           "grupo": "A"
         }
       }
