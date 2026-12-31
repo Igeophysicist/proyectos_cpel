@@ -40,6 +40,7 @@ cartera-mixtos/
 │       ├── ui.js              KPIs, tarjetas, panel de detalle
 │       ├── transicion-ficha.js  La ficha crece desde su tarjeta
 │       ├── transicion-lista.js  Las tarjetas se deslizan al filtrar
+│       ├── brillo-finalizado.js  Brillo único de "Trámites finalizados"
 │       ├── orden.js           "Ordenar por" del listado
 │       ├── url-state.js       vista actual <-> dirección (enlaces directos)
 │       └── app.js             orquestador (conecta todo)

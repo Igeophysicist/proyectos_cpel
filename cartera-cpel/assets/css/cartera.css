@@ -5,6 +5,10 @@
    principal, para que todo el sitio se vea consistente.
    ======================================================================= */
 
+/* Cambio de página (base.css): las carteras entran desde la derecha; landing.css,
+   que también se carga aquí, trae el lado del portal. */
+html{ --pagina-desde: 40px; }
+
 :root{
   --prog-color: var(--gold-700);   /* Programado */
   --real-color: var(--teal-700);   /* Real */

@@ -74,6 +74,7 @@
     els.filterCount.style.display = count ? "inline-flex" : "none";
     syncUrl();
     moverLista(); // al final, con la página ya acomodada
+    window.BrilloFinalizado.observar(els.lista);
   }
 
   /** Deja en la dirección la vista actual (ver url-state.js). */

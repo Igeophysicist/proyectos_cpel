@@ -1,0 +1,85 @@
+// Vuelo al proyecto en el mapa, cambio de página y brillo de trámites finalizados.
+const { test, expect } = require("@playwright/test");
+
+const abrir = async (page) => {
+  await page.goto("/cartera-mixtos/");
+  await expect(page.locator("#loader")).toHaveClass(/is-hidden/, { timeout: 20_000 });
+};
+/** Zooms del mapa de aquí en adelante (Leaflet avisa en cada cuadro del vuelo). */
+const espiarMapa = (page) =>
+  page.evaluate(() => {
+    window.zooms = [];
+    window.L.Map.include({
+      invalidateSize: ((antes) =>
+        function (...a) {
+          if (!window.mapa) (window.mapa = this).on("zoom", () => window.zooms.push(this.getZoom()));
+          return antes.apply(this, a);
+        })(window.L.Map.prototype.invalidateSize),
+    });
+    window.AppMap.invalidateSize();
+  });
+const alMapa = async (page) => {
+  const boton = page.locator("#project-list .pcard:not(.pcard--nogeo) .pcard__open").first();
+  const nombre = await boton.innerText();
+  await boton.click();
+  await page.click("#detail [data-view-on-map]");
+  await expect(page.locator(".leaflet-popup .map-popup__title")).toHaveText(nombre);
+};
+
+test("Mapa: vuela hasta el proyecto y abre su globo al llegar", async ({ page }) => {
+  await abrir(page);
+  await espiarMapa(page);
+  await alMapa(page);
+  const { zooms, final } = await page.evaluate(() => ({ zooms: window.zooms, final: window.mapa.getZoom() }));
+  expect(final).toBeGreaterThanOrEqual(8);
+  expect(zooms.filter((z) => !Number.isInteger(z)).length).toBeGreaterThan(3); // pasos intermedios
+});
+
+test("Mapa: con Reducir movimiento llega directo", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await abrir(page);
+  await espiarMapa(page);
+  await alMapa(page);
+  expect(await page.evaluate(() => window.zooms.filter((z) => !Number.isInteger(z)).length)).toBe(0);
+});
+
+test("al pasar del portal a una cartera y volver hay transición de página", async ({ page }) => {
+  await page.addInitScript(() => {
+    window.addEventListener("pagereveal", (e) => (window.conTransicion = Boolean(e.viewTransition)));
+  });
+  await page.goto("/");
+  await page.locator('.nav-card[href*="cartera-mixtos/"]').first().click();
+  await expect(page.locator("#loader")).toHaveClass(/is-hidden/, { timeout: 20_000 });
+  expect(await page.evaluate(() => window.conTransicion)).toBe(true);
+  await page.goBack();
+  await expect(page.locator(".nav-card").first()).toBeVisible();
+  await expect.poll(() => page.evaluate(() => window.conTransicion)).toBe(true);
+});
+
+test("las carteras entran desde la derecha y el portal desde la izquierda", async ({ page }) => {
+  const lado = () => page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--pagina-desde").trim());
+  await page.goto("/");
+  expect(await lado()).toBe("-40px");
+  for (const ruta of ["/cartera-cpel/", "/cartera-anteproyectos/", "/cartera-mixtos/"]) {
+    await page.goto(ruta);
+    expect(["", "40px"], ruta).toContain(await lado());
+  }
+});
+
+test("Trámites finalizados: brilla una sola vez, no al reordenar", async ({ page }) => {
+  await page.addInitScript(() => {
+    window.brillos = 0;
+    document.addEventListener("animationstart", (e) => e.animationName === "celebra-brillo" && window.brillos++);
+  });
+  await abrir(page);
+  const dorada = page.locator("#project-list .pcard--fin").first();
+  test.skip(!(await dorada.count()), "ningún proyecto con trámites finalizados");
+  await dorada.scrollIntoViewIfNeeded();
+  await expect.poll(() => page.evaluate(() => window.brillos)).toBe(1);
+  await expect(dorada).not.toHaveClass(/pcard--celebra/);
+  await page.selectOption("#sort-select", "nombre_za");
+  await dorada.scrollIntoViewIfNeeded();
+  await page.waitForTimeout(500);
+  await expect(dorada).not.toHaveClass(/pcard--celebra/);
+  expect(await page.evaluate(() => window.brillos)).toBe(1);
+});
