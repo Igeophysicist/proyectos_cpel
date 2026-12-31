@@ -100,6 +100,16 @@
   animation: destello 1.6s ease-out infinite;
 }
 .mapa-pulso span + span{ animation-delay: .8s; }
+/* Cambio de página dentro del sitio: la anterior se desvanece y la nueva entra
+   de lado. Una cartera entra desde la derecha; el portal (landing.css), al
+   regresar, desde la izquierda. Navegadores sin soporte: cambio normal. */
+@media (prefers-reduced-motion: no-preference){
+  @view-transition{ navigation: auto; }
+  ::view-transition-old(root){ animation: pagina-sale .16s ease-out both; }
+  ::view-transition-new(root){ animation: pagina-entra .3s cubic-bezier(.2,0,0,1) both; }
+}
+@keyframes pagina-sale{ to{ opacity: 0; } }
+@keyframes pagina-entra{ from{ opacity: 0; transform: translateX(var(--pagina-desde, 40px)); } }
 @media (prefers-reduced-motion: reduce){
   .mapa-pulso{ display: none; }
 }

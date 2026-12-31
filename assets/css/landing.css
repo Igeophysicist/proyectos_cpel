@@ -278,6 +278,8 @@ b.semana-item__nota{color:var(--ink-900);}
   font-size:13px; box-shadow:var(--relieve-volumen), 0 4px 9px -1px rgba(138,106,38,.45);
 }
 
+/* Regreso al portal: entra desde la izquierda (cambio de página, base.css). */
+html{--pagina-desde:-40px;}
 /* Entrada en cascada de las tarjetas de acceso ("--i" = 0, 1, ...). */
 @keyframes entrada-in{
   from{opacity:0; transform:translateY(10px);}

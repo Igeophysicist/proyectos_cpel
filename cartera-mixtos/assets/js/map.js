@@ -32,6 +32,8 @@
   let layerGroup = null;
   let markersById = new Map();
   let onMarkerSelect = () => {};
+  const VUELO_S = 1.3; // segundos del vuelo al proyecto (highlight)
+  let llegada = null; // lo que falta hacer al terminar el vuelo en curso
   let lastFitBounds = null;
   const { esc } = global.TextUtils;
 
@@ -164,15 +166,45 @@
     global.MapaPulso.poner(map, centro, color || layer.options.fillColor || layer.options.color);
   }
 
+  /**
+   * Durante un vuelo Leaflet solo estira el dibujo de los puntos y polígonos
+   * hasta el final (se ven enormes y borrosos). Aquí se vuelven a dibujar en
+   * cada cuadro. "_reset" es lo que Leaflet 1.9.4 (assets/vendor) hace al
+   * terminar un cambio de zoom.
+   */
+  function redibujar() {
+    const dibujos = new Set();
+    map.eachLayer((l) => l._renderer && dibujos.add(l._renderer));
+    dibujos.forEach((d) => d._reset && d._reset());
+  }
+
   function highlight(projectId) {
     const layer = markersById.get(projectId);
     if (!layer) return false;
-    if (layer.getLatLng) {
-      map.setView(layer.getLatLng(), Math.max(map.getZoom(), 11), { animate: true });
-    } else if (layer.getBounds) {
-      map.fitBounds(layer.getBounds(), { padding: [40, 40] });
+    const zoom = Math.max(map.getZoom(), 11);
+    if (global.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      if (layer.getLatLng) map.setView(layer.getLatLng(), zoom, { animate: false });
+      else map.fitBounds(layer.getBounds(), { padding: [40, 40], animate: false });
+      layer.openPopup();
+      pulsar(layer);
+      return true;
     }
-    layer.openPopup();
+    // Vuela desde donde está el mapa (casi siempre, todo el país) para que se
+    // vea en qué parte de México queda. El globo se abre al llegar: abierto
+    // antes, Leaflet movería el mapa para que quepa y cortaría el vuelo.
+    const centro = layer.getLatLng ? layer.getLatLng() : layer.getBounds().getCenter();
+    if (llegada) map.off("moveend", llegada);
+    llegada = () => {
+      llegada = null;
+      map.off("move", redibujar);
+      // Si a medio vuelo se movió el mapa con el dedo, no se le regresa.
+      if (map.hasLayer(layer) && map.getBounds().contains(centro)) layer.openPopup();
+    };
+    map.closePopup();
+    if (layer.getLatLng) map.flyTo(centro, zoom, { duration: VUELO_S });
+    else map.flyToBounds(layer.getBounds(), { padding: [40, 40], duration: VUELO_S });
+    map.on("move", redibujar);
+    map.once("moveend", llegada); // después de flyTo: al empezar también termina el movimiento anterior
     pulsar(layer);
     return true;
   }
