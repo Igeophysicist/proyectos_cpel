@@ -394,3 +394,22 @@ test("pantalla previa: resumen con indicadores, real vs. programado, línea de t
   await expect(page.locator("#vista")).toBeHidden();
   await expect(page.locator("#projectName")).toHaveText(nombre);
 });
+
+test("Cartera CPEL: el resumen se anima al verse, no deja nada oculto y respeta \"reducir movimiento\"", async ({ page }) => {
+  const PIEZAS = "#vistaResumen :is(.rs-kpi, .rs-circulo, .rs-dona, .rs-niveles__lista > li, .rs-tl__fila)";
+  const ocultas = () => page.locator(PIEZAS).evaluateAll((els) => els.filter((e) => getComputedStyle(e).opacity !== "1").length);
+  await page.goto("/cartera-cpel/");
+  await expect(page.locator("#vistaResumen.rs-anima")).toBeVisible();
+  const cifras = page.locator("#vistaResumen .rs-anillo__centro b");
+  for (const pieza of await page.locator(PIEZAS).all()) await pieza.scrollIntoViewIfNeeded();
+  await expect.poll(ocultas).toBe(0);
+  await expect(page.locator("#vistaResumen [data-contador]")).toHaveCount(0);
+  const animadas = await cifras.allTextContents();
+  // Con "reducir movimiento" todo se ve desde el principio, con las mismas cifras.
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/cartera-cpel/");
+  await expect(cifras.first()).toBeVisible();
+  await expect(page.locator("#vistaResumen")).not.toHaveClass(/rs-anima/);
+  expect(await ocultas()).toBe(0);
+  expect(await cifras.allTextContents()).toEqual(animadas);
+});

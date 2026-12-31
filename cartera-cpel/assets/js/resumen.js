@@ -13,8 +13,11 @@
  * Potencia de los anteproyectos (ficha técnica): "Potencia Instalada" o
  * "Potencia Neta Garantizada (POI)"; en los híbridos, solo la de la CSP.
  *
- * Requiere: shared/text-utils.js, avance.js (CarteraAvance).
- * Expone: window.CarteraResumen { cpel, anteproyectos, potenciaAnte }
+ * Animaciones: animar(contenedor), ya pintado el resumen. Cada pieza entra
+ * al aparecer en pantalla (una vez); con "reducir movimiento" no hay ninguna.
+ *
+ * Requiere: shared/text-utils.js, avance.js (CarteraAvance), shared/contador.js.
+ * Expone: window.CarteraResumen { cpel, anteproyectos, potenciaAnte, animar }
  */
 (function (global) {
   const { esc, slugify, parseDate, parseNumber, normalizeText, formatPct, formatPts } = global.TextUtils;
@@ -288,5 +291,31 @@
       </section>`;
   }
 
-  global.CarteraResumen = { cpel, anteproyectos, potenciaAnte };
+  // ----------------------------------------------------- animaciones
+  /**
+   * Las piezas esperan ocultas y, al verse, reciben "is-visto": el CSS
+   * (cartera.css) llena anillos y barras, y Contador sube las cifras.
+   */
+  function animar(cont) {
+    const reducir = global.matchMedia && global.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!cont || reducir || !("IntersectionObserver" in global)) return;
+    cont.classList.add("rs-anima");
+    const obs = new IntersectionObserver(
+      (entradas) => {
+        entradas
+          .filter((e) => e.isIntersecting)
+          .forEach((e, k) => {
+            obs.unobserve(e.target);
+            const espera = Math.min(k, 8) * 70; // las que se ven juntas entran una tras otra
+            e.target.style.setProperty("--rs-espera", `${espera}ms`);
+            e.target.classList.add("is-visto");
+            if (global.Contador) global.Contador.animar(e.target.querySelectorAll(".rs-kpi__valor, .rs-anillo__centro b"), { ms: 1000 + espera }); // la cifra llega junto con su anillo
+          });
+      },
+      { threshold: 0.2 }
+    );
+    cont.querySelectorAll(".rs-kpi, .rs-circulo, .rs-dona, .rs-niveles__lista > li, .rs-tl__fila").forEach((el) => obs.observe(el));
+  }
+
+  global.CarteraResumen = { cpel, anteproyectos, potenciaAnte, animar };
 })(window);
