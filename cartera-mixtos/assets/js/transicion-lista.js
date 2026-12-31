@@ -22,7 +22,8 @@
 
   const permitido = () =>
     "animate" in Element.prototype && !global.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const tarjetas = (lista) => Array.from(lista.querySelectorAll(".pcard"));
+  // Con data-id: las tarjetas grises de "cargando" no son proyectos.
+  const tarjetas = (lista) => Array.from(lista.querySelectorAll(".pcard[data-id]"));
   const enPantalla = (r) => r.bottom > 0 && r.top < global.innerHeight;
 
   /** Dónde se ve cada tarjeta (a medio movimiento, donde va en ese instante). */

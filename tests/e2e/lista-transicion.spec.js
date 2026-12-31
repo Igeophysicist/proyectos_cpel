@@ -30,6 +30,18 @@ const ordenar = (page, valor) =>
     [valor, enMovimiento.toString()]
   );
 
+test("la primera carga conserva la entrada normal de las tarjetas", async ({ page }) => {
+  await page.addInitScript(() => {
+    window.copias = 0;
+    new MutationObserver((ms) =>
+      ms.forEach((m) => m.addedNodes.forEach((n) => n.classList?.contains("pcard--sale") && window.copias++))
+    ).observe(document, { childList: true, subtree: true });
+  });
+  await abrir(page);
+  expect(await page.evaluate(() => window.copias)).toBe(0);
+  await expect(page.locator("#project-list")).not.toHaveClass(/is-reacomodo/);
+});
+
 test("al ordenar, las tarjetas se deslizan y quedan en el orden nuevo", async ({ page }) => {
   await abrir(page);
   expect((await ordenar(page, "nombre")).mueven).toBeGreaterThan(0);
