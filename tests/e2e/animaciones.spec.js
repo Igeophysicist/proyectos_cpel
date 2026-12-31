@@ -43,17 +43,22 @@ test("Mapa: con Reducir movimiento llega directo", async ({ page }) => {
   expect(await page.evaluate(() => window.zooms.filter((z) => !Number.isInteger(z)).length)).toBe(0);
 });
 
-test("al pasar del portal a una cartera y volver hay transición de página", async ({ page }) => {
+// Se mide en la página que sale (pageswap): el navegador puede omitir el
+// efecto en la que entra si tarda en cargar, y entonces cambia de golpe.
+test("el portal y las carteras ofrecen la transición al salir de ellos", async ({ page }) => {
   await page.addInitScript(() => {
-    window.addEventListener("pagereveal", (e) => (window.conTransicion = Boolean(e.viewTransition)));
+    window.addEventListener("pageswap", (e) => (sessionStorage.transicion = `${location.pathname} ${Boolean(e.viewTransition)}`));
   });
-  await page.goto("/");
-  await page.locator('.nav-card[href*="cartera-mixtos/"]').first().click();
-  await expect(page.locator("#loader")).toHaveClass(/is-hidden/, { timeout: 20_000 });
-  expect(await page.evaluate(() => window.conTransicion)).toBe(true);
-  await page.goBack();
-  await expect(page.locator(".nav-card").first()).toBeVisible();
-  await expect.poll(() => page.evaluate(() => window.conTransicion)).toBe(true);
+  const salida = () => page.evaluate(() => sessionStorage.transicion);
+  for (const cartera of ["cartera-mixtos", "cartera-cpel", "cartera-anteproyectos"]) {
+    await page.goto("/");
+    await page.locator(`.nav-card[href*="${cartera}/"]`).first().click();
+    await page.waitForURL(`**/${cartera}/**`);
+    expect(await salida()).toBe("/ true");
+    await page.locator('.topbar a[href="../"], .topbar a[href*="index.html"], .topbar__back').first().click();
+    await page.waitForURL((u) => u.pathname === "/" || u.pathname === "/index.html");
+    expect(await salida()).toMatch(new RegExp(`^/${cartera}/.* true$`));
+  }
 });
 
 test("las carteras entran desde la derecha y el portal desde la izquierda", async ({ page }) => {
