@@ -166,6 +166,18 @@
     global.MapaPulso.poner(map, centro, color || layer.options.fillColor || layer.options.color);
   }
 
+  /**
+   * Durante un vuelo Leaflet solo estira el dibujo de los puntos y polígonos
+   * hasta el final (se ven enormes y borrosos). Aquí se vuelven a dibujar en
+   * cada cuadro. "_reset" es lo que Leaflet 1.9.4 (assets/vendor) hace al
+   * terminar un cambio de zoom.
+   */
+  function redibujar() {
+    const dibujos = new Set();
+    map.eachLayer((l) => l._renderer && dibujos.add(l._renderer));
+    dibujos.forEach((d) => d._reset && d._reset());
+  }
+
   function highlight(projectId) {
     const layer = markersById.get(projectId);
     if (!layer) return false;
@@ -184,12 +196,14 @@
     if (llegada) map.off("moveend", llegada);
     llegada = () => {
       llegada = null;
+      map.off("move", redibujar);
       // Si a medio vuelo se movió el mapa con el dedo, no se le regresa.
       if (map.hasLayer(layer) && map.getBounds().contains(centro)) layer.openPopup();
     };
     map.closePopup();
     if (layer.getLatLng) map.flyTo(centro, zoom, { duration: VUELO_S });
     else map.flyToBounds(layer.getBounds(), { padding: [40, 40], duration: VUELO_S });
+    map.on("move", redibujar);
     map.once("moveend", llegada); // después de flyTo: al empezar también termina el movimiento anterior
     pulsar(layer);
     return true;

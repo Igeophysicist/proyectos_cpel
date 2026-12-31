@@ -12,7 +12,15 @@ const espiarMapa = (page) =>
     window.L.Map.include({
       invalidateSize: ((antes) =>
         function (...a) {
-          if (!window.mapa) (window.mapa = this).on("zoom", () => window.zooms.push(this.getZoom()));
+          if (!window.mapa) (window.mapa = this).on("zoom", () => {
+              window.zooms.push(this.getZoom());
+              // Tras dibujar el cuadro: cuánto está estirado el dibujo de los puntos.
+              Promise.resolve().then(() =>
+                document.querySelectorAll("#map .leaflet-overlay-pane > *").forEach((d) => {
+                  window.estirado = Math.max(window.estirado || 1, new DOMMatrix(getComputedStyle(d).transform).a);
+                })
+              );
+            });
           return antes.apply(this, a);
         })(window.L.Map.prototype.invalidateSize),
     });
@@ -33,6 +41,7 @@ test("Mapa: vuela hasta el proyecto y abre su globo al llegar", async ({ page })
   const { zooms, final } = await page.evaluate(() => ({ zooms: window.zooms, final: window.mapa.getZoom() }));
   expect(final).toBeGreaterThanOrEqual(8);
   expect(zooms.filter((z) => !Number.isInteger(z)).length).toBeGreaterThan(3); // pasos intermedios
+  expect(await page.evaluate(() => window.estirado)).toBeLessThan(1.05); // los puntos no se agrandan
 });
 
 test("Mapa: con Reducir movimiento llega directo", async ({ page }) => {
