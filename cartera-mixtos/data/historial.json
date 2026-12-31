@@ -3213,7 +3213,7 @@
     {
       "semana": "2026-12-27",
       "fecha": "2026-12-31",
-      "excel": "2026-12-31T14:17:00.000Z",
+      "excel": "2026-12-31T14:27:00.000Z",
       "proyectos": {
         "pv-moquel-solar": {
           "parque": 87.5,
@@ -3409,8 +3409,8 @@
         },
         "central-fotovoltaica-quasara": {
           "parque": 74,
-          "lt": 41,
-          "global": 67.4,
+          "lt": 37.5,
+          "global": 66.7,
           "grupo": "C"
         },
         "sierra-madre-el-chorro-2da-ronda": {

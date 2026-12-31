@@ -1795,9 +1795,7 @@
         "PEMEX_C": {
           "inicio": "2026-10-01"
         },
-        "PEMEX_LT": {
-          "inicio": "2026-10-01"
-        },
+        "PEMEX_LT": {},
         "CONA_C": {
           "inicio": "2026-10-14"
         },
