@@ -12,7 +12,7 @@
           "inicio": "2026-10-02"
         },
         "A_ETJ_P": {
-          "previsto": "2026-12-16"
+          "inicio": "2026-12-16"
         },
         "A_ETJ_LT": {},
         "S_MISSE_C": {
@@ -202,7 +202,7 @@
         "INAH_C": {},
         "INAH_LT": {},
         "PEMEX_C": {
-          "obtencion": "2026-08-24"
+          "obtencion": "2026-12-28"
         },
         "PEMEX_LT": {},
         "CONA_C": {
@@ -231,8 +231,8 @@
         "DI_P": {},
         "DI_LT": {
           "corta": {
-            "texto": "LT (18.9 km): en proceso los derechos de vía (carretera federal Campeche-Hopelchén), con predios ubicados. El 08 de diciembre se liberó el 100 % del trazo y el 17 de diciembre se ingresará la autorización final de uso del derecho de vía. El 22 de diciembre habrá reunión con el ejido Castamay por el trazo subterráneo. Hay un cruce con el Tren Maya sin definir; CPTT apoyará.",
-            "base": "LT (18.9 km): está en proceso la obtención de los derechos de vía (carretera federal Campeche-Hopelchén). Se tienen ubicados los predios. El 12 de noviembre el socio solicitó la autorización del 13 % del trazo faltante y el 08 de diciembre recibieron la liberación del 100 % del trazo. El 17 de diciembre ingresarán la solicitud de autorización final para oficializar el uso del derecho de vía. El 22 de diciembre el socio realizará una reunión con la comunidad de Castamay (ejido) para poder realizar el trazo subterráneo. Hay un cruce (no está definido) con el Tren Maya; CPTT de CFE apoyará con este tema (está en proceso la adenda en el contrato)."
+            "texto": "LT (18.9 km): en proceso los derechos de vía (carretera federal Campeche-Hopelchén), con predios ubicados. El 08 de diciembre se liberó el 100 % del trazo y el 17 de diciembre se ingresó la solicitud de autorización final de uso del derecho de vía. El 22 de diciembre habrá reunión con el ejido Castamay por el trazo subterráneo. Hay un cruce con el Tren Maya sin definir; CPTT apoyará.",
+            "base": "LT (18.9 km): está en proceso la obtención de los derechos de vía (carretera federal Campeche-Hopelchén). Se tienen ubicados los predios. El 12 de noviembre el socio solicitó la autorización del 13 % del trazo faltante y el 08 de diciembre recibieron la liberación del 100 % del trazo. El 17 de diciembre ingresaron la solicitud de autorización final para oficializar el uso del derecho de vía. El 22 de diciembre el socio realizará una reunión con la comunidad de Castamay (ejido) para poder realizar el trazo subterráneo. Hay un cruce (no está definido) con el Tren Maya; CPTT de CFE apoyará con este tema (está en proceso la adenda en el contrato)."
           }
         },
         "A_MIA_P": {
@@ -300,10 +300,10 @@
         },
         "A_MIA_LT": {},
         "A_ETJ_P": {
-          "previsto": "2026-12-17"
+          "previsto": "ene-2027"
         },
         "A_ETJ_LT": {
-          "previsto": "2026-12-18"
+          "previsto": "ene-2027"
         },
         "S_MISSE_C": {
           "inicio": "2026-09-30"
@@ -341,8 +341,8 @@
       "tramites": {
         "DI_P": {
           "corta": {
-            "texto": "Existen áreas de reforestación, reubicación de flora y fauna, conservación y disposición de residuos vegetales. Se tienen los oficios de compatibilidad de la SMA de Coahuila con el POET, para entrega a SEMARNAT–DGIRA; de su respuesta depende iniciar gestiones con los dueños de los predios ya mapeados. La sociedad del proyecto está constituida; la cesión de permisos inicia cuando se autorice el acta de la SPV y Banca Mifel formalice el Contrato de Fideicomiso.",
-            "base": "El socio informa que existen áreas para el tema de reforestación, reubicación de flora, reubicación de fauna, programa de conservación y disposición de residuos vegetales, ¿cuál será el tratamiento sobre estas áreas? CFE-DIPI menciona que ya se tienen los oficios por parte de Secretaría de Medio Ambiente (SMA) del Estado de Coahuila, referente a la compatibilidad del Proyecto con el Programa de Ordenamiento Ecológico Territorial (POET). Se hará la entrega a la SEMARNAT – DGIRA. Una vez ingresado se buscará una mesa de trabajo a través de la SENER. Asimismo, se informa que se ha realizado el mapeo de los dueños de los predios, sin embargo, depende de la respuesta de DGIRA, para poder iniciar gestiones. El socio menciona que ¿cuál será el proceso de aportación de los derechos inmobiliarios y de permisos? El socio informa que está constituida la sociedad del proyecto, ya se tiene la razón social, una vez que se autorice el acta constitutiva de la SPV y se formalice el Contrato de Fideicomiso por parte de Banca Mifel se inicia la cesión de permisos. El PMO dará seguimiento con Mifel."
+            "texto": "Existen áreas de reforestación, reubicación de flora y fauna, conservación y disposición de residuos vegetales. Se tienen los oficios de compatibilidad de la SMA de Coahuila con el POET, para entrega a SEMARNAT–DGIRA; de su respuesta depende iniciar gestiones con los dueños de los predios ya mapeados. La sociedad del proyecto está constituida; la cesión de permisos inicia cuando se autorice el acta de la SPV y Banca Mifel formalice el Contrato de Fideicomiso. La COPAAC integra el expediente de uso de los inmuebles de CFE; el arrendamiento para reforestación (~1,400 ha) requiere un convenio modificatorio, pendiente.",
+            "base": "El socio informa que existen áreas para el tema de reforestación, reubicación de flora, reubicación de fauna, programa de conservación y disposición de residuos vegetales, ¿cuál será el tratamiento sobre estas áreas? CFE-DIPI menciona que ya se tienen los oficios por parte de Secretaría de Medio Ambiente (SMA) del Estado de Coahuila, referente a la compatibilidad del Proyecto con el Programa de Ordenamiento Ecológico Territorial (POET). Se hará la entrega a la SEMARNAT – DGIRA. Una vez ingresado se buscará una mesa de trabajo a través de la SENER. Asimismo, se informa que se ha realizado el mapeo de los dueños de los predios, sin embargo, depende de la respuesta de DGIRA, para poder iniciar gestiones. El socio menciona que ¿cuál será el proceso de aportación de los derechos inmobiliarios y de permisos? El socio informa que está constituida la sociedad del proyecto, ya se tiene la razón social, una vez que se autorice el acta constitutiva de la SPV y se formalice el Contrato de Fideicomiso por parte de Banca Mifel se inicia la cesión de permisos. El PMO dará seguimiento con Mifel. La COPAAC integra el expediente para el uso y aprovechamiento de los inmuebles de CFE y solicitó al socio una carta compromiso de no interferencia con las centrales. Se cuenta con aproximadamente 1,400 ha para reforestación y conservación; el arrendamiento de esos predios requiere un convenio modificatorio, que está pendiente."
           }
         },
         "DI_LT": {},
@@ -398,8 +398,8 @@
       "tramites": {
         "DI_P": {
           "corta": {
-            "texto": "Existen áreas de reforestación, reubicación de flora y fauna, conservación y disposición de residuos vegetales. Se tienen los oficios de compatibilidad de la SMA de Coahuila con el POET, para entrega a SEMARNAT–DGIRA; de su respuesta depende iniciar gestiones con los dueños de los predios ya mapeados. La sociedad del proyecto está constituida; la cesión de permisos inicia cuando se autorice el acta de la SPV y Banca Mifel formalice el Contrato de Fideicomiso.",
-            "base": "El socio informa que existen áreas para el tema de reforestación, reubicación de flora, reubicación de fauna, programa de conservación y disposición de residuos vegetales, ¿cuál será el tratamiento sobre estas áreas? CFE-DIPI menciona que ya se tienen los oficios por parte de Secretaría de Medio Ambiente (SMA) del Estado de Coahuila, referente a la compatibilidad del Proyecto con el Programa de Ordenamiento Ecológico Territorial (POET). Se hará la entrega a la SEMARNAT – DGIRA. Una vez ingresado se buscará una mesa de trabajo a través de la SENER. Asimismo, se informa que se ha realizado el mapeo de los dueños de los predios, sin embargo, depende de la respuesta de DGIRA, para poder iniciar gestiones. El socio menciona que ¿cuál será el proceso de aportación de los derechos inmobiliarios y de permisos? El socio informa que está constituida la sociedad del proyecto, ya se tiene la razón social, una vez que se autorice el acta constitutiva de la SPV y se formalice el Contrato de Fideicomiso por parte de Banca Mifel se inicia la cesión de permisos. El PMO dará seguimiento con Mifel."
+            "texto": "Existen áreas de reforestación, reubicación de flora y fauna, conservación y disposición de residuos vegetales. Se tienen los oficios de compatibilidad de la SMA de Coahuila con el POET, para entrega a SEMARNAT–DGIRA; de su respuesta depende iniciar gestiones con los dueños de los predios ya mapeados. La sociedad del proyecto está constituida; la cesión de permisos inicia cuando se autorice el acta de la SPV y Banca Mifel formalice el Contrato de Fideicomiso. La COPAAC integra el expediente de uso de los inmuebles de CFE; el arrendamiento para reforestación (~1,400 ha) requiere un convenio modificatorio, pendiente.",
+            "base": "El socio informa que existen áreas para el tema de reforestación, reubicación de flora, reubicación de fauna, programa de conservación y disposición de residuos vegetales, ¿cuál será el tratamiento sobre estas áreas? CFE-DIPI menciona que ya se tienen los oficios por parte de Secretaría de Medio Ambiente (SMA) del Estado de Coahuila, referente a la compatibilidad del Proyecto con el Programa de Ordenamiento Ecológico Territorial (POET). Se hará la entrega a la SEMARNAT – DGIRA. Una vez ingresado se buscará una mesa de trabajo a través de la SENER. Asimismo, se informa que se ha realizado el mapeo de los dueños de los predios, sin embargo, depende de la respuesta de DGIRA, para poder iniciar gestiones. El socio menciona que ¿cuál será el proceso de aportación de los derechos inmobiliarios y de permisos? El socio informa que está constituida la sociedad del proyecto, ya se tiene la razón social, una vez que se autorice el acta constitutiva de la SPV y se formalice el Contrato de Fideicomiso por parte de Banca Mifel se inicia la cesión de permisos. El PMO dará seguimiento con Mifel. La COPAAC integra el expediente para el uso y aprovechamiento de los inmuebles de CFE y solicitó al socio una carta compromiso de no interferencia con las centrales. Se cuenta con aproximadamente 1,400 ha para reforestación y conservación; el arrendamiento de esos predios requiere un convenio modificatorio, que está pendiente."
           }
         },
         "DI_LT": {},
@@ -451,8 +451,8 @@
       "tramites": {
         "DI_P": {
           "corta": {
-            "texto": "Existen áreas de reforestación, reubicación de flora y fauna, conservación y disposición de residuos vegetales. Se tienen los oficios de compatibilidad de la SMA de Coahuila con el POET, para entrega a SEMARNAT–DGIRA; de su respuesta depende iniciar gestiones con los dueños de los predios ya mapeados. La sociedad del proyecto está constituida; la cesión de permisos inicia cuando se autorice el acta de la SPV y Banca Mifel formalice el Contrato de Fideicomiso.",
-            "base": "El socio informa que existen áreas para el tema de reforestación, reubicación de flora, reubicación de fauna, programa de conservación y disposición de residuos vegetales, ¿cuál será el tratamiento sobre estas áreas? CFE-DIPI menciona que ya se tienen los oficios por parte de Secretaría de Medio Ambiente (SMA) del Estado de Coahuila, referente a la compatibilidad del Proyecto con el Programa de Ordenamiento Ecológico Territorial (POET). Se hará la entrega a la SEMARNAT – DGIRA. Una vez ingresado se buscará una mesa de trabajo a través de la SENER. Asimismo, se informa que se ha realizado el mapeo de los dueños de los predios, sin embargo, depende de la respuesta de DGIRA, para poder iniciar gestiones. El socio menciona que ¿cuál será el proceso de aportación de los derechos inmobiliarios y de permisos? El socio informa que está constituida la sociedad del proyecto, ya se tiene la razón social, una vez que se autorice el acta constitutiva de la SPV y se formalice el Contrato de Fideicomiso por parte de Banca Mifel se inicia la cesión de permisos. El PMO dará seguimiento con Mifel."
+            "texto": "Existen áreas de reforestación, reubicación de flora y fauna, conservación y disposición de residuos vegetales. Se tienen los oficios de compatibilidad de la SMA de Coahuila con el POET, para entrega a SEMARNAT–DGIRA; de su respuesta depende iniciar gestiones con los dueños de los predios ya mapeados. La sociedad del proyecto está constituida; la cesión de permisos inicia cuando se autorice el acta de la SPV y Banca Mifel formalice el Contrato de Fideicomiso. La COPAAC integra el expediente de uso de los inmuebles de CFE; el arrendamiento para reforestación (~1,400 ha) requiere un convenio modificatorio, pendiente.",
+            "base": "El socio informa que existen áreas para el tema de reforestación, reubicación de flora, reubicación de fauna, programa de conservación y disposición de residuos vegetales, ¿cuál será el tratamiento sobre estas áreas? CFE-DIPI menciona que ya se tienen los oficios por parte de Secretaría de Medio Ambiente (SMA) del Estado de Coahuila, referente a la compatibilidad del Proyecto con el Programa de Ordenamiento Ecológico Territorial (POET). Se hará la entrega a la SEMARNAT – DGIRA. Una vez ingresado se buscará una mesa de trabajo a través de la SENER. Asimismo, se informa que se ha realizado el mapeo de los dueños de los predios, sin embargo, depende de la respuesta de DGIRA, para poder iniciar gestiones. El socio menciona que ¿cuál será el proceso de aportación de los derechos inmobiliarios y de permisos? El socio informa que está constituida la sociedad del proyecto, ya se tiene la razón social, una vez que se autorice el acta constitutiva de la SPV y se formalice el Contrato de Fideicomiso por parte de Banca Mifel se inicia la cesión de permisos. El PMO dará seguimiento con Mifel. La COPAAC integra el expediente para el uso y aprovechamiento de los inmuebles de CFE y solicitó al socio una carta compromiso de no interferencia con las centrales. Se cuenta con aproximadamente 1,400 ha para reforestación y conservación; el arrendamiento de esos predios requiere un convenio modificatorio, que está pendiente."
           }
         },
         "DI_LT": {},
@@ -704,10 +704,10 @@
           "obtencion": "2024-10-30"
         },
         "AFAC_C": {
-          "inicio": "2026-12-15"
+          "previsto": "2027-01-06"
         },
         "AFAC_LT": {
-          "inicio": "2026-12-15"
+          "previsto": "2027-01-06"
         }
       },
       "plazas": "200",
@@ -802,10 +802,10 @@
           "previsto": "2027-02-12"
         },
         "PEMEX_C": {
-          "previsto": "2026-12-18"
+          "previsto": "ene-2027"
         },
         "PEMEX_LT": {
-          "previsto": "2026-12-18"
+          "previsto": "ene-2027"
         },
         "CONA_C": {
           "previsto": "ene-2027"
@@ -958,7 +958,7 @@
           "obtencion": "2026-08-20"
         },
         "A_ETJ_LT": {
-          "previsto": "dic-2026"
+          "previsto": "ene-2027"
         },
         "S_MISSE_C": {
           "obtencion": "2026-11-20"
@@ -1013,10 +1013,10 @@
           "inicio": "2026-12-09"
         },
         "A_ETJ_P": {
-          "previsto": "2026-12-18"
+          "previsto": "2027-01-07"
         },
         "A_ETJ_LT": {
-          "previsto": "2026-12-18"
+          "previsto": "2027-01-07"
         },
         "S_MISSE_C": {
           "inicio": "2026-11-06"
@@ -1073,10 +1073,10 @@
           "inicio": "2026-12-09"
         },
         "A_ETJ_P": {
-          "previsto": "2026-12-18"
+          "previsto": "2027-01-07"
         },
         "A_ETJ_LT": {
-          "previsto": "2026-12-18"
+          "previsto": "2027-01-07"
         },
         "S_MISSE_C": {
           "inicio": "2026-11-06"
@@ -1131,10 +1131,10 @@
           "inicio": "2026-12-03"
         },
         "A_ETJ_P": {
-          "previsto": "2026-12-18"
+          "previsto": "ene-2027"
         },
         "A_ETJ_LT": {
-          "previsto": "2026-12-18"
+          "previsto": "ene-2027"
         },
         "S_MISSE_C": {
           "inicio": "2026-11-06"
@@ -1148,12 +1148,14 @@
         "INAH_C": {
           "inicio": "2026-10-30"
         },
-        "INAH_LT": {},
+        "INAH_LT": {
+          "previsto": "ene-2027"
+        },
         "PEMEX_C": {
           "inicio": "2026-11-04"
         },
         "PEMEX_LT": {
-          "previsto": "2026-12-18"
+          "previsto": "ene-2027"
         },
         "CONA_C": {
           "inicio": "2026-12-11"
@@ -1261,10 +1263,12 @@
           "obtencion": "2026-08-26"
         },
         "CONA_C": {
-          "inicio": "2026-10-22"
+          "inicio": "2026-10-22",
+          "obtencion": "2026-12-21"
         },
         "CONA_LT": {
-          "inicio": "2026-10-22"
+          "inicio": "2026-10-22",
+          "obtencion": "2026-12-21"
         },
         "AFAC_C": {
           "inicio": "2026-07-29"
@@ -1369,10 +1373,10 @@
           "obtencion": "2026-12-09"
         },
         "CONA_C": {
-          "previsto": "2026-12-15"
+          "previsto": "ene-2027"
         },
         "CONA_LT": {
-          "previsto": "2026-12-15"
+          "previsto": "ene-2027"
         },
         "AFAC_C": {},
         "AFAC_LT": {}
@@ -1650,10 +1654,12 @@
           "obtencion": "2026-08-06"
         },
         "CONA_C": {
-          "inicio": "2026-11-18"
+          "inicio": "2026-11-18",
+          "obtencion": "2026-12-21"
         },
         "CONA_LT": {
-          "inicio": "2026-11-18"
+          "inicio": "2026-11-18",
+          "obtencion": "2026-12-21"
         },
         "AFAC_C": {
           "obtencion": "2026-10-09"
@@ -2004,7 +2010,7 @@
         },
         "A_MIA_LT": {},
         "A_ETJ_P": {
-          "previsto": "dic-2026"
+          "previsto": "ene-2027"
         },
         "A_ETJ_LT": {},
         "S_MISSE_C": {
@@ -2021,7 +2027,7 @@
         },
         "PEMEX_LT": {},
         "CONA_C": {
-          "previsto": "2026-12-15"
+          "previsto": "ene-2027"
         },
         "CONA_LT": {},
         "AFAC_C": {
@@ -2048,7 +2054,7 @@
         },
         "A_MIA_LT": {},
         "A_ETJ_P": {
-          "previsto": "2026-12-15"
+          "previsto": "ene-2027"
         },
         "A_ETJ_LT": {},
         "S_MISSE_C": {
@@ -2094,10 +2100,10 @@
           "inicio": "2026-11-25"
         },
         "A_ETJ_P": {
-          "previsto": "ene-2027"
+          "previsto": "2027-01-07"
         },
         "A_ETJ_LT": {
-          "previsto": "ene-2027"
+          "previsto": "2027-01-07"
         },
         "S_MISSE_C": {
           "obtencion": "2026-12-16"
@@ -2119,10 +2125,12 @@
           "obtencion": "2026-10-14"
         },
         "CONA_C": {
-          "inicio": "2026-11-04"
+          "inicio": "2026-11-04",
+          "obtencion": "2026-12-21"
         },
         "CONA_LT": {
-          "inicio": "2026-11-04"
+          "inicio": "2026-11-04",
+          "obtencion": "2026-12-21"
         },
         "AFAC_C": {
           "obtencion": "2026-12-04"

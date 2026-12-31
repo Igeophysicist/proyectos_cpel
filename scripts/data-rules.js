@@ -44,8 +44,12 @@ function checkPercent(value, where, errors) {
   else if (n < 0 || n > 100) errors.push(`${where}: ${value} está fuera del rango 0–100.`);
 }
 
+// Fecha estimada sin día: "enero de 2027 (POR CONFIRMAR)". Solo con esa marca.
+const MES_POR_CONFIRMAR =
+  /^(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre) de \d{4} \(por confirmar\)$/i;
+
 function checkDate(value, where, errors) {
-  if (isEmpty(value) || isPlaceholder(value)) return;
+  if (isEmpty(value) || isPlaceholder(value) || MES_POR_CONFIRMAR.test(String(value).trim())) return;
   if (!parseDate(String(value))) {
     errors.push(`${where}: "${value}" no es una fecha válida (usa dd/mm/aaaa o "31 de diciembre de 2028").`);
   }
