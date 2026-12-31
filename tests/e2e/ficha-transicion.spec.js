@@ -16,11 +16,15 @@ const contarCopias = (page) =>
     ).observe(document.body, { childList: true });
   });
 const copias = (page) => page.evaluate(() => window.copias);
+/** Acomoda la tarjeta en la pantalla: el regreso solo se anima si se ve. */
+const acomodar = (boton, block) =>
+  boton.evaluate((b, donde) => b.closest(".pcard").scrollIntoView({ block: donde, behavior: "instant" }), block);
 
 test("la ficha sale de su tarjeta, regresa a ella y no deja restos", async ({ page }) => {
   await abrirMixtos(page);
   await contarCopias(page);
   const boton = page.locator("#project-list .pcard__open").nth(1);
+  await acomodar(boton, "center"); // al hacer clic, Playwright la dejaba a veces casi fuera
   await boton.click();
   await expect(page.locator("#detail")).toHaveClass(/is-open/);
   expect(await copias(page)).toBe(1);
@@ -34,6 +38,22 @@ test("la ficha sale de su tarjeta, regresa a ella y no deja restos", async ({ pa
   await expect(page.locator("#detail")).toBeHidden();
   await expect(copia(page)).toHaveCount(0);
   await expect(page.locator("#project-list .pcard").nth(1)).toHaveCSS("opacity", "1");
+});
+
+test("si su tarjeta casi no se ve, la ficha se cierra sin regresar a ella", async ({ page }) => {
+  await abrirMixtos(page);
+  await contarCopias(page);
+  // Apenas asoma por abajo. Se abre desde la página: el clic de Playwright la movería.
+  await page.locator("#project-list .pcard__open").nth(9).evaluate((b) => {
+    const arriba = b.closest(".pcard").getBoundingClientRect().top;
+    window.scrollBy({ top: arriba - window.innerHeight + 30, behavior: "instant" });
+    b.click();
+  });
+  await expect(page.locator("#detail")).toHaveClass(/is-open/);
+  await expect(copia(page)).toHaveCount(0);
+  await page.locator("#detail [data-close-detail]").click();
+  await expect(page.locator("#detail")).toBeHidden();
+  expect(await copias(page)).toBe(1); // solo la de abrir
 });
 
 test("abrir otra tarjeta mientras la ficha regresa muestra la segunda", async ({ page }) => {
