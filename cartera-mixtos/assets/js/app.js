@@ -37,6 +37,7 @@
     rankingHint: document.getElementById("ranking-hint"),
     dataDate: document.getElementById("data-date"),
     sortSelect: document.getElementById("sort-select"),
+    lista: document.getElementById("project-list"),
   };
 
   // Espera tras la última tecla antes de volver a filtrar y redibujar
@@ -57,6 +58,7 @@
     window.AppCharts.renderTramitesChart("chart-tramites", cuentan);
     window.AppCharts.renderEvolucionCharts("chart-evol-avance", "chart-evol-grupos", cuentan);
     els.rankingHint.textContent = `${prioritarios} proyecto${prioritarios === 1 ? "" : "s"}`;
+    const moverLista = window.TransicionLista.preparar(els.lista);
     window.AppUI.renderProjectList("project-list", "list-count", window.AppOrden.ordenar(filtered, orden), (id, tarjeta) => openDetail(id, tarjeta));
     window.AppMap.renderProjects(filtered);
 
@@ -71,6 +73,7 @@
     els.filterCount.textContent = count;
     els.filterCount.style.display = count ? "inline-flex" : "none";
     syncUrl();
+    moverLista(); // al final, con la página ya acomodada
   }
 
   /** Deja en la dirección la vista actual (ver url-state.js). */
@@ -186,7 +189,9 @@
 
   function openFilters() {
     renderFilters();
-    window.Dialog.open(els.filters);
+    // En celular y tablet la ventana tapa la lista: se mueve al cerrarla.
+    if (window.matchMedia("(max-width: 899px)").matches) window.TransicionLista.pausar(els.lista);
+    window.Dialog.open(els.filters, { onClose: () => window.TransicionLista.reanudar(els.lista) });
   }
 
   function closeFilters() {

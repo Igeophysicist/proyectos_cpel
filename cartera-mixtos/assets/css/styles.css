@@ -305,6 +305,15 @@ a{color:inherit;}
   transition:transform .15s ease, box-shadow .15s ease;
 }
 .pcard:hover{transform:translateY(-2px); box-shadow:var(--shadow-float);}
+/* Al filtrar u ordenar, las tarjetas se deslizan (transicion-lista.js) en vez
+   de repetir su entrada: con el retraso negativo nacen con la entrada hecha. */
+.is-reacomodo .pcard{animation-delay:-1s, 0s;}
+.is-reacomodo .pbar__fill{animation:none;}
+.pcard.pcard--sale{
+  position:fixed; z-index:1; margin:0; box-sizing:border-box; overflow:hidden;
+  opacity:1; animation:none; pointer-events:none;
+}
+.pcard--sale *, .pcard--sale::before{animation:none !important;}
 /* Prioritario: fondo verde azulado muy claro, franja a la izquierda y distintivo. */
 /* Colores por tipo de destacado (columna PRIORI, ver prioridad.js):
    Prioritario en verde azulado, CIM pendiente en violeta y 2da ronda en azul; Trámites finalizados en dorado, más amarillo que el del Grupo B (.pcard--fin). */
@@ -337,8 +346,8 @@ a{color:inherit;}
   background-size:250% 100%; background-position:150% 0;
   animation:prio-destello 5s ease-in-out infinite;
 }
-.pcard--prio:nth-child(3n+2){animation-delay:0s, 1.6s;} .pcard--prio:nth-child(3n+2)::before{animation-delay:1.6s;}
-.pcard--prio:nth-child(3n){animation-delay:0s, 3.2s;} .pcard--prio:nth-child(3n)::before{animation-delay:3.2s;}
+.pcard--prio:nth-child(3n+2){animation-delay:0s, 1.6s;} .is-reacomodo .pcard--prio:nth-child(3n+2){animation-delay:-1s, 1.6s;} .pcard--prio:nth-child(3n+2)::before{animation-delay:1.6s;}
+.pcard--prio:nth-child(3n){animation-delay:0s, 3.2s;} .is-reacomodo .pcard--prio:nth-child(3n){animation-delay:-1s, 3.2s;} .pcard--prio:nth-child(3n)::before{animation-delay:3.2s;}
 @keyframes prio-destello{
   0%{background-position:150% 0;}
   28%, 100%{background-position:-50% 0;}
