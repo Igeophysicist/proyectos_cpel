@@ -518,6 +518,15 @@ a{color:inherit;}
 .detail{position:fixed; inset:0; z-index:2000; display:none;}
 .detail.is-open{display:block;}
 .detail__scrim{position:absolute; inset:0; background:rgba(17,24,22,.5);}
+/* La ficha crece desde su tarjeta y regresa a ella (transicion-ficha.js). */
+.detail.is-volviendo{display:block; pointer-events:none;}
+.detail--desde-tarjeta .detail__panel{animation:none !important;}
+/* Las barras de avance ya crecieron: no vuelven a empezar de cero. */
+.pcard--copia *, .detail.is-volviendo .detail__panel *{animation:none !important;}
+.pcard.pcard--copia{
+  position:fixed; z-index:2001; margin:0; box-sizing:border-box; overflow:hidden;
+  opacity:1; animation:none; transform-origin:0 0; pointer-events:none;
+}
 .detail__panel{
   position:absolute; left:0; right:0; bottom:0; max-height:92vh;
   background:var(--surface); border-radius:18px 18px 0 0; box-shadow:var(--shadow-float);

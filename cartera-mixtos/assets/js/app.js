@@ -57,7 +57,7 @@
     window.AppCharts.renderTramitesChart("chart-tramites", cuentan);
     window.AppCharts.renderEvolucionCharts("chart-evol-avance", "chart-evol-grupos", cuentan);
     els.rankingHint.textContent = `${prioritarios} proyecto${prioritarios === 1 ? "" : "s"}`;
-    window.AppUI.renderProjectList("project-list", "list-count", window.AppOrden.ordenar(filtered, orden), openDetail);
+    window.AppUI.renderProjectList("project-list", "list-count", window.AppOrden.ordenar(filtered, orden), (id, tarjeta) => openDetail(id, tarjeta));
     window.AppMap.renderProjects(filtered);
 
     const geoCount = filtered.filter((p) => p.geo).length;
@@ -112,17 +112,26 @@
     if (project) openDetail(project.id);
   }
 
-  function openDetail(projectId) {
+  /** Tarjeta del proyecto en el listado (null si el filtro la quitó). */
+  const tarjetaDe = (id) =>
+    Array.from(document.querySelectorAll("#project-list .pcard__open")).find((b) => b.dataset.id === String(id))?.closest(".pcard") || null;
+
+  /** "tarjeta": la del listado que se tocó; sin ella la ficha entra como panel. */
+  function openDetail(projectId, tarjeta) {
     const project = projectsById.get(projectId);
     if (!project) return;
+    let volverA = tarjeta ? () => tarjetaDe(projectId) : () => null;
+    window.TransicionFicha.cancelar(els.detail);
     window.AppUI.renderDetail("detail-body", project);
     openProjectSlug = slugify(project.nombre);
     window.Dialog.open(els.detail, {
       onClose: () => {
         openProjectSlug = null;
         syncUrl();
+        window.TransicionFicha.cerrar(els.detail, volverA());
       },
     });
+    window.TransicionFicha.abrir(els.detail, tarjeta);
     syncUrl();
 
     const evoBtn = els.detailBody.querySelector("[data-open-evolucion]");
@@ -135,6 +144,7 @@
     const mapBtn = els.detailBody.querySelector("[data-view-on-map]");
     if (mapBtn) {
       mapBtn.addEventListener("click", () => {
+        volverA = () => null; // se va al mapa, no de vuelta al listado
         closeDetail();
         switchTab("mapa");
         setTimeout(() => window.AppMap.highlight(projectId), 250);

@@ -38,6 +38,7 @@ cartera-mixtos/
 │       ├── kpis.js            totales del Resumen (solo proyectos con CIM firmado)
 │       ├── powerpoint.js      ficha de un proyecto en PowerPoint (.pptx)
 │       ├── ui.js              KPIs, tarjetas, panel de detalle
+│       ├── transicion-ficha.js  La ficha crece desde su tarjeta
 │       ├── orden.js           "Ordenar por" del listado
 │       ├── url-state.js       vista actual <-> dirección (enlaces directos)
 │       └── app.js             orquestador (conecta todo)
