@@ -69,7 +69,10 @@
       $("vistaSub").textContent = [`${n} proyecto${n === 1 ? "" : "s"}`, fecha].filter(Boolean).join(" · ");
       tarjetas();
       // Resumen de la cartera (resumen.js), debajo de las tarjetas.
-      if (resumen && $("vistaResumen")) $("vistaResumen").innerHTML = resumen();
+      if (resumen && $("vistaResumen")) {
+        $("vistaResumen").innerHTML = resumen();
+        global.CarteraResumen.animar($("vistaResumen"));
+      }
       // El mapa necesita el contenedor ya visible para medirse.
       requestAnimationFrame(mapa);
       $("backLink").href = "../index.html";

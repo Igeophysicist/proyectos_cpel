@@ -730,6 +730,25 @@ body.modo-pdf .tl__punto::after{ display: none; }
   .hito3--actual::before{ display: none; }
 }
 
+/* ---------- Animaciones del Resumen de la cartera (resumen.js, animar) ----------
+   Cada pieza espera oculta y entra al verse (.is-visto). "to" no se escribe:
+   terminan en el valor que ya trae cada anillo o barra. */
+.rs-anima :is(.rs-kpi, .rs-circulo, .rs-dona, .rs-niveles__lista > li, .rs-tl__fila){ opacity: 0; }
+.rs-anima .is-visto:is(.rs-kpi, .rs-circulo, .rs-dona, .rs-niveles__lista > li, .rs-tl__fila){ animation: card-in .4s ease-out var(--rs-espera, 0ms) forwards; }
+/* Anillos: el arco se llena desde arriba */
+@keyframes rs-arco{ from{ stroke-dasharray: 0 400; } }
+.rs-anima .is-visto .rs-anillo__arco{ animation: rs-arco 1s cubic-bezier(.3,0,.2,1) calc(var(--rs-espera, 0ms) + .1s) backwards; }
+/* Rueda de niveles: un segmento tras otro; su sombreado entra al final */
+@keyframes rs-aparece{ from{ opacity: 0; } }
+.rs-anima .is-visto .rs-dona__seg{ animation: rs-arco .5s ease-out backwards; }
+.rs-anima .is-visto .rs-dona__seg:nth-child(2){ animation-delay: .15s; } .rs-anima .is-visto .rs-dona__seg:nth-child(3){ animation-delay: .3s; }
+.rs-anima .is-visto .rs-dona__seg:nth-child(4){ animation-delay: .45s; } .rs-anima .is-visto .rs-dona__seg:nth-child(5){ animation-delay: .6s; }
+.rs-anima .rs-dona.is-visto::before{ animation: rs-aparece .4s ease-out .8s backwards; }
+/* Línea de tiempo: los tramos crecen de izquierda a derecha; luego marcas y "hoy" */
+@keyframes rs-tramo{ from{ transform: scaleX(0); } }
+.rs-anima .is-visto .rs-tl__tramo{ transform-origin: left center; animation: rs-tramo .7s cubic-bezier(.3,0,.2,1) calc(var(--rs-espera, 0ms) + .1s) backwards; }
+.rs-anima .is-visto :is(.rs-tl__marca, .rs-tl__hoy){ animation: rs-aparece .3s ease-out calc(var(--rs-espera, 0ms) + .7s) backwards; }
+
 /* ---------- Estilo "relieve" (variables --relieve-* de base.css) ----------
    El mismo de Mixtos y del portal; lo toman Cartera CPEL y Anteproyectos.
    En el PDF se apaga: ahí las tarjetas van planas. */
