@@ -289,7 +289,7 @@
     // .pcard__open::after en styles.css), así que se puede tocar en
     // cualquier parte. "Evolución" y "Trámites" están dentro de la ficha.
     container.querySelectorAll(".pcard__open").forEach((btn) => {
-      btn.addEventListener("click", () => onSelect(btn.getAttribute("data-id")));
+      btn.addEventListener("click", () => onSelect(btn.getAttribute("data-id"), btn.closest(".pcard")));
     });
   }
 
