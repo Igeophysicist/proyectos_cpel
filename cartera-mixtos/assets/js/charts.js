@@ -107,7 +107,7 @@
   const MARGEN_RUEDA = { top: 6, left: 9, right: 9, bottom: 14 }; // para que la sombra no se corte
 
   /** Disco blanco elevado al centro de la rueda, con el total. */
-  const centro = (total, unidad) => ({
+  const centro = (total, unidad, dec = 0) => ({
     id: "centro",
     beforeDraw(chart) {
       const arco = chart.getDatasetMeta(0).data[0];
@@ -131,8 +131,9 @@
       c.save();
       c.textAlign = "center";
       c.fillStyle = "#1d2a27";
-      c.font = `800 15px ${FUENTE}`;
-      c.fillText(Math.round(total).toLocaleString("es-MX"), x, y + 3);
+      const texto = total.toLocaleString("es-MX", { maximumFractionDigits: dec });
+      c.font = `800 ${texto.length > 6 ? 13 : 15}px ${FUENTE}`;
+      c.fillText(texto, x, y + 3);
       c.fillStyle = "#5f6966";
       c.font = `600 10.5px ${FUENTE}`;
       c.fillText(unidad, x, y + 17);
@@ -281,10 +282,11 @@
   // ------------------------------------------------ MW y CAPEX (ruedas)
   // Qué suma cada par de ruedas: MW, o CAPEX en millones de dólares.
   const MEDIDAS = {
-    mw: { titulo: "Capacidad (MW)", unidad: "MW", valor: (p) => p.capacidadNum },
-    capex: { titulo: "CAPEX (millones de dólares)", unidad: "M USD", valor: (p) => (p.capexNum === null ? NaN : p.capexNum / 1e6) },
+    mw: { titulo: "Capacidad (MW)", unidad: "MW", dec: 1, valor: (p) => p.capacidadNum },
+    capex: { titulo: "CAPEX (millones de dólares)", unidad: "M USD", dec: 0, valor: (p) => (p.capexNum === null ? NaN : p.capexNum / 1e6) },
   };
-  const conUnidad = (n, medida) => `${Math.round(n).toLocaleString("es-MX")} ${medida.unidad}`;
+  const cifra = (n, medida) => n.toLocaleString("es-MX", { maximumFractionDigits: medida.dec });
+  const conUnidad = (n, medida) => `${cifra(n, medida)} ${medida.unidad}`;
   const COLORES_TEC = ["#2e534f", "#b6893a", "#6f9fd8", "#9b6bb5", "#d96b6b", "#7fae4f"];
 
   /** Rueda de MW o CAPEX: valor dentro, total al centro y porcentaje en la leyenda ("■ A · 31%"). */
@@ -309,13 +311,19 @@
           tooltip: { callbacks: { label: (item) => `${conUnidad(item.raw, medida)} · ${proyectos(partes[item.dataIndex].n)}` } },
           datalabels: {
             color: "#ffffff",
-            font: { weight: "700", size: 10.5 },
+            // Letra más chica si la cifra (con decimal) no cabe en lo grueso del anillo.
+            font: (c) => {
+              const a = c.chart.chartArea;
+              const anillo = a ? (Math.min(a.right - a.left, a.bottom - a.top) / 2) * 0.52 : 40;
+              const largo = Math.max(...partes.map((x) => cifra(x.valor, medida).length));
+              return { weight: "700", size: Math.max(8.5, Math.min(10.5, (anillo - 1) / (largo * 0.53))) };
+            },
             // Valor dentro del segmento (si cabe); el porcentaje va en la leyenda.
-            formatter: (v) => (total && v / total >= 0.07 ? Math.round(v).toLocaleString("es-MX") : ""),
+            formatter: (v) => (total && v / total >= 0.07 ? cifra(v, medida) : ""),
           },
         },
       },
-      plugins: [sombra(0.38, 12, 5), centro(total, medida.unidad)],
+      plugins: [sombra(0.38, 12, 5), centro(total, medida.unidad, medida.dec)],
     });
     const wrap = ctx.parentElement;
     let el = wrap.nextElementSibling;

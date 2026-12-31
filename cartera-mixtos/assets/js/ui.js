@@ -7,6 +7,7 @@
   const GRUPO_INFO = global.AppData.GRUPO_INFO;
   const { esc, formatPct, formatPts, textoHtml, slugify } = global.TextUtils;
   const fmtInt = new Intl.NumberFormat("es-MX", { maximumFractionDigits: 0 });
+  const fmtMw = new Intl.NumberFormat("es-MX", { maximumFractionDigits: 1 }); // "6,202.2"; sin ".0" si es entero
   // CAPEX en millones de dólares, con comas en los miles: "8,112.9 M"
   // (la moneda va en el título de la tarjeta).
   const fmtMillones = new Intl.NumberFormat("es-MX", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -27,7 +28,7 @@
       { label: "Proyectos", value: fmtInt.format(total), meta: `${geolocalizados} de ${total} en mapa${firmados}`, cls: "" },
       {
         label: "Capacidad total",
-        value: capacidadTotal ? `${fmtInt.format(capacidadTotal)} MW` : "—",
+        value: capacidadTotal ? `${fmtMw.format(capacidadTotal)} MW` : "—",
         meta: "Suma reportada" + firmados,
         cls: "accent",
       },

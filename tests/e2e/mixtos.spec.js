@@ -140,7 +140,7 @@ test("Resumen: capacidad, CAPEX y avance promedio no cuentan los proyectos de CI
   await page.goto("/cartera-mixtos/");
   await cargado(page);
   const kpi = (etiqueta) => page.locator(".kpi", { hasText: etiqueta }).locator(".kpi__value");
-  await expect(kpi("Capacidad total")).toHaveText(`${new Intl.NumberFormat("es-MX", { maximumFractionDigits: 0 }).format(capacidad)} MW`);
+  await expect(kpi("Capacidad total")).toHaveText(`${new Intl.NumberFormat("es-MX", { maximumFractionDigits: 1 }).format(capacidad)} MW`);
   await expect(kpi("Avance global promedio")).toHaveText(`${promedio.toFixed(2)}%`);
   const capex = cuentan.reduce((s, r) => s + (parseNumber(r.CAPEX) || 0), 0);
   const capexKpi = page.locator(".kpi", { hasText: "CAPEX total (USD)" });
@@ -457,7 +457,7 @@ test("Resumen: MW por grupo y por tecnología, estatus de trámites y evolución
   for (const id of ["chart-mw-grupo", "chart-mw-tecnologia", "chart-capex-grupo", "chart-capex-tecnologia", "chart-tramites", "chart-evol-avance", "chart-evol-grupos"]) {
     await expect(page.locator(`#${id}`)).toHaveAttribute("aria-label", /\S/);
   }
-  await expect(page.locator("#chart-mw-grupo")).toHaveAttribute("aria-label", /Grupo A, [\d,]+ MW/);
+  await expect(page.locator("#chart-mw-grupo")).toHaveAttribute("aria-label", /Grupo A, [\d,.]+ MW/);
   // CAPEX: mismo total que el indicador; avisa lo que falta o está en otra fase.
   const capex = mixtos.filter((r) => !/2\s*DA\.?\s+RONDA/i.test(r.nombre) && r.PRIORI !== "CIMP").map((r) => String(r.CAPEX || ""));
   const totalCapex = capex.reduce((s, c) => s + (parseFloat(c.replace(/[$,]/g, "")) || 0), 0) / 1e6;
@@ -470,6 +470,9 @@ test("Resumen: MW por grupo y por tecnología, estatus de trámites y evolución
   expect(titulos.indexOf("Ranking de proyectos prioritarios")).toBe(titulos.indexOf("Evolución semanal") + 1);
   const fuera = (r) => /\(\s*2\s*DA\.?\s+RONDA\s*\)/i.test(r.nombre) || r.PRIORI === "CIMP"; // no cuentan
   await expect(page.locator("#chart-mw-total")).toContainText(`en ${mixtos.filter((r) => !fuera(r)).length} proyectos`);
+  const { parseNumber } = require("../../assets/js/shared/text-utils.js");
+  const mw = mixtos.filter((r) => !fuera(r)).reduce((t, r) => t + (parseNumber(r.Capacidad) || 0), 0);
+  await expect(page.locator("#chart-mw-total")).toContainText(`${mw.toLocaleString("es-MX", { maximumFractionDigits: 1 })} MW en`);
   // Con un filtro de grupo, se redibujan con menos proyectos.
   await page.goto("/cartera-mixtos/?tab=resumen&grupo=A");
   await cargado(page);
