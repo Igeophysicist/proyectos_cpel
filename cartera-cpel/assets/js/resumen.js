@@ -306,9 +306,10 @@
           .filter((e) => e.isIntersecting)
           .forEach((e, k) => {
             obs.unobserve(e.target);
-            e.target.style.setProperty("--rs-espera", `${Math.min(k, 8) * 70}ms`); // las que se ven juntas entran una tras otra
+            const espera = Math.min(k, 8) * 70; // las que se ven juntas entran una tras otra
+            e.target.style.setProperty("--rs-espera", `${espera}ms`);
             e.target.classList.add("is-visto");
-            if (global.Contador) global.Contador.animar(e.target.querySelectorAll(".rs-kpi__valor, .rs-anillo__centro b"));
+            if (global.Contador) global.Contador.animar(e.target.querySelectorAll(".rs-kpi__valor, .rs-anillo__centro b"), { ms: 1000 + espera }); // la cifra llega junto con su anillo
           });
       },
       { threshold: 0.2 }
