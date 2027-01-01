@@ -3,6 +3,9 @@
 const { defineConfig, devices } = require("@playwright/test");
 const { SESION } = require("./tests/e2e/ayuda.js");
 
+// Deja que las pruebas intercepten lo que pide sw.js (las imágenes de los mapas).
+process.env.PW_EXPERIMENTAL_SERVICE_WORKER_NETWORK_EVENTS = "1";
+
 const PORT = process.env.PORT || "8788";
 
 module.exports = defineConfig({

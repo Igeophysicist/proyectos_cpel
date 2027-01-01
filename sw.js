@@ -17,8 +17,11 @@
  *   - Datos (todo lo que esté en una carpeta /data/: Excel, KML, JSON)
  *     y la presentación de Mixtos (PDF y PowerPoint, que pesan mucho):
  *     NUNCA se guardan; siempre van directo a la red.
- *   - Imágenes de los mapas (Esri, OpenStreetMap) y pantalla de
- *     contraseña (/__login, /__logout): no se tocan.
+ *   - Imágenes de los mapas (Esri, OpenStreetMap): CACHÉ PRIMERO, solo
+ *     las zonas que ya se vieron. Duran 30 días y se guardan hasta 1500
+ *     (unos 30 MB); al pasarse se borran las más antiguas. No se descargan
+ *     zonas por adelantado: los dos servicios lo prohíben.
+ *   - Pantalla de contraseña (/__login, /__logout): no se toca.
  *   - Respuestas de error, de "sin sesión" (401) o redirecciones nunca
  *     se guardan, así que el caché no puede saltarse la contraseña.
  *
@@ -29,6 +32,11 @@
 const VERSION = "cpel-v3"; // v3: librerías propias (assets/vendor/) en lugar de CDN
 const SITE_CACHE = `${VERSION}-sitio`;
 const LIB_CACHE = `${VERSION}-librerias`;
+const MAPA_CACHE = `${VERSION}-mapas`;
+const MAPA = /^https:\/\/(server\.arcgisonline\.com\/ArcGIS\/rest\/services\/|[abc]\.tile\.openstreetmap\.org\/)/;
+const MAPA_MAX = 1500; // imágenes
+const MAPA_VIGENCIA = 30 * 24 * 60 * 60 * 1000; // 30 días
+const MAPA_FECHA = "x-guardada"; // encabezado propio: cuándo se guardó
 const LIBRERIA = /\/assets\/vendor\/[^/]+@[^/]+\//; // carpeta con versión
 
 self.addEventListener("install", () => {
@@ -111,6 +119,38 @@ async function cacheFirst(event) {
   return response;
 }
 
+/** Imagen de mapa: la guardada si tiene menos de 30 días; si no, la red. */
+async function imagenMapa(event) {
+  const { request } = event;
+  const cache = await caches.open(MAPA_CACHE).catch(() => null);
+  const guardada = cache && (await cache.match(request.url));
+  if (guardada && Date.now() - Number(guardada.headers.get(MAPA_FECHA)) < MAPA_VIGENCIA) return guardada;
+  try {
+    // Con CORS se sabe si la respuesta es buena y cuánto pesa (sin él, el
+    // navegador la cuenta como de varios MB).
+    const response = await fetch(request.url, { mode: "cors", credentials: "omit", referrer: request.referrer, signal: request.signal });
+    if (cache && response.ok && /^image\//.test(response.headers.get("Content-Type") || "")) {
+      event.waitUntil(guardarImagen(cache, request.url, response.clone()).catch(() => {})); // sin espacio: se sigue sin guardar
+    }
+    return response;
+  } catch {
+    // Sin conexión: la vencida sirve. Si no hay, se pide como antes.
+    return guardada || fetch(request);
+  }
+}
+
+let porRevisar = 0; // cuenta regresiva para revisar el límite (no en cada imagen)
+async function guardarImagen(cache, url, response) {
+  const headers = { "Content-Type": response.headers.get("Content-Type"), [MAPA_FECHA]: String(Date.now()) };
+  const cuerpo = await response.blob();
+  await cache.delete(url); // al renovarse pasa al final de la fila
+  await cache.put(url, new Response(cuerpo, { headers }));
+  if (porRevisar-- > 0) return;
+  porRevisar = 50;
+  const claves = await cache.keys(); // de la más antigua a la más nueva
+  await Promise.all(claves.slice(0, Math.max(0, claves.length - MAPA_MAX)).map((k) => cache.delete(k)));
+}
+
 self.addEventListener("fetch", (event) => {
   const { request } = event;
   if (request.method !== "GET") return;
@@ -121,5 +161,9 @@ self.addEventListener("fetch", (event) => {
     event.respondWith(LIBRERIA.test(url.pathname) ? cacheFirst(event) : networkFirst(event));
     return;
   }
-  // Cualquier otro origen (imágenes de mapas, video, clima): sin intervenir.
+  if (MAPA.test(url.href)) {
+    event.respondWith(imagenMapa(event));
+    return;
+  }
+  // Cualquier otro origen (video, clima): sin intervenir.
 });
