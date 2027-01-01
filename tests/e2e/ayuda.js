@@ -60,7 +60,8 @@ const test = base.test.extend({
       "console",
       (m) => /Content Security Policy/i.test(m.text()) && !bloqueosCspEsperados.some((re) => re.test(m.text())) && bloqueosCsp.push(m.text())
     );
-    await page.route(/arcgisonline\.com|tile\.openstreetmap\.org/, (r) => r.abort());
+    // En el contexto: los pide el Service Worker, no la página.
+    await page.context().route(/arcgisonline\.com|tile\.openstreetmap\.org/, (r) => r.abort());
     // Clima de la CDMX en el portal: respuesta fija, sin salir a internet.
     await page.route(/api\.open-meteo\.com/, (r) =>
       r.fulfill({ json: { current: { temperature_2m: 21.6, weather_code: 2, is_day: 1 } } })

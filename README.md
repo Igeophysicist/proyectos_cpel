@@ -289,6 +289,9 @@ El sitio se puede instalar en el celular o la computadora como una app
   las demás muestran un aviso. Los **datos** (`/data/`: Excel, KML,
   JSON) **nunca** se guardan, así que sin conexión las páginas abren
   pero sin datos.
+- **Mapas:** las imágenes de las zonas ya vistas se guardan 30 días
+  (hasta 1500, unos 30 MB) y aparecen sin volver a descargarse. No se
+  bajan zonas por adelantado: Esri y OpenStreetMap lo prohíben.
 - Las librerías (`assets/vendor/`, ver abajo) se guardan porque su
   carpeta incluye la versión (cambiar de versión = carpeta nueva y
   cambiar la ruta en el HTML/JS).

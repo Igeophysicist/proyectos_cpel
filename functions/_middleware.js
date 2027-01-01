@@ -54,7 +54,8 @@ const DAY_S = 24 * 60 * 60;
  *   - estilos en línea: los usan las barras y gráficas (style="width:…").
  *   - imágenes: del sitio, generadas (data:/blob:) y mosaicos de los mapas
  *     (OpenStreetMap y Esri).
- *   - conexiones: el sitio y el clima de la Ciudad de México (Open-Meteo).
+ *   - conexiones: el sitio, el clima de la Ciudad de México (Open-Meteo) y
+ *     los mosaicos de los mapas (los pide sw.js para guardarlos).
  *   - videos: archivos del sitio o enlaces directos https; YouTube, Vimeo y
  *     Google Drive en el visor.
  *   - workers: el Service Worker y el de PDF.js (blob:).
@@ -66,7 +67,7 @@ const CSP = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https://*.tile.openstreetmap.org https://server.arcgisonline.com",
   "font-src 'self' data:",
-  "connect-src 'self' https://api.open-meteo.com",
+  "connect-src 'self' https://api.open-meteo.com https://*.tile.openstreetmap.org https://server.arcgisonline.com",
   "media-src 'self' blob: https:",
   "frame-src https://www.youtube-nocookie.com https://player.vimeo.com https://drive.google.com",
   "worker-src 'self' blob:",
